@@ -45,7 +45,7 @@ const v = TerminusClient.WOQL.Vars("person", "name") // v.person, v.name
 `client.query<T>` takes a type parameter describing one result row.
 The resolved promise has `bindings: T[]` plus the update counters the server returns for write queries.
 
-```typescript test-example id="ts-typed-query" fixture="docs-test" file="examples/ts-typed-query.example.ts"
+```typescript test-example fixture="docs-test" file="examples/ts-typed-query.example.ts"
 ```
 
 When a call is made without a type argument the result stays `any`, so existing JavaScript-flavoured TypeScript keeps compiling unchanged.
@@ -55,7 +55,7 @@ When a call is made without a type argument the result stays `any`, so existing 
 `getDocument`, `addDocument`, `updateDocument`, `deleteDocument` and `queryDocument` all take an optional document type.
 Choose `T` for a single document or `T[]` when the call returns a list, for example with `as_list: true`.
 
-```typescript test-example id="ts-typed-document" fixture="docs-test" file="examples/ts-typed-document.example.ts"
+```typescript test-example fixture="docs-test" file="examples/ts-typed-document.example.ts"
 ```
 
 `getSchema<T>` resolves to `T[]` and is typed the same way for schema documents.
@@ -64,7 +64,7 @@ Choose `T` for a single document or `T[]` when the call returns a list, for exam
 
 Methods with a `getDataVersion` parameter accept a second type parameter for the wrapped response: `WithDataVersion<T>` gives you `result` and the `dataVersion` token used for optimistic concurrency.
 
-```typescript test-example id="ts-data-version" fixture="docs-test" file="examples/ts-data-version.example.ts"
+```typescript test-example fixture="docs-test" file="examples/ts-data-version.example.ts"
 ```
 
 ## Error handling
@@ -72,7 +72,7 @@ Methods with a `getDataVersion` parameter accept a second type parameter for the
 Failed calls reject with a standard `Error` carrying the HTTP status on `.status` and the parsed server error body on `.data`, modelled as `TerminusDBError`.
 A missing document is a catchable `404` with `api:DocumentNotFound` in the error body — an empty `as_list` result remains a successful `[]`, not an error.
 
-```typescript test-example id="ts-error-handling" fixture="docs-test" file="examples/ts-error-handling.example.ts"
+```typescript test-example fixture="docs-test" file="examples/ts-error-handling.example.ts"
 ```
 
 ## Shared type definitions
