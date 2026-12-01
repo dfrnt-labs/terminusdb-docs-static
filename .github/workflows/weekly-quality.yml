@@ -95,6 +95,10 @@ jobs:
         with:
           # Only http(s) links. Root-relative links (/docs/, /blog/, /images/)
           # are checked against the live site via --base-url.
+          # Exclusions: placeholders/examples are not real URLs.
+          # terminusdb.com/schema/* are schema IRIs, not pages.
+          # Bot-blocking/TLS hosts answer in a browser.
+          # data.terminusdb.org/public/* are clone endpoints, not GET-able pages.
           args: >-
             --no-progress
             --base-url https://terminusdb.com
@@ -105,6 +109,18 @@ jobs:
             --exclude '127\.0\.0\.1'
             --exclude 'example\.com'
             --exclude 'linkedin\.com'
+            --exclude '^https?://my\.url(?:[/:?#]|$)'
+            --exclude '^https?://terminusdb-server:6363(?:[/?#]|$)'
+            --exclude '^https?://terminusdb\.com/schema/'
+            --exclude '^https?://(?:www\.)?dl\.acm\.org(?:[/?#]|$)'
+            --exclude '^https?://climateresilient\.world(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?db-engines\.com(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?medium\.com(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?npmjs\.com(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?stackoverflow\.com(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?researchgate\.net(?:[/?#]|$)'
+            --exclude '^https?://codesandbox\.io(?:[/?#]|$)'
+            --exclude '^https?://data\.terminusdb\.org/public/'
             --max-concurrency 8
             --timeout 30
             --max-retries 2
