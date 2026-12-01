@@ -210,7 +210,7 @@ await client.deleteDatabase("MyDatabase")
 ### Error: Connection refused
 
 **You see:**
-```
+```text
 Error: connect ECONNREFUSED 127.0.0.1:6363
 ```
 
@@ -235,7 +235,7 @@ docker run -d --name terminusdb -p 127.0.0.1:6363:6363 \
 ### Error: 401 Unauthorized
 
 **You see:**
-```
+```text
 Error: 401 Unauthorized
 ```
 
@@ -254,7 +254,7 @@ If you set a custom password via `TERMINUSDB_ADMIN_PASS` when creating the conta
 ### Error: Database does not exist (404)
 
 **You see:**
-```
+```text
 Error: 404 - {"@type":"api:ErrorResponse","api:error":{"@type":"api:UnresolvableAbsoluteDescriptor"}}
 ```
 
@@ -274,11 +274,11 @@ curl -u admin:root -X POST "http://localhost:6363/api/db/admin/MyDatabase" \
 ### Error: Cannot find module 'terminusdb'
 
 **You see:**
-```
+```text
 Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'terminusdb'
 ```
 or
-```
+```text
 Cannot find module 'terminusdb' or its corresponding type declarations
 ```
 
@@ -296,7 +296,7 @@ npm install terminusdb
 ### Error: Cannot use import statement outside a module
 
 **You see:**
-```
+```text
 SyntaxError: Cannot use import statement outside a module
 ```
 
@@ -312,7 +312,7 @@ Alternatively, add `"type": "module"` to your `package.json` if using plain Java
 ### Error: Database already exists
 
 **You see:**
-```
+```text
 Error: 400 - {"@type":"api:DbCreateErrorResponse","api:error":{"@type":"api:DatabaseAlreadyExists"}}
 ```
 

@@ -129,7 +129,7 @@ You just used your database like a git repository:
 ### Error: Connection refused
 
 **You see:**
-```
+```text
 requests.exceptions.ConnectionError: ... Connection refused
 ```
 
@@ -154,11 +154,11 @@ docker run -d --name terminusdb -p 127.0.0.1:6363:6363 \
 ### Error: 401 Unauthorized
 
 **You see:**
-```
+```text
 Exception: 401
 ```
 or
-```
+```text
 DatabaseError: Unauthorized
 ```
 
@@ -177,7 +177,7 @@ If you set a custom password via `TERMINUSDB_ADMIN_PASS` when creating the conta
 ### Error: Database does not exist (404)
 
 **You see:**
-```
+```text
 Exception: 404 - {"@type":"api:ErrorResponse","api:error":{"@type":"api:UnresolvableAbsoluteDescriptor"}}
 ```
 
@@ -197,7 +197,7 @@ curl -u admin:root -X POST "http://localhost:6363/api/db/admin/MyDatabase" \
 ### Error: ModuleNotFoundError
 
 **You see:**
-```
+```text
 ModuleNotFoundError: No module named 'terminusdb_client'
 ```
 
@@ -218,7 +218,7 @@ python3 -c "import terminusdb_client; print(terminusdb_client.__version__)"
 ### Error: SSL certificate verify failed
 
 **You see:**
-```
+```text
 requests.exceptions.SSLError: ... certificate verify failed
 ```
 
@@ -235,7 +235,7 @@ pip install --upgrade certifi
 ### Error: Database already exists
 
 **You see:**
-```
+```text
 Exception: Error 400 - Database already exists
 ```
 

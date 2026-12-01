@@ -242,7 +242,7 @@ TerminusDB sends three types of SSE events (plus one non-standard extension). Ea
 
 After a subscription is accepted, the server sends a `connected` event before any `next` events. This is not part of the graphql-sse protocol — it is a TerminusDB extension.
 
-```
+```text
 event: connected
 data: null
 
@@ -256,7 +256,7 @@ Strict SSE clients ignore unknown event types per the SSE specification, so this
 
 A `next` event carries a subscription result — the data payload for a matching change. The `data` field contains a JSON object with the selected fields:
 
-```
+```text
 event: next
 data: {"Person_added":{"_id":"Person/alice","name":"Alice"}}
 
@@ -264,7 +264,7 @@ data: {"Person_added":{"_id":"Person/alice","name":"Alice"}}
 
 A `_ChangeSet` event looks like:
 
-```
+```text
 event: next
 data: {"_ChangeSet":{"Person_added":[{"_id":"Person/alice","name":"Alice"}],"_CommitMetadata":{"_id":"commit123","_change_type":"commit"}}}
 
@@ -276,7 +276,7 @@ Multiple `next` events can be sent over the lifetime of a single subscription, o
 
 A `complete` event signals that the subscription is done and no more events will follow. The `data` field is empty:
 
-```
+```text
 event: complete
 data:
 
@@ -292,7 +292,7 @@ After sending `complete`, the server closes the SSE stream. This event is sent w
 
 Validation errors are reported as `next` events containing a GraphQL errors object, followed by a `complete` event. The HTTP status code is always `200` with `text/event-stream` content type — errors are never sent as HTTP 4xx responses for SSE connections.
 
-```
+```text
 event: next
 data: {"errors":[{"message":"Failed to parse subscription query"}]}
 
@@ -307,7 +307,7 @@ This follows the graphql-sse protocol, which requires validation errors to be re
 
 TerminusDB also supports executing regular queries and mutations over an SSE connection. If you send a query or mutation (rather than a subscription) with `Accept: text/event-stream`, the server executes it, returns the result as a single `next` event, and then sends `complete`:
 
-```
+```text
 event: next
 data: {"data":{"Person":[{"_id":"Person/alice","name":"Alice"}]}}
 

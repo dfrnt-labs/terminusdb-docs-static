@@ -1413,7 +1413,7 @@ Once you've matched documents, you often want to control **how many** results an
 - These compose: `limit(3, order_by("v:age", "asc", ...))` = "3 youngest"
 
 **Pattern**: Extract the property to sort by, then order and limit:
-```
+```prolog
 limit(N,
   order_by("v:property", "asc",
     and(
@@ -1484,7 +1484,7 @@ WOQL provides powerful aggregation through `group_by()` - think SQL's GROUP BY:
 - Combine them for "count by category" queries
 
 **Pattern**: Group → Count
-```
+```prolog
 and(
   group_by(["v:category"], ["v:item"], "v:group",
     query_pattern
