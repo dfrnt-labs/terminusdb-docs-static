@@ -209,10 +209,6 @@ export const navigation: Navigation[] = [
             href: '/docs/document-types-comparison',
           },
           {
-            title: 'Document Type Inference',
-            href: '/docs/document-type-inference',
-          },
-          {
             title: 'Schema Weakening',
             href: '/docs/what-is-schema-weakening',
           },
@@ -324,10 +320,6 @@ export const navigation: Navigation[] = [
             href: '/docs/acid-transactions-explanation',
           },
           {
-            title: 'ACID Verification (ALICE + Jepsen)',
-            href: '/docs/acid-verification-alice-jepsen',
-          },
-          {
             title: 'Open-Source ACID Graph DB',
             href: '/docs/open-source-graph-database-with-acid-transactions',
           },
@@ -384,10 +376,6 @@ export const navigation: Navigation[] = [
           {
             title: 'TerminusDB vs MongoDB',
             href: '/docs/terminusdb-vs-mongodb',
-          },
-          {
-            title: 'Migrate from MongoDB',
-            href: '/docs/migrate-from-mongodb',
           },
         ],
       },
@@ -514,10 +502,6 @@ export const navigation: Navigation[] = [
             title: 'Python Collaboration',
             href: '/docs/collaboration-with-python-client',
           },
-          {
-            title: 'MCP (AI Agents)',
-            href: '/docs/use-terminusdb-mcp',
-          },
         ],
       },
       {
@@ -565,10 +549,6 @@ export const navigation: Navigation[] = [
               {
                 title: 'Interactive Tutorial',
                 href: '/docs/woql-tutorial',
-              },
-              {
-                title: 'Bike Share Tutorial',
-                href: '/docs/bike-tutorial',
               },
               {
                 title: 'WOQL Basics',
@@ -906,10 +886,6 @@ export const navigation: Navigation[] = [
           {
             title: 'Data Types',
             href: '/docs/xsd-data-types',
-          },
-          {
-            title: 'A Tour of All of Time',
-            href: '/docs/xdd-datetimeinterval-time-tour',
           },
           {
             title: 'QName and SQName',
@@ -1266,16 +1242,6 @@ export const navigation: Navigation[] = [
           {
             title: 'API Reference',
             href: '/docs/versioned-search-api-reference',
-          },
-        ],
-      },
-      {
-        title: 'MCP Server',
-        href: '/docs/terminusdb-mcp',
-        links: [
-          {
-            title: 'Tool Reference',
-            href: '/docs/terminusdb-mcp-reference',
           },
         ],
       },
