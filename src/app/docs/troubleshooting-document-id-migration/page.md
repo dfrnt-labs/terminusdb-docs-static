@@ -20,7 +20,7 @@ When working with subdocuments in TerminusDB, you may encounter an error like:
 
 {% prerequisites-clone /%}
 
-```
+```text
 submitted_document_id_does_not_have_expected_prefix
 ```
 
@@ -30,7 +30,7 @@ This typically happens when subdocument IDs no longer match the prefix expected 
 
 TerminusDB generates subdocument IDs by combining the parent document's ID with the property path and the subdocument's key. For a `Parent` document with ID `Parent/abc123` containing a `Child` subdocument on the `child` property, the expected subdocument ID prefix would be:
 
-```
+```text
 terminusdb:///data/Parent/abc123/child/Child/
 ```
 

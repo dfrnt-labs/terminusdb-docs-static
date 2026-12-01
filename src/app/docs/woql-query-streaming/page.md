@@ -55,7 +55,7 @@ Each time the engine successfully binds all variables, that is one **solution**.
 
 Every predicate that can match multiple facts in the graph creates a **choice point** — a fork in the search. The engine explores one branch, and if it leads to a dead end (a later predicate fails), it returns to the choice point and tries the next branch. This is backtracking.
 
-```
+```text
 triple(v:Person, works_at, v:Company)
 ├── Person=alice, Company=acme
 │   └── triple(acme, located_in, v:City)
@@ -134,7 +134,7 @@ In streaming mode, the engine writes each solution to the HTTP response *as it i
 
 The server responds with `Transfer-Encoding: chunked` and writes **newline-delimited JSON (ndjson)** — one JSON object per line:
 
-```
+```json
 {"@type":"PrefaceRecord","names":["Person","Company","City"]}
 {"@type":"Binding","Person":"person/alice","Company":"company/acme","City":"city/london"}
 {"@type":"Binding","Person":"person/alice","Company":"company/acme","City":"city/paris"}
@@ -206,7 +206,7 @@ Standard HTTP responses require a `Content-Length` header, which means the serve
 
 **Chunked transfer encoding** solves this. The server sends the response in pieces (chunks), each prefixed with its size. The client reassembles them into a continuous stream. The final empty chunk signals the end of the response.
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Type: application/json
 Transfer-Encoding: chunked

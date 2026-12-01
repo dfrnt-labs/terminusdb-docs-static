@@ -73,7 +73,7 @@ Do **not** import submodules directly - they may not be accessible:
 **Why?** The monolithic binary compiles modules hierarchically. Parent modules like `core(util)` are exported and re-export their submodule predicates, but the submodule paths themselves (`core(util/json_log)`) are not directly accessible to runtime-loaded code.
 
 **Error you'll see if you do this wrong:**
-```
+```text
 ERROR: source_sink `core(util/json_log)' does not exist
 ```
 
@@ -282,7 +282,7 @@ tail -f /var/log/terminusdb.log
 
 If you see module loading errors:
 
-```
+```text
 ERROR: source_sink `core(util/json_log)' does not exist
 ```
 

@@ -280,7 +280,7 @@ const listHead = result.bindings[0]["cell1"];
 
 ### Visualizing the Structure
 
-```
+```text
 listHead (cell1)
     ├── rdf:type  → rdf:List
     ├── rdf:first → "A"
