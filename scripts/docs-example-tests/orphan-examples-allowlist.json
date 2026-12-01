@@ -2,5 +2,11 @@
   "src/app/docs/connect-with-python-client/examples/connect-python-local-default.example.py",
   "src/app/docs/connect-with-python-client/examples/connect-python-team-key.example.py",
   "src/app/docs/connect-with-python-client/page.md:id=py-quickstart-connect",
-  "src/app/docs/explore-a-real-dataset/examples/query-characters.example.ts"
+  "src/app/docs/explore-a-real-dataset/examples/query-characters.example.ts",
+  "src/app/docs/versioned-search-api-reference/examples/api-reference-flow.example.sh",
+  "src/app/docs/versioned-search-entity-resolution/examples/entity-resolution-flow.example.sh",
+  "src/app/docs/versioned-search-history/examples/history-flow.example.sh",
+  "src/app/docs/versioned-search-indexing/examples/indexing-flow.example.sh",
+  "src/app/docs/versioned-search-querying/examples/querying-flow.example.sh",
+  "src/app/docs/versioned-search-quickstart/examples/quickstart-flow.example.sh"
 ]
