@@ -11,7 +11,7 @@ nextjs:
     openGraph:
       type: article
       publishedTime: "2022-11-07T00:00:00Z"
-      images: https://terminusdb.com/wp-content/uploads/2022/10/terminusdb-internals-part-1-og.jpg
+      images: https://terminusdb.com/images/blog/terminusdb-internals-part-1-feature.jpg
 media: []
 ---
 
