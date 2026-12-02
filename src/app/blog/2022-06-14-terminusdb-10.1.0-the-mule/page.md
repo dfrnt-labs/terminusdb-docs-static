@@ -207,12 +207,12 @@ suggestions.
 
 ## Documentation Links
 
-[Diff](https://terminusdb.org/docs/index/json-diff-and-patch)
+[Diff](/docs/json-diff-and-patch/)
 
-[Capture IDs](https://terminusdb.org/docs/index/terminusx-db/reference-guides/document-interface?swcfpc=1#capturing-ids-while-inserting-or-replacing-documents)
+[Capture IDs](/docs/document-insertion/#id-capture-for-doc-insert-and-replace)
 
-[Type Inference](https://terminusdb.org/docs/index/terminusx-db/reference-guides/schema?swcfpc=1#inference)
+[Type Inference](/docs/schema-reference-guide/#document-type-inferencing-engine)
 
-[Unconstrained JSON](https://terminusdb.org/docs/index/terminusx-db/reference-guides/schema?swcfpc=1#json-type)
+[Unconstrained JSON](/docs/schema-reference-guide/#json-types-sys-json-and-sys-json-document)
 
-[Document UI](https://terminusdb.org/docs/index/terminusx-db/how-to-guides/generate-document-user-interfaces/get-started-with-the-documents-user-interface)
+[Document UI](/docs/document-ui-sdk/)
