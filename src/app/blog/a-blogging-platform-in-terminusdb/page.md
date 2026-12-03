@@ -268,7 +268,7 @@ query SitemapQuery {
 ## Getting Some Data In
 
 To get the data in, I just wrote a short python
-[script](https://github.com/terminusdb/gavin-blog/blob/main/assets/create_from_files.py) that grabbed my already
+[script](https://github.com/terminusdb/terminusdb-tutorials/blob/main/terminusBlog/create_from_files.py) that grabbed my already
 existing blogs.
 
 Since the files are already Markdown, I just stick them in a content

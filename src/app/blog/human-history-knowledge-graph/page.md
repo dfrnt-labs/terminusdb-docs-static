@@ -35,7 +35,7 @@ Here are some facts about the data in the Seshat database project:
 -   Major publications in 2018–19 in Nature and PNAS on the evolution of social complexity and religion based on a high-quality RDF DB
 -   Sprawling collection of datasets covering 1000s of variables, mostly human entered and error-prone, with a wide variety of formats and schemata
 
-In 2018, the Seshat researchers released several public datasets that can be [found here](http://seshatdatabank.info/datasets/). The challenge Seshat faced was finding a proper tool that can store the databank in a semantic way that lets researchers query, analyze, and collaborate with the data.
+In 2018, the Seshat researchers released several public datasets that can be [found here](https://web.archive.org/web/20200214131719/http://seshatdatabank.info/datasets/). The challenge Seshat faced was finding a proper tool that can store the databank in a semantic way that lets researchers query, analyze, and collaborate with the data.
 
 ## TerminusDB: Building the Git-like Seshat Database
 

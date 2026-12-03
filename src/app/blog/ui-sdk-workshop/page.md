@@ -19,7 +19,7 @@ media: []
 
 This video is a workshop for the TerminusDB UI SDK. TerminusDB automatically generates document frames from your schema and the SDK enables you to build cool UIs to input and view data.
 
-[Watch the video on YouTube](https://youtu.be/x6cULBRHmoM)
+[Watch the video on YouTube](https://web.archive.org/web/20220908175553/https://www.youtube.com/watch?v=x6cULBRHmoM)
 
 This workshop walks you through the TerminusDB document UI SDK. It takes you through creating a database and uploading your schema, through to developing a UI directly from the automatically generated document frames using the software development kit. This is essentially schema-driven UI development.
 
