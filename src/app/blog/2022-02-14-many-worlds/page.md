@@ -195,8 +195,8 @@ recent version. They are also distinctly *not* linear.
 
 This non-linearity leads us to branching worlds. And here is where git
 gets *really* interesting. We can *reconcile* histories by creating
-new shared understandings through the process of [rebases]() and
-[merges]().
+new shared understandings through the process of [rebases](https://git-scm.com/docs/git-rebase) and
+[merges](https://git-scm.com/docs/git-merge).
 
 Each state transition from one commit to another can be described as
 some number of text line deletions and some number of line
