@@ -345,7 +345,7 @@ The first is the concept of structured patches. This issue is very
 "There is nothing new under the sun" applies here. There are several
 excellent papers on the question of patches for structured data which
 I have pointed out in my blog on [syntactic
-versioning](https://github.com/terminusdb/technical-blogs/syntactic_versioning). There
+versioning](https://github.com/terminusdb/technical-blogs/blob/main/blogs/syntactic_versioning.md). There
 are example programs that use these approaches which are open
 source as well.
 

@@ -17,7 +17,7 @@ media: []
 
 > Author: Gavin Mendel-Gleason
 
-[![TerminusCMS demo](/images/blog/terminuscms-demo/terminuscms-demo-placeholder.jpg)](https://youtu.be/jBA-EcBrkIc)
+[![TerminusCMS demo](/images/blog/terminuscms-demo/terminuscms-demo-placeholder.jpg)](https://web.archive.org/web/20230307153802/https://www.youtube.com/watch?v=jBA-EcBrkIc)
 
 In this video, TerminusDB CTO, Gavin Mendel Gleason demonstrates some of the features of TerminusCMS.
 

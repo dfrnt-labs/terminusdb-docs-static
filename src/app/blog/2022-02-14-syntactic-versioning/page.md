@@ -127,7 +127,7 @@ they were storing structured documents at commits, rather than merely
 source files. If you're worried that you need to put some code
 somewhere and you don't know what it is yet, this problem can be
 solved with
-[holes](https://jfdm.github.io/post/2020-07-09-Programming-with-holes.html).
+[holes](https://tyde.systems/post/2020-07-09-programming-with-holes/).
 
 As code bases grow, the need for more sophisticated linting, for
 better approaches to search and retrieval, for looking at all callers
