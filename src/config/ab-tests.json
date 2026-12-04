@@ -1,0 +1,9 @@
+{
+  "datalog-next-step": {
+    "page": "/docs/what-is-datalog/",
+    "weights": {
+      "A": 0.5,
+      "B": 0.5
+    }
+  }
+}

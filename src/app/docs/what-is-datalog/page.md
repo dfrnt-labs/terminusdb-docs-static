@@ -18,6 +18,19 @@ media: []
 
 **Datalog** is a declarative logic language. You write facts and rules, and the engine finds every answer that follows from them. It is a small, safe subset of **Prolog**, and it is good at questions SQL finds hard, like "find all ancestors" or "who can reach whom" across any number of links.
 
+{% ab-variant test="datalog-next-step" variant="B" %}
+{% callout title="Run this in TerminusDB" %}
+[Get started](/docs/get-started/) clones the Star Wars dataset, so you can run a recursive query like this straight away. It finds every pair of people who have shared a vehicle as pilot, however many hops apart:
+
+```javascript
+let v = Vars("person1", "person2")
+path(v.person1, "(<pilot,pilot>)+", v.person2)
+```
+
+For queries that span data products, see [Datalog queries between data products](/docs/datalog-queries-between-data-products/).
+{% /callout %}
+{% /ab-variant %}
+
 Its foundation is **first-order logic**, more exactly a subset called **Horn clauses**. This gives a clear and flexible way to handle multi-hop relationships that traditional query languages struggle with.
 
 The Datalog query language offers a logical framework with clarity and simplicity that makes it ideal for:

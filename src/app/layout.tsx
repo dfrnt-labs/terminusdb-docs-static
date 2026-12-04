@@ -7,6 +7,8 @@ import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
 import { PlausibleAnalytics } from '@/components/PlausibleAnalytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
+import abTests from '@/config/ab-tests.json'
+import { abScript } from '@/lib/ab'
 
 // import '@/styles/globals.css'
 import '@/styles/tailwind.css'
@@ -92,6 +94,8 @@ export default function RootLayout({
             __html: `try{var c=JSON.parse(localStorage.getItem('tdb-consent'));if(!(c&&c.v===1&&typeof c.analytics==='boolean'&&typeof c.at==='string'))document.documentElement.dataset.consentVisible=''}catch(e){document.documentElement.dataset.consentVisible=''}`,
           }}
         />
+        {/* A/B assignment before first paint; no cookie or storage (see src/lib/ab.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: abScript(abTests) }} />
       </head>
       <body className="flex min-h-full bg-white dark:bg-slate-900">
         <Providers>

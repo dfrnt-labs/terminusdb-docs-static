@@ -23,6 +23,7 @@ import { ApiStep } from '@/components/ApiStep'
 import { Prerequisites } from '@/components/Prerequisites'
 import { GhMark, Tnum } from '@/components/InlineMarks'
 import { CtaLink } from '@/components/CtaLink'
+import { AbVariant } from '@/components/AbVariant'
 
 const tags = {
   gh: {
@@ -189,6 +190,16 @@ const tags = {
     attributes: {
       href: { type: String, required: true },
       event: { type: String },
+    },
+  },
+  // A/B test variant block: test is the id in src/config/ab-tests.json,
+  // variant is one of its weight keys. The inline head script shows exactly
+  // one variant and hides the others; links inside report ab_cta_click.
+  'ab-variant': {
+    render: AbVariant,
+    attributes: {
+      test: { type: String, required: true },
+      variant: { type: String, required: true },
     },
   },
   'cta-buttons': {
