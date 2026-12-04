@@ -64,11 +64,11 @@ TerminusDB is the open-source knowledge graph database with git-like version con
 
 ## Three ways to run it
 
-- **Self-host, free.** Docker on your own machine or server. [Start in 5 minutes →](#quickstart)
+- **Self-host, free.** Docker on your own machine or server. [Get started →](#quickstart)
 - **Azure Marketplace.** Pay as you go, inside your own Azure tenant. Not live yet — [join the waitlist](https://bookings.gettier.ai/discovery).
 - **Managed or design partner.** We run it with you. [Talk to us](https://bookings.gettier.ai/discovery).
 
-## Quickstart in 5 minutes {% #quickstart %}
+## Quickstart {% #quickstart %}
 
 ```bash
 docker run --pull always -d -p 127.0.0.1:6363:6363 \
@@ -88,4 +88,4 @@ Ask questions and share what you build on [Discord](https://discord.gg/GZ5gaCmBH
 
 TerminusDB is maintained and offered by [Gettier](https://gettier.ai/) since 2025. We provide the simplest way for subject matter experts to build AI-ready, defensible data foundations. Gettier is a proof layer powered by TerminusDB. We offer Enterprises what they need to run TerminusDB data foundations in production, with or without the Gettier proof layer.
 
-[Start in 5 minutes](#quickstart) · [Talk to us](https://bookings.gettier.ai/discovery)
+[Get started](#quickstart) · [Talk to us](https://bookings.gettier.ai/discovery)

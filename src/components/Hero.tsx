@@ -67,7 +67,7 @@ export function Hero() {
                   variant="primary-inverted"
                   size="lg"
                   >
-                  Start in 5 minutes
+                  Get started
                 </Button>
                 <TrackedLink
                   href="https://bookings.gettier.ai/discovery"
