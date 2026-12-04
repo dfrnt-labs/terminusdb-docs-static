@@ -34,6 +34,7 @@ For queries that span data products, see [Datalog queries between data products]
 {% ab-variant test="datalog-next-step" variant="C" %}
 **Try it: find ancestors in TerminusDB**
 
+{% tutorial-dialog title="Datalog tutorial" buttonLabel="Open tutorial" %}
 {% prerequisites-connected /%}
 
 **1. Load a tiny family graph.** Create `datalog-tutorial`, add a `Person` schema, and insert five people. Ada has mother Maria and father Jonas; Maria has mother Elena; Jonas has father Boris.
@@ -176,6 +177,7 @@ const query = WOQL.and(
 Now it returns **Elena**, **Jonas**, and **Boris**.
 
 **Next:** [the full tutorial](/docs/datalog-queries-between-data-products/) shows Datalog across data products. [Get started](/docs/get-started/) sets up your own database.
+{% /tutorial-dialog %}
 {% /ab-variant %}
 
 Its foundation is **first-order logic**, more exactly a subset called **Horn clauses**. This gives a clear and flexible way to handle multi-hop relationships that traditional query languages struggle with.

@@ -10,6 +10,7 @@ import { CallToAction } from '@/components/CallToAction'
 import { TopicCard, TopicGrid } from '@/components/TopicGrid'
 import { CTAButtons } from '@/components/CTAButtons'
 import { TaskHeading } from '@/components/TaskHeading'
+import { TutorialDialog } from '@/components/TutorialDialog'
 import { Walkthrough, WalkthroughStep } from '@/components/Walkthrough'
 import { LazyWoqlPlayground as WoqlPlayground } from '@/components/LazyWidgets'
 import { HttpExample } from '@/components/HttpExample'
@@ -371,6 +372,13 @@ const tags = {
       fixture: { type: String, required: true },
     },
     selfClosing: true,
+  },
+  'tutorial-dialog': {
+    render: TutorialDialog,
+    attributes: {
+      title: { type: String, required: true },
+      buttonLabel: { type: String, default: 'Open tutorial' },
+    },
   },
   walkthrough: {
     render: Walkthrough,

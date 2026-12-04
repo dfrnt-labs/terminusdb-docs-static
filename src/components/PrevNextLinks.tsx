@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
-import { navigation } from '@/lib/navigation'
+import { flattenNavigationLinks, navigation } from '@/lib/navigation'
 import { ScrollLink } from './ScrollLink'
 
 function ArrowIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -51,10 +51,15 @@ function PageLink({
   )
 }
 
+function normalizePath(path: string) {
+  return path.replace(/\/+$/, '') || '/'
+}
+
 export function PrevNextLinks() {
   let pathname = usePathname()
-  let allLinks = navigation.flatMap((section) => section.links)
-  let linkIndex = allLinks.findIndex((link) => link.href === pathname)
+  let currentPath = normalizePath(pathname ?? '')
+  let allLinks = navigation.flatMap((section) => flattenNavigationLinks(section.links))
+  let linkIndex = allLinks.findIndex((link) => normalizePath(link.href) === currentPath)
   let previousPage = linkIndex > -1 ? allLinks[linkIndex - 1] : null
   let nextPage = linkIndex > -1 ? allLinks[linkIndex + 1] : null
 
