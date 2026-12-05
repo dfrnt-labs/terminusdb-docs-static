@@ -14,7 +14,7 @@ const AUTH = 'Basic ' + Buffer.from('admin:root').toString('base64')
 
 // --- same helper fns as WoqlPlayground.tsx --------------------------------
 const WOQL_PREDICATES = [
-  'eq', 'and', 'or', 'not', 'opt', 'triple', 'quad', 'isa', 'select',
+  'eq', 'and', 'or', 'not', 'opt', 'path', 'triple', 'quad', 'isa', 'select',
   'greater', 'less', 'gte', 'lte', 'limit', 'order_by', 'group_by', 'length',
   'in_range', 'date_duration', 'sequence', 'interval', 'interval_start_duration',
   'interval_duration_end', 'interval_relation', 'interval_relation_typed',
