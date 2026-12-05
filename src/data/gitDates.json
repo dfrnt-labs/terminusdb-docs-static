@@ -5,7 +5,7 @@
   },
   "blog/2022-02-14-many-worlds": {
     "created": "2025-10-24T14:36:32+02:00",
-    "updated": "2026-01-02T22:14:58+01:00"
+    "updated": "2026-12-03T21:58:58Z"
   },
   "blog/2022-02-14-mongo-neo4j-terminusx": {
     "created": "2025-10-24T14:36:32+02:00",
@@ -13,7 +13,7 @@
   },
   "blog/2022-02-14-syntactic-versioning": {
     "created": "2025-10-24T14:36:32+02:00",
-    "updated": "2026-01-02T22:14:58+01:00"
+    "updated": "2026-12-03T22:02:02Z"
   },
   "blog/2022-02-14-why-terminusx": {
     "created": "2025-10-24T14:36:32+02:00",
@@ -29,7 +29,7 @@
   },
   "blog/2022-06-14-terminusdb-10.1.0-the-mule": {
     "created": "2025-10-24T14:36:32+02:00",
-    "updated": "2026-01-02T22:14:58+01:00"
+    "updated": "2026-12-02T09:03:24+01:00"
   },
   "blog/2022-06-24-blank-nodes-in-rdf": {
     "created": "2025-10-24T14:36:32+02:00",
@@ -37,15 +37,19 @@
   },
   "blog/2022-11-07-terminusdb-internals": {
     "created": "2026-01-02T22:14:15+01:00",
-    "updated": "2026-05-01T14:04:45+02:00"
+    "updated": "2026-12-02T09:03:24+01:00"
   },
   "blog/2022-11-14-terminusdb-internals-2": {
     "created": "2026-01-02T22:14:15+01:00",
-    "updated": "2026-01-02T22:14:58+01:00"
+    "updated": "2026-12-02T09:03:24+01:00"
   },
   "blog/2022-11-21-terminusdb-internals-3": {
     "created": "2026-01-02T22:14:15+01:00",
-    "updated": "2026-01-02T22:14:58+01:00"
+    "updated": "2026-12-02T09:03:24+01:00"
+  },
+  "blog/2022-a-year-in-review": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
   },
   "blog/2023-01-05-succinct-data-structures-for-modern-databases": {
     "created": "2026-01-02T22:14:15+01:00",
@@ -59,17 +63,9 @@
     "created": "2025-12-09T18:04:54+01:00",
     "updated": "2026-10-15T22:40:15+02:00"
   },
-  "blog/2026-01-20-live-commit-streams": {
-    "created": null,
-    "updated": null
-  },
-  "blog/2026-11-05-intervals-and-durations": {
-    "created": null,
-    "updated": null
-  },
   "blog/a-blogging-platform-in-terminusdb": {
     "created": "2026-10-21T18:45:13+02:00",
-    "updated": "2026-10-21T18:45:13+02:00"
+    "updated": "2026-12-03T22:02:02Z"
   },
   "blog/ai-entity-resolution": {
     "created": "2026-10-21T18:45:13+02:00",
@@ -83,6 +79,14 @@
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
   },
+  "blog/continuous-everything-as-code": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
+  "blog/data-modelling-and-collaboration": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
   "blog/distributed-database-with-collaboration-model": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
@@ -94,6 +98,10 @@
   "blog/excel-as-code": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
+  },
+  "blog/graph-fundamentals-part-4-linked-data": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
   },
   "blog/graph-query-optimization": {
     "created": "2026-10-21T18:45:13+02:00",
@@ -107,6 +115,10 @@
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
   },
+  "blog/human-history-knowledge-graph": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-12-03T22:02:02Z"
+  },
   "blog/implement-graphql-in-fourteen-days": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
@@ -115,6 +127,10 @@
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
   },
+  "blog/knowledge-graph-management": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
   "blog/knowledge-graph-schema-design": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
@@ -122,6 +138,10 @@
   "blog/object-relational-impedance-mismatch": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
+  },
+  "blog/prolog-meta-interpretation-for-syntax-checking": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
   },
   "blog/straight-through-processing-insurance-claims": {
     "created": "2026-10-21T18:45:13+02:00",
@@ -135,6 +155,22 @@
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
   },
+  "blog/tech-trends-for-2023": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
+  "blog/terminuscms-demo": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-12-03T22:02:02Z"
+  },
+  "blog/terminusdb-a-technical-history": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
+  "blog/terminusdb-closes-a-eur-3-6-million-seed-round": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
+  },
   "blog/terminusdb-from-the-command-line-introducing-tdb-cli": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
@@ -147,9 +183,21 @@
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-21T18:45:13+02:00"
   },
+  "blog/ui-sdk-workshop": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-12-03T22:02:02Z"
+  },
   "blog/vector-database-and-vector-embeddings": {
     "created": "2026-10-21T18:45:13+02:00",
     "updated": "2026-10-31T09:04:25+01:00"
+  },
+  "blog/we-love-gplv3-but-are-switching-license-to-apache-2-0-terminusdb": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-12-03T22:02:02Z"
+  },
+  "blog/were-we-wrong-about-web3": {
+    "created": "2026-11-15T11:39:31+01:00",
+    "updated": "2026-11-15T11:39:31+01:00"
   },
   "docs": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -157,7 +205,7 @@
   },
   "docs/about-gettier": {
     "created": "2026-11-06T12:24:25+01:00",
-    "updated": "2026-11-09T20:51:33+01:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/access-control": {
     "created": "2026-04-30T10:51:49+02:00",
@@ -183,10 +231,6 @@
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-01T15:13:29+02:00"
   },
-  "docs/acid-verification-alice-jepsen": {
-    "created": null,
-    "updated": null
-  },
   "docs/add-a-document": {
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-18T20:32:58+02:00"
@@ -207,6 +251,10 @@
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-01T20:38:01+02:00"
   },
+  "docs/advanced-product-taxonomy": {
+    "created": "2026-11-28T10:51:13+01:00",
+    "updated": "2026-11-28T13:13:05+01:00"
+  },
   "docs/ai-agent-setup": {
     "created": "2026-11-04T07:00:52+01:00",
     "updated": "2026-11-04T07:00:52+01:00"
@@ -221,15 +269,11 @@
   },
   "docs/audit-tutorial": {
     "created": "2026-04-30T10:51:49+02:00",
-    "updated": "2026-11-14T20:49:19+01:00"
+    "updated": "2026-11-25T09:03:38+01:00"
   },
   "docs/back-links-in-graphql": {
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-10-16T19:07:57+02:00"
-  },
-  "docs/bike-tutorial": {
-    "created": null,
-    "updated": null
   },
   "docs/branch": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -265,7 +309,7 @@
   },
   "docs/cloud": {
     "created": "2026-10-16T22:16:30+02:00",
-    "updated": "2026-10-17T00:06:12+02:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/collaboration-with-javascript-client": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -281,7 +325,7 @@
   },
   "docs/compare-csv-values-with-woql": {
     "created": "2025-12-14T09:24:35+01:00",
-    "updated": "2026-05-18T20:32:58+02:00"
+    "updated": "2026-12-01T06:35:23+01:00"
   },
   "docs/connect-with-apollo-client": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -323,6 +367,10 @@
     "created": "2025-07-12T15:05:41+02:00",
     "updated": "2026-10-16T22:16:30+02:00"
   },
+  "docs/datetime-interval-semantics": {
+    "created": "2026-08-04T10:04:20+02:00",
+    "updated": "2026-10-15T15:55:30+02:00"
+  },
   "docs/delete-a-document": {
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-18T20:32:58+02:00"
@@ -337,7 +385,7 @@
   },
   "docs/deploy-on-azure": {
     "created": "2026-10-16T22:16:30+02:00",
-    "updated": "2026-10-17T00:06:12+02:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/diff-and-patch-operations": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -358,10 +406,6 @@
   "docs/document-insertion": {
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-01T20:50:08+02:00"
-  },
-  "docs/document-type-inference": {
-    "created": null,
-    "updated": null
   },
   "docs/document-types-comparison": {
     "created": "2026-04-30T10:51:49+02:00",
@@ -391,6 +435,10 @@
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-01T16:43:55+02:00"
   },
+  "docs/ecommerce-data-model": {
+    "created": "2026-11-28T09:52:21+01:00",
+    "updated": "2026-12-05T11:43:57Z"
+  },
   "docs/edit-a-document": {
     "created": "2025-04-06T21:53:36+02:00",
     "updated": "2026-05-18T20:32:58+02:00"
@@ -405,7 +453,7 @@
   },
   "docs/enterprise": {
     "created": "2026-03-03T09:20:36+01:00",
-    "updated": "2026-10-12T20:09:05+02:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/enterprise-backup-restore": {
     "created": "2026-03-03T09:20:36+01:00",
@@ -445,7 +493,7 @@
   },
   "docs/explore-ecommerce-dataset": {
     "created": "2026-05-01T00:00:48+02:00",
-    "updated": "2026-11-14T20:49:19+01:00"
+    "updated": "2026-11-28T10:12:57+01:00"
   },
   "docs/extract-table-from-json-with-woql": {
     "created": "2025-12-14T09:24:35+01:00",
@@ -553,7 +601,7 @@
   },
   "docs/immutability-explanation": {
     "created": "2025-04-06T21:53:36+02:00",
-    "updated": "2026-10-24T01:46:10+02:00"
+    "updated": "2026-11-28T09:04:01+01:00"
   },
   "docs/import-data-with-python-client": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -609,19 +657,19 @@
   },
   "docs/knowledge-graph-database-version-control": {
     "created": "2026-05-15T22:41:23+02:00",
-    "updated": "2026-11-10T09:03:01+01:00"
+    "updated": "2026-11-27T09:03:52+01:00"
   },
   "docs/knowledge-graph-diff": {
     "created": "2026-10-24T09:06:29+02:00",
-    "updated": "2026-11-10T09:03:01+01:00"
+    "updated": "2026-12-01T06:12:39+01:00"
   },
   "docs/knowledge-graph-for-ai-agents": {
     "created": "2026-10-22T15:05:04+02:00",
-    "updated": "2026-10-24T03:12:23+02:00"
+    "updated": "2026-11-15T09:03:23+01:00"
   },
   "docs/knowledge-graph-versioning": {
     "created": "2026-10-23T09:10:03+02:00",
-    "updated": "2026-11-10T09:03:01+01:00"
+    "updated": "2026-11-27T09:03:52+01:00"
   },
   "docs/language-strings-with-curl": {
     "created": "2026-04-06T21:13:20+02:00",
@@ -629,7 +677,7 @@
   },
   "docs/legacy": {
     "created": "2026-11-06T12:10:58+01:00",
-    "updated": "2026-11-06T12:10:58+01:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/limit-results-in-graphql": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -663,13 +711,9 @@
     "created": "2026-05-01T15:20:59+02:00",
     "updated": "2026-10-11T15:06:45+02:00"
   },
-  "docs/migrate-from-mongodb": {
-    "created": null,
-    "updated": null
-  },
   "docs/model-schema": {
     "created": "2025-04-06T21:53:36+02:00",
-    "updated": "2026-10-16T22:16:30+02:00"
+    "updated": "2026-11-28T09:52:21+01:00"
   },
   "docs/newdocumentcomponent": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -693,7 +737,7 @@
   },
   "docs/open-source-graph-database-with-acid-transactions": {
     "created": "2026-10-15T22:08:20+02:00",
-    "updated": "2026-11-04T06:51:05+01:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/openai-handlebars-config": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -743,9 +787,9 @@
     "created": "2026-01-06T18:02:57+01:00",
     "updated": "2026-05-01T17:01:39+02:00"
   },
-  "docs/proving-acid-commits-jepsen-alice": {
-    "created": null,
-    "updated": null
+  "docs/product-taxonomy-data-model": {
+    "created": "2026-11-28T10:12:57+01:00",
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/pull-from-project": {
     "created": "2026-05-01T20:38:01+02:00",
@@ -769,7 +813,7 @@
   },
   "docs/python-certificate-issues": {
     "created": "2026-04-30T10:51:49+02:00",
-    "updated": "2026-10-18T09:02:31+02:00"
+    "updated": "2026-11-18T09:02:50+01:00"
   },
   "docs/python-woql-customer-data-processing-example": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -1017,7 +1061,7 @@
   },
   "docs/security": {
     "created": "2026-11-02T09:24:14+01:00",
-    "updated": "2026-11-09T20:43:45+01:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/self-hosted-installation": {
     "created": "2026-04-30T11:06:02+02:00",
@@ -1057,7 +1101,11 @@
   },
   "docs/terminusdb-cli-commands": {
     "created": "2025-04-06T21:53:36+02:00",
-    "updated": "2026-10-11T13:38:35+02:00"
+    "updated": "2026-11-19T09:05:01+01:00"
+  },
+  "docs/terminusdb-cli-tutorial": {
+    "created": "2026-11-19T09:05:01+01:00",
+    "updated": "2026-11-22T15:41:01+01:00"
   },
   "docs/terminusdb-cms-dashboard-reference": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -1083,21 +1131,13 @@
     "created": "2025-11-13T22:26:52+01:00",
     "updated": "2026-10-15T21:40:14+02:00"
   },
-  "docs/terminusdb-mcp": {
-    "created": null,
-    "updated": null
-  },
-  "docs/terminusdb-mcp-reference": {
-    "created": null,
-    "updated": null
-  },
   "docs/terminusdb-query-cookbook": {
     "created": "2025-07-12T23:18:49+02:00",
     "updated": "2026-10-16T22:16:30+02:00"
   },
   "docs/terminusdb-vs-mongodb": {
     "created": "2026-05-01T15:13:29+02:00",
-    "updated": "2026-10-15T22:08:20+02:00"
+    "updated": "2026-11-24T12:01:50+01:00"
   },
   "docs/terminusdb-vs-neo4j": {
     "created": "2026-05-01T15:13:29+02:00",
@@ -1161,7 +1201,7 @@
   },
   "docs/typescript-with-the-javascript-client": {
     "created": "2026-11-11T08:05:23+01:00",
-    "updated": "2026-11-11T08:05:23+01:00"
+    "updated": "2026-12-01T06:56:40Z"
   },
   "docs/ui-sdk-geojson": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -1170,10 +1210,6 @@
   "docs/undo-reset-howto": {
     "created": "2026-05-01T15:20:59+02:00",
     "updated": "2026-05-18T20:32:58+02:00"
-  },
-  "docs/use-terminusdb-mcp": {
-    "created": null,
-    "updated": null
   },
   "docs/use-the-clients": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -1265,7 +1301,7 @@
   },
   "docs/what-is-dfrnt": {
     "created": "2025-12-14T09:24:35+01:00",
-    "updated": "2026-10-16T22:16:30+02:00"
+    "updated": "2026-12-05T11:43:57Z"
   },
   "docs/what-is-schema-weakening": {
     "created": "2025-04-06T21:53:36+02:00",
@@ -1379,16 +1415,12 @@
     "created": "2025-11-01T00:11:27+01:00",
     "updated": "2026-10-15T21:40:14+02:00"
   },
-  "docs/xdd-datetimeinterval-time-tour": {
-    "created": null,
-    "updated": null
-  },
   "docs/xsd-data-types": {
     "created": "2026-02-22T08:23:53+01:00",
-    "updated": "2026-11-08T14:15:28+01:00"
+    "updated": "2026-11-20T18:24:18+01:00"
   },
   "page.md": {
     "created": "2025-04-06T21:53:36+02:00",
-    "updated": "2026-11-11T18:50:46+01:00"
+    "updated": "2026-12-04T05:58:31+01:00"
   }
 }
