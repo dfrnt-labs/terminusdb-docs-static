@@ -37,6 +37,7 @@ export const DEFAULT_CONTACT_INTENT = 'terminusdb-contact-us-form'
 
 export const CURRENT_SYSTEM_OPTIONS = [
   '-None-',
+  'TerminusDB',
   'ImmuDB',
   'MongoDB',
   'DoltDB',
