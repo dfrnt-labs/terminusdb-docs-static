@@ -1,31 +1,48 @@
 'use client'
 
-import { type FormEvent, useEffect, useId, useState } from 'react'
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useReducer,
+  useRef,
+  useState,
+} from 'react'
 import clsx from 'clsx'
 
 import { buttonClass } from '@/components/Button'
-import {
-  CONSENT_CHANGE_EVENT,
-  acceptAnalyticsConsent,
-  hasAnalyticsConsent,
-} from '@/lib/consent'
+import { CONSENT_CHANGE_EVENT, acceptAnalyticsConsent } from '@/lib/consent'
 import {
   CURRENT_SYSTEM_OPTIONS,
   DEFAULT_LEAD_CATEGORY,
   PRIVACY_URL,
+  RECAPTCHA_CONTAINER_ID,
+  RECAPTCHA_ERROR,
+  RECAPTCHA_SITE_KEY,
   TERMS_URL,
-  ZOHO_ANALYTICS_SRC,
   ZOHO_FORM_ACTION,
+  ZOHO_FORM_ID,
   ZOHO_FORM_NAME,
   ZOHO_HIDDEN_FIELDS,
   ZOHO_HONEYPOT_NAME,
   type LeadMagnetCategory,
 } from '@/lib/contact-form-config'
+import { normalizeContactSource, type ContactSource } from '@/lib/contact-source'
 import {
-  contactIntentForSource,
-  normalizeContactSource,
-  type ContactSource,
-} from '@/lib/contact-source'
+  INITIAL_LEAD_GATE,
+  leadGateReducer,
+  leadGateView,
+  leadMagnetName,
+  validZohoEmail,
+} from '@/lib/lead-form-gate'
+import {
+  type Grecaptcha,
+  loadRecaptcha,
+  loadSalesIq,
+  loadZohoAnalytics,
+  trackSalesIqVisitor,
+} from '@/lib/lead-form-scripts'
 import { LEAD_PENDING_KEY } from '@/lib/lead-pending'
 
 type LeadFormProps = {
@@ -34,12 +51,9 @@ type LeadFormProps = {
   className?: string
 }
 
-type Errors = Partial<Record<'firstName' | 'lastName' | 'email', string>>
-
-type WfaTrack = {
-  formInfo?: Array<Record<string, unknown>>
-  wfa_track_form?: (...args: unknown[]) => void
-}
+type Errors = Partial<
+  Record<'firstName' | 'lastName' | 'email' | 'privacy' | 'captcha', string>
+>
 
 const inputClass =
   'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:focus:border-sky-400'
@@ -48,73 +62,19 @@ const labelClass =
 const helpClass = 'mt-1 text-xs text-slate-500 dark:text-slate-400'
 const errorClass = 'mt-1 text-sm text-red-600 dark:text-red-400'
 
-function validEmail(value: string): boolean {
-  const at = value.indexOf('@')
-  const dot = value.indexOf('.', at + 2)
-  return at > 0 && dot > at + 1 && dot < value.length - 1
-}
-
-function trackZohoForm(wfa: WfaTrack | undefined) {
-  const info = wfa?.formInfo?.[0]
-  if (!info || typeof wfa?.wfa_track_form !== 'function') return
-  wfa.wfa_track_form(
-    info.id_en,
-    info.varid_en,
-    info.name,
-    info.input_eme,
-    info.pgLU_cnsg,
-    info.eo_un,
-    info.type,
-    info.wf_vi_url,
-    info.wf_st_url,
-    info.wf_aband_url,
-    info.consent_type,
-    info.cookie_configuration,
-    info.webform_id,
-  )
-}
-
-function loadZohoAnalytics() {
-  const w = window as Window & {
-    _wfa_track?: WfaTrack
-    _ZohoCookieBar?: { set_config: (config?: unknown) => void }
-  }
-
-  // Zoho's generated analytics script would otherwise add a second cookie
-  // banner. The site banner is the consent UI, so only keep Zoho's opt-in flag.
-  if (!w._ZohoCookieBar) {
-    w._ZohoCookieBar = { set_config: () => undefined }
-  }
-  document.cookie =
-    'zcrm_webform_optIn=true; Path=/; Max-Age=2592000; SameSite=Lax'
-
-  const track = () => trackZohoForm(w._wfa_track)
-  const existing = document.getElementById('wf_anal')
-  if (existing) {
-    existing.addEventListener('load', track, { once: true })
-    track()
-    return
-  }
-
-  const script = document.createElement('script')
-  script.id = 'wf_anal'
-  script.async = true
-  script.src = ZOHO_ANALYTICS_SRC
-  script.addEventListener('load', track, { once: true })
-  document.head.appendChild(script)
-}
-
 export function LeadForm({
   intent,
   category = DEFAULT_LEAD_CATEGORY,
   className,
 }: LeadFormProps) {
   const reactId = useId()
-  const [consentChecked, setConsentChecked] = useState(false)
+  const [gate, dispatch] = useReducer(leadGateReducer, INITIAL_LEAD_GATE)
+  const view = leadGateView(gate)
   const [errors, setErrors] = useState<Errors>({})
-  const [submitting, setSubmitting] = useState(false)
   const [contactSource, setContactSource] = useState<ContactSource>()
-  const leadIntent = contactIntentForSource(contactSource, intent)
+  const leadIntent = leadMagnetName(intent, contactSource)
+  const captchaRef = useRef<HTMLDivElement>(null)
+  const widgetRef = useRef<{ api: Grecaptcha; id: number; el: HTMLElement } | null>(null)
 
   const ids = {
     firstName: `${reactId}-first-name`,
@@ -134,36 +94,82 @@ export function LeadForm({
     )
   }, [])
 
+  // Withdrawing cookie consent elsewhere on the site also unticks the box.
   useEffect(() => {
-    setConsentChecked(hasAnalyticsConsent())
-
     function onConsentChange(event: Event) {
       const consent = (event as CustomEvent<{ analytics?: boolean }>).detail
-      if (typeof consent?.analytics === 'boolean') {
-        setConsentChecked(consent.analytics)
+      if (consent?.analytics === false) {
+        dispatch({ type: 'privacy', accepted: false })
       }
     }
-
     window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange)
     return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange)
   }, [])
 
-  useEffect(() => {
-    if (consentChecked) loadZohoAnalytics()
-  }, [consentChecked])
+  const resetCaptcha = useCallback(() => {
+    const widget = widgetRef.current
+    if (!widget) return
+    try {
+      widget.api.reset(widget.id)
+    } catch {
+      // The widget is gone with its element; it is rendered again on demand.
+    }
+  }, [])
 
-  function handleConsentChange(checked: boolean) {
-    setConsentChecked(checked)
-    if (checked) acceptAnalyticsConsent()
+  // Load scripts and render the captcha only after the privacy tick.
+  useEffect(() => {
+    if (!view.loadScripts) return
+    let cancelled = false
+    loadZohoAnalytics()
+    loadSalesIq()
+    loadRecaptcha()
+      .then((api) => {
+        const el = captchaRef.current
+        if (cancelled || !el) return
+        if (widgetRef.current?.el === el) {
+          resetCaptcha()
+          return
+        }
+        widgetRef.current = {
+          api,
+          el,
+          id: api.render(el, {
+            sitekey: RECAPTCHA_SITE_KEY,
+            theme: 'light',
+            callback: () => {
+              setErrors((current) => ({ ...current, captcha: undefined }))
+              dispatch({ type: 'captcha-verified' })
+            },
+            'expired-callback': () => dispatch({ type: 'captcha-expired' }),
+            'error-callback': () => {
+              dispatch({ type: 'captcha-expired' })
+              setErrors((current) => ({ ...current, captcha: RECAPTCHA_ERROR }))
+            },
+          }),
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setErrors((current) => ({ ...current, captcha: RECAPTCHA_ERROR }))
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [view.loadScripts, resetCaptcha])
+
+  function handlePrivacyChange(accepted: boolean) {
+    dispatch({ type: 'privacy', accepted })
+    if (accepted) {
+      setErrors((current) => ({ ...current, privacy: undefined }))
+      acceptAnalyticsConsent()
+    } else {
+      resetCaptcha()
+    }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget
-
-    if (!consentChecked) {
-      event.preventDefault()
-      return
-    }
 
     for (const name of ['First Name', 'Last Name', 'Email', 'Company', 'LEADCF1']) {
       const field = form.elements.namedItem(name)
@@ -181,21 +187,30 @@ export function LeadForm({
     if (!firstName) nextErrors.firstName = 'Enter your first name.'
     if (!lastName) nextErrors.lastName = 'Enter your last name.'
     if (!email) nextErrors.email = 'Enter your work email.'
-    else if (!validEmail(email)) {
-      nextErrors.email = 'Enter an email with @ and a dot after it.'
+    else if (!validZohoEmail(email)) {
+      nextErrors.email = 'Enter a valid email address.'
     }
+    if (!gate.privacyAccepted) nextErrors.privacy = 'Please accept this'
+    else if (!gate.captchaVerified) nextErrors.captcha = RECAPTCHA_ERROR
 
-    if (Object.keys(nextErrors).length > 0) {
+    if (Object.keys(nextErrors).length > 0 || !view.submitEnabled) {
       event.preventDefault()
       setErrors(nextErrors)
-      const firstError = ['firstName', 'lastName', 'email'].find(
-        (key) => nextErrors[key as keyof Errors],
-      ) as keyof Errors
-      document.getElementById(ids[firstError])?.focus()
+      const firstError = (['firstName', 'lastName', 'email'] as const).find(
+        (key) => nextErrors[key],
+      )
+      if (firstError) document.getElementById(ids[firstError])?.focus()
+      return
+    }
+
+    // Honeypot: a bot filled the hidden field, so do not post.
+    if (String(data.get(ZOHO_HONEYPOT_NAME) ?? '') !== '') {
+      event.preventDefault()
       return
     }
 
     setErrors({})
+    trackSalesIqVisitor(form, firstName, lastName, email)
     try {
       window.sessionStorage.setItem(
         LEAD_PENDING_KEY,
@@ -209,11 +224,13 @@ export function LeadForm({
     } catch {
       // Storage blocked: the lead still posts, but the conversion cannot be counted.
     }
-    setSubmitting(true)
+    // Native POST continues, so Zoho checks the captcha and redirects to returnURL.
+    dispatch({ type: 'submit' })
   }
 
   return (
     <form
+      id={ZOHO_FORM_ID}
       name={ZOHO_FORM_NAME}
       action={ZOHO_FORM_ACTION}
       method="post"
@@ -226,10 +243,16 @@ export function LeadForm({
       )}
     >
       {Object.entries(ZOHO_HIDDEN_FIELDS).map(([name, value]) => (
-        <input key={name} type="hidden" name={name} value={value} readOnly />
+        <input
+          key={name}
+          type="hidden"
+          name={name}
+          id={name === 'zc_gad' || name === 'ldeskuid' || name === 'LDTuvid' ? name : undefined}
+          defaultValue={value}
+        />
       ))}
       <input type="hidden" name="LEADCF2" value={category} readOnly />
-      <input type="hidden" name="LEADCF16" value={leadIntent} readOnly />
+      <input type="hidden" name="LEADCF16" value={leadIntent} maxLength={255} readOnly />
       <input
         type="text"
         name={ZOHO_HONEYPOT_NAME}
@@ -238,6 +261,7 @@ export function LeadForm({
         autoComplete="off"
         aria-hidden="true"
         className="hidden"
+        style={{ display: 'none' }}
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -350,47 +374,71 @@ export function LeadForm({
           id={ids.consent}
           type="checkbox"
           required
-          checked={consentChecked}
-          onChange={(event) => handleConsentChange(event.currentTarget.checked)}
-          className="mt-1 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+          checked={gate.privacyAccepted}
+          onChange={(event) => handlePrivacyChange(event.currentTarget.checked)}
+          aria-invalid={Boolean(errors.privacy)}
+          aria-describedby={`${ids.consent}-help${errors.privacy ? ` ${ids.consent}-error` : ''}`}
+          className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
         />
-        <label htmlFor={ids.consent} className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-          I agree to the{' '}
-          <a
-            href={PRIVACY_URL}
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-400"
-          >
-            Privacy Policy
-          </a>{' '}
-          and{' '}
-          <a
-            href={TERMS_URL}
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-400"
-          >
-            Terms of Service
-          </a>
-          , and to cookies on this site.
-        </label>
+        <div className="min-w-0">
+          <label htmlFor={ids.consent} className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            I agree to the{' '}
+            <a
+              href={PRIVACY_URL}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-400"
+            >
+              Privacy Policy
+            </a>{' '}
+            and{' '}
+            <a
+              href={TERMS_URL}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-400"
+            >
+              Terms of Service
+            </a>
+            .
+          </label>
+          <p id={`${ids.consent}-help`} className={helpClass}>
+            This also accepts cookies on this site, and loads the captcha.
+          </p>
+          {errors.privacy && (
+            <p id={`${ids.consent}-error`} className={errorClass}>
+              {errors.privacy}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className={clsx('mt-5 max-w-full overflow-hidden', !view.captchaVisible && 'hidden')}>
+        <div id={RECAPTCHA_CONTAINER_ID} ref={captchaRef} />
+        {errors.captcha && (
+          <p className={errorClass} role="alert">
+            {errors.captcha}
+          </p>
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          disabled={!consentChecked || submitting}
+          disabled={!view.submitEnabled}
+          aria-disabled={!view.submitEnabled}
           className={clsx(
             buttonClass('primary', 'md'),
             'disabled:cursor-not-allowed disabled:opacity-50',
           )}
         >
-          {submitting ? 'Sending…' : 'Send message'}
+          {gate.submitting ? 'Sending…' : 'Send message'}
         </button>
-        {!consentChecked && (
+        {!gate.submitting && !view.submitEnabled && (
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Please accept to submit
+            {gate.privacyAccepted
+              ? 'Please complete the captcha to submit'
+              : 'Please accept to submit'}
           </p>
         )}
       </div>

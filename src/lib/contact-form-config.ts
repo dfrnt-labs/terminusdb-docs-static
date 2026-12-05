@@ -1,12 +1,14 @@
 export const ZOHO_FORM_ACTION = 'https://crm.zoho.eu/crm/WebToLeadForm'
 export const ZOHO_FORM_NAME = 'WebToLeads644732000017938047'
+export const ZOHO_FORM_ID = 'webform644732000017938047'
+export const ZOHO_WEBFORM_NUMBER = '644732000017938047'
 export const ZOHO_ANALYTICS_SRC =
-  'https://crm.zohopublic.eu/crm/WebFormAnalyticsServeServlet?rid=02af036e3531e1ccb642fbd94fcc874229e31472c357aa7b1feaa9657b35d717f8da69142c8815621e80daef3f25c57egid328309f3c43dac220e3f67630004e0f8f795e5c01012af08dc347df06a1277d3gide91f85ca347ccfa60d2e0ff90f1a122a82d1651cd104d3e385f9161fe9c85afdgid4e70a4a18e484b3fb21ba09c24c474f7f1c32911b9356fdce51d47c145aa2f06&tw=af1ab61886fdf3722ebf3004dce1c160709f37c6dcdfe6a3cc7281873b14172b&version=v2'
+  'https://crm.zohopublic.eu/crm/WebFormAnalyticsServeServlet?rid=b8cc4f1a0d6928621e02fa78fc411715482f3878052e94ea99ad03a49bb7321c89b37ebc0d23de73d26cff854ae6c9f3gid24ede7a32064f5e3bf025dd2bf9006de2911c95b54d177d361713637b2fda118gid898a6a8a3af103023e71a91eebc8dd96d48a9df0166147978f54c24a107615f5gidbb242017db542fe4232b62337b9d52c4e9de83a5eb1afff218db051b96690e3e&tw=285b6bcc3ba4342f2e1d054ca6415acfa395a367284f5e2bc797f9ad18dbf821&version=v2'
 
 export const ZOHO_HIDDEN_FIELDS = {
-  xnQsjsdp: 'cbbd6287b68a5a467f49c8dfdac4243190f2604b0cd61d7a17e3c4d34c8d566e',
+  xnQsjsdp: 'aae26cc989b3b8a573442ff0b6c8bca9b25356a82a0171a9220097c194938580',
   xmIwtLD:
-    'aa116b1e863b0cdc5943fa47cc2cd9b29019b05189af72be3586283d1b2096599994d19b355c563082cd1279def92f53',
+    '467c9a554b3a3edf7533f92d6217d32e86da4664ba40bf105291baca10ef02fc6b83790daa345d55a7c9093b257d9b21',
   actionType: 'TGVhZHM=',
   returnURL: 'https://terminusdb.com/contact/thanks/',
   zc_gad: '',
@@ -56,5 +58,15 @@ export const CURRENT_SYSTEM_OPTIONS = [
   'Other',
 ] as const
 
-export const PRIVACY_URL = 'https://gettier.ai/privacy'
+export const PRIVACY_URL = 'https://gettier.ai/policy'
 export const TERMS_URL = 'https://gettier.ai/terms'
+
+export const RECAPTCHA_SITE_KEY = '6LejM0AuAAAAAPt7pEMt_pI948O8bPzOB4lTgBZw'
+export const RECAPTCHA_CONTAINER_ID = 'recap644732000017938047'
+export const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js'
+export const RECAPTCHA_ERROR =
+  'Captcha validation failed. If you are not a robot then please try again.'
+
+export const SALESIQ_SRC = 'https://salesiq.zoho.eu/widget'
+export const SALESIQ_WIDGET_CODE =
+  'siq7ba25c5237edde213903a8c71448d2e489c6fe6c7ef8b70492bb94f262d3f531'
