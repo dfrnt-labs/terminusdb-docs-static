@@ -70,7 +70,7 @@ export function Hero() {
                   Get started
                 </Button>
                 <TrackedLink
-                  href="https://bookings.gettier.ai/discovery"
+                  href="/contact/"
                   event="contact_cta"
                   eventProps={{ placement: 'hero', intent: 'enterprise' }}
                   className={buttonClass('outline-on-dark', 'lg', 'inline-flex items-center')}

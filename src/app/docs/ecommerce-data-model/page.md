@@ -452,7 +452,7 @@ This deletes the **shop_model** database. Only run it when you are done:
 
 ## Get help
 
-Need help with your own model? For dynamic assortments, hubs with pull request workflows and similar work, we and our partners can help. {% cta-link href="https://gettier.ai/connect" event="ecommerce_data_model_contact" %}Contact us{% /cta-link %} and tell us what you are building.
+Need help with your own model? For dynamic assortments, hubs with pull request workflows and similar work, we and our partners can help. {% cta-link href="/contact/" event="ecommerce_data_model_contact" %}Contact us{% /cta-link %} and tell us what you are building.
 
 ## Next steps
 

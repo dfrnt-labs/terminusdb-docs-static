@@ -348,7 +348,7 @@ This deletes the **taxonomy_model** database. Only run it when you are done:
 
 ## Next step: traits and inheritance
 
-The taxonomy on this page is data: categories are documents, and you change them like any other data. This is what makes a dynamic taxonomy possible. Teams can add, rename and move categories while the shop runs, without a schema change. With TerminusDB you can also review those changes in a pull request workflow: make them on a branch, look at the diff, and merge when the team agrees (see [Change request workflows](/docs/change-request-workflows/)). Both matter for a product taxonomy that many people work on. Want help with your own taxonomy? {% cta-link href="https://gettier.ai/connect" event="product_taxonomy_contact" %}Contact us{% /cta-link %} and tell us what you are building.
+The taxonomy on this page is data: categories are documents, and you change them like any other data. This is what makes a dynamic taxonomy possible. Teams can add, rename and move categories while the shop runs, without a schema change. With TerminusDB you can also review those changes in a pull request workflow: make them on a branch, look at the diff, and merge when the team agrees (see [Change request workflows](/docs/change-request-workflows/)). Both matter for a product taxonomy that many people work on. Want help with your own taxonomy? {% cta-link href="/contact/" event="product_taxonomy_contact" %}Contact us{% /cta-link %} and tell us what you are building.
 
 A strict tree is a good start. Real shops also need rules that cut across the tree: cheese and juice both spoil, wine and glasses both break. The next page shows how to model these as traits that the taxonomy classes inherit, and how to query them with WOQL:
 

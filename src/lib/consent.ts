@@ -6,6 +6,7 @@
 export const CONSENT_KEY = 'tdb-consent'
 export const CONSENT_VERSION = 1
 export const CONSENT_OPEN_EVENT = 'tdb-consent:open'
+export const CONSENT_CHANGE_EVENT = 'tdb-consent:change'
 export const PAGESENSE_SRC =
   'https://cdn-eu.pagesense.io/js/dfrntportal/f8362a538f154a008185ef60836499f5.js'
 const PAGESENSE_SCRIPT_ID = 'pagesense-script'
@@ -57,6 +58,20 @@ export function setConsent(analytics: boolean): Consent {
   } catch {
     // Storage blocked: the choice still applies to this page view.
   }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent(CONSENT_CHANGE_EVENT, { detail: consent }),
+    )
+  }
+  return consent
+}
+
+/** Accepts analytics consent and starts the consent-gated analytics. */
+export function acceptAnalyticsConsent(): Consent {
+  const consent = setConsent(true)
+  const plausible = (window as unknown as Record<string, unknown>).plausible
+  if (typeof plausible === 'function') plausible('consent_given')
+  loadPageSense()
   return consent
 }
 

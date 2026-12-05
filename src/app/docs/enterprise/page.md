@@ -18,7 +18,7 @@ TerminusDB Enterprise extends TerminusDB with increased performance and addition
 
 All enterprise features are additive — they extend the open-source TerminusDB core without changing its behavior. Existing databases, queries, and client integrations work unchanged.
 
-[Contact Gettier](https://gettier.ai/connect?utm_source=terminusdb) for more information on how to deploy the enterprise version.
+[Contact Gettier](/contact/) for more information on how to deploy the enterprise version.
 
 ## What Enterprise adds
 

@@ -41,7 +41,7 @@ TerminusDB Cloud is in early access. See [TerminusDB Cloud](/docs/cloud/) for ho
 
 ## Enterprise deployments
 
-[TerminusDB Enterprise](/docs/enterprise/) adds production features on top of the open source engine — document format endpoints (Turtle, RDF/XML, JSON-LD), observability, and backup tooling. For managed deployments on Azure, AWS, or Google Cloud, see [Deploy TerminusDB on Azure](/docs/deploy-on-azure/) or contact the team at [Gettier](https://gettier.ai/connect).
+[TerminusDB Enterprise](/docs/enterprise/) adds production features on top of the open source engine — document format endpoints (Turtle, RDF/XML, JSON-LD), observability, and backup tooling. For managed deployments on Azure, AWS, or Google Cloud, see [Deploy TerminusDB on Azure](/docs/deploy-on-azure/) or contact the team at [Gettier](/contact/).
 
 ## Open source commitment
 

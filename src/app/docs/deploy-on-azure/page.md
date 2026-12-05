@@ -21,7 +21,7 @@ TerminusDB is coming to the Azure Marketplace in **autumn 2026** — a VM image 
 
 ## Early access to managed deployments
 
-For early access to managed TerminusDB deployments — on **Azure**, **AWS**, or **Google Cloud** — and for other ways of running TerminusDB Enterprise in production, {% cta-link href="https://gettier.ai/connect" event="azure_contact" %}contact the team at Gettier{% /cta-link %}.
+For early access to managed TerminusDB deployments — on **Azure**, **AWS**, or **Google Cloud** — and for other ways of running TerminusDB Enterprise in production, {% cta-link href="/contact/" event="azure_contact" %}contact the team at Gettier{% /cta-link %}.
 
 Early access covers:
 

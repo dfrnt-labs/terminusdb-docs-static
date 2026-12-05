@@ -59,4 +59,4 @@ The fix is then released as an open source version of TerminusDB in a regular re
 
 ## Coordinated releases for customers
 
-Coordinated releases and early access are part of TerminusDB customer agreements, including TerminusDB on Azure. To learn more, {% cta-link href="https://gettier.ai/connect" event="security_contact" %}contact the team at Gettier{% /cta-link %}.
+Coordinated releases and early access are part of TerminusDB customer agreements, including TerminusDB on Azure. To learn more, {% cta-link href="/contact/" event="security_contact" %}contact the team at Gettier{% /cta-link %}.
