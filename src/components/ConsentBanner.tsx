@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 
 import {
+  CONSENT_CHANGE_EVENT,
   CONSENT_OPEN_EVENT,
+  acceptAnalyticsConsent,
   getConsent,
   loadPageSense,
   openConsentSettings,
@@ -48,8 +50,16 @@ export function ConsentBanner() {
         document.activeElement instanceof HTMLElement ? document.activeElement : null
       setOpen(true)
     }
+    function onConsentChange(event: Event) {
+      const consent = (event as CustomEvent<{ analytics?: boolean }>).detail
+      if (typeof consent?.analytics === 'boolean') setOpen(false)
+    }
     window.addEventListener(CONSENT_OPEN_EVENT, onOpen)
-    return () => window.removeEventListener(CONSENT_OPEN_EVENT, onOpen)
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange)
+    return () => {
+      window.removeEventListener(CONSENT_OPEN_EVENT, onOpen)
+      window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange)
+    }
   }, [])
 
   useEffect(() => {
@@ -57,12 +67,13 @@ export function ConsentBanner() {
   }, [open])
 
   function choose(analytics: boolean) {
-    setConsent(analytics)
-    const plausible = (window as unknown as Record<string, unknown>).plausible
-    if (typeof plausible === 'function') {
-      plausible(analytics ? 'consent_given' : 'consent_declined')
+    if (analytics) {
+      acceptAnalyticsConsent()
+    } else {
+      setConsent(false)
+      const plausible = (window as unknown as Record<string, unknown>).plausible
+      if (typeof plausible === 'function') plausible('consent_declined')
     }
-    if (analytics) loadPageSense()
     setOpen(false)
     returnFocusRef.current?.focus()
     returnFocusRef.current = null

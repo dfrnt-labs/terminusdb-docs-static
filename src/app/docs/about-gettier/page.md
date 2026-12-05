@@ -53,4 +53,4 @@ Learn more about [Gettier](https://gettier.ai) and try today.
 ## Next steps
 
 - New to TerminusDB? Start with [What is TerminusDB?](/docs/terminusdb-explanation/) and the [Quickstart](/docs/get-started/).
-- Want to talk about your use case, enterprise support, or managed hosting? {% cta-link href="https://gettier.ai/connect" event="about_contact" %}Talk to us{% /cta-link %}.
+- Want to talk about your use case, enterprise support, or managed hosting? {% cta-link href="/contact/" event="about_contact" %}Talk to us{% /cta-link %}.

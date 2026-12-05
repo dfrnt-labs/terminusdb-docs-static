@@ -29,7 +29,7 @@ TerminusDB is open source under Apache 2.0 and runs anywhere Docker does. See th
 
 ### Managed TerminusDB Cloud
 
-Gettier, the team maintaining TerminusDB since 2025, hosts TerminusDB data products as a managed service — currently in early access. Managed deployments are available on Azure, AWS, or Google Cloud, and other TerminusDB Enterprise purchasing paths are open too: {% cta-link href="https://gettier.ai/connect" event="cloud_contact" %}contact the team at Gettier{% /cta-link %}.
+Gettier, the team maintaining TerminusDB since 2025, hosts TerminusDB data products as a managed service — currently in early access. Managed deployments are available on Azure, AWS, or Google Cloud, and other TerminusDB Enterprise purchasing paths are open too: {% cta-link href="/contact/" event="cloud_contact" %}contact the team at Gettier{% /cta-link %}.
 
 Already have an account? [Connect a client to your cloud instance](/docs/how-to-connect-terminusdb-cloud/).
 

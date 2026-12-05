@@ -147,7 +147,6 @@ const nextConfig = {
       { source: '/blog/category/:path*', destination: '/blog/', permanent: true },
       { source: '/blog/tag/:path*', destination: '/blog/', permanent: true },
       // Legacy top-level pages
-      { source: '/contact/', destination: '/#community', permanent: true },
       { source: '/terminuscms/', destination: '/docs/cloud/', permanent: true },
       // WordPress dated-path URLs for restored posts
       { source: '/blog/2020/09/20/hackathon-work-with-terminusdb-and-terminushub-to-built-a-versioned-controlled-knowledge-graph-of-all-of-human-history/', destination: '/blog/human-history-knowledge-graph/', permanent: true },

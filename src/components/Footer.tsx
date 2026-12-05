@@ -31,7 +31,6 @@ const footerLinks = {
     { title: 'Search', href: '/search/' },
   ],
   dfrnt: [
-    { title: 'Contact Us', href: 'https://gettier.ai/connect' },
     { title: 'Who Maintains TerminusDB', href: '/docs/about-gettier' },
     { title: 'About Gettier', href: 'https://gettier.ai' },
     { title: 'Support', href: 'https://support.dfrnt.com' },
@@ -127,6 +126,14 @@ export function Footer() {
               Gettier
             </h2>
             <ul className="mt-4 space-y-3">
+              <li>
+                <Link
+                  href="/contact/"
+                  className="text-sm text-slate-600 transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400"
+                >
+                  Contact Us
+                </Link>
+              </li>
               {footerLinks.dfrnt.map((link) => (
                 <li key={link.href}>
                   <a

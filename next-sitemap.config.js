@@ -146,7 +146,7 @@ module.exports = {
   // Exclude /docs/topics/* from the sitemap to avoid content dilution.
   // These are navigational aggregation pages (tag indexes, topic graph),
   // not canonical content pages.
-  exclude: ['/docs/topics', '/docs/topics/*'],
+  exclude: ['/docs/topics', '/docs/topics/*', '/contact/thanks'],
 
   transform: async (config, rawLoc) => {
     const loc = repairIndexLoc(rawLoc)
@@ -155,6 +155,10 @@ module.exports = {
 
     // Defensive: also skip topics paths in case the exclude glob misses
     // trailing-slash variants.
+    if (slug === 'contact/thanks') {
+      return null
+    }
+
     if (slug === 'docs/topics' || slug.startsWith('docs/topics/')) {
       return null
     }

@@ -83,4 +83,4 @@ The old pages are removed. Their links now lead to the pages below.
 
 ## Still need help?
 
-If you used one of these products and you are not sure what to do next, we are happy to help. {% cta-link href="https://gettier.ai/connect" event="legacy_contact" %}Contact the team at Gettier{% /cta-link %}.
+If you used one of these products and you are not sure what to do next, we are happy to help. {% cta-link href="/contact/" event="legacy_contact" %}Contact the team at Gettier{% /cta-link %}.

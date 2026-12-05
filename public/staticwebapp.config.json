@@ -535,11 +535,6 @@
       "statusCode": 301
     },
     {
-      "route": "/contact",
-      "redirect": "/#community",
-      "statusCode": 301
-    },
-    {
       "route": "/terminuscms",
       "redirect": "/docs/cloud/",
       "statusCode": 301
