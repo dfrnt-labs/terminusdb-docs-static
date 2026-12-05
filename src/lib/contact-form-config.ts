@@ -66,7 +66,3 @@ export const RECAPTCHA_CONTAINER_ID = 'recap644732000017938047'
 export const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js'
 export const RECAPTCHA_ERROR =
   'Captcha validation failed. If you are not a robot then please try again.'
-
-export const SALESIQ_SRC = 'https://salesiq.zoho.eu/widget'
-export const SALESIQ_WIDGET_CODE =
-  'siq7ba25c5237edde213903a8c71448d2e489c6fe6c7ef8b70492bb94f262d3f531'

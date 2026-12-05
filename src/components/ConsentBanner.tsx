@@ -8,7 +8,7 @@ import {
   CONSENT_OPEN_EVENT,
   acceptAnalyticsConsent,
   getConsent,
-  loadPageSense,
+  loadConsentScripts,
   openConsentSettings,
   setConsent,
 } from '@/lib/consent'
@@ -20,7 +20,7 @@ const choiceButton =
 
 /**
  * Own cookie banner. Rendered from the static bundle with no network calls.
- * PageSense loads only after "Accept"; Plausible (cookieless) is not gated.
+ * PageSense and SalesIQ load only after "Accept"; Plausible (cookieless) is not gated.
  */
 export function ConsentBanner() {
   // The dialog is always in the static markup; an inline head script and React
@@ -42,7 +42,7 @@ export function ConsentBanner() {
     const w = window as unknown as Record<string, unknown>
     w.pagesense = w.pagesense || []
     const consent = getConsent()
-    if (consent?.analytics) loadPageSense()
+    if (consent?.analytics) loadConsentScripts()
     else if (!consent) setOpen(true)
 
     function onOpen() {

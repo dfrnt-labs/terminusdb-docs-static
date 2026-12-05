@@ -9,7 +9,10 @@ import {
   CONSENT_CHANGE_EVENT,
   CONSENT_VERSION,
   PAGESENSE_SRC,
+  SALESIQ_SRC,
+  loadConsentScripts,
   loadPageSense,
+  loadSalesIq,
   parseConsent,
   setConsent,
 } from "./consent.ts"
@@ -54,6 +57,72 @@ describe("loadPageSense", () => {
       assert.equal(inserted[0].src.includes("cdd3332c50bb410281516caefcb8a2d7"), true)
     } finally {
       delete globalThis.document
+    }
+  })
+})
+
+function fakePage() {
+  const inserted = []
+  const parent = { appendChild: (script) => inserted.push(script) }
+  globalThis.document = {
+    createElement: () => ({}),
+    head: parent,
+    body: parent,
+    getElementById: (id) => inserted.find((script) => script.id === id) ?? null,
+  }
+  globalThis.window = {}
+  return inserted
+}
+
+function cleanPage() {
+  delete globalThis.document
+  delete globalThis.window
+}
+
+describe("loadSalesIq", () => {
+  it("uses Zoho's EU snippet and installs it only once", () => {
+    const inserted = fakePage()
+    try {
+      loadSalesIq()
+      loadSalesIq()
+
+      assert.equal(inserted.length, 1)
+      assert.equal(inserted[0].id, "zsiqscript")
+      assert.equal(inserted[0].defer, true)
+      assert.equal(inserted[0].src, SALESIQ_SRC)
+      assert.match(SALESIQ_SRC, /^https:\/\/salesiq\.zohopublic\.eu\/widget\?wc=siq7ba25c/)
+      assert.equal(typeof globalThis.window.$zoho.salesiq.ready, "function")
+    } finally {
+      cleanPage()
+    }
+  })
+
+  it("keeps an existing $zoho.salesiq object", () => {
+    fakePage()
+    try {
+      const existing = { ready() {}, visitor: {} }
+      globalThis.window.$zoho = { salesiq: existing }
+      loadSalesIq()
+      assert.equal(globalThis.window.$zoho.salesiq, existing)
+    } finally {
+      cleanPage()
+    }
+  })
+})
+
+describe("loadConsentScripts", () => {
+  it("loads PageSense and SalesIQ once each, however often it runs", () => {
+    const inserted = fakePage()
+    try {
+      loadConsentScripts()
+      loadConsentScripts()
+
+      assert.deepEqual(
+        inserted.map((script) => script.id).sort(),
+        ["pagesense-script", "zsiqscript"],
+      )
+    } finally {
+      cleanPage()
     }
   })
 })

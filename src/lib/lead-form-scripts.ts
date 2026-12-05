@@ -1,10 +1,11 @@
 import {
   RECAPTCHA_SRC,
-  SALESIQ_SRC,
-  SALESIQ_WIDGET_CODE,
   ZOHO_ANALYTICS_SRC,
   ZOHO_WEBFORM_NUMBER,
 } from '@/lib/contact-form-config'
+
+/** SalesIQ loads site-wide after consent; the form calls it again on the privacy tick. */
+export { loadSalesIq } from '@/lib/consent'
 
 /**
  * Script loaders for the contact form. Each one adds its script tag once per
@@ -36,9 +37,7 @@ type SalesIqVisitor = {
 
 type ZohoGlobal = {
   salesiq?: {
-    widgetcode: string
-    values: Record<string, unknown>
-    ready: () => void
+    ready?: () => void
     visitor?: SalesIqVisitor
   }
 }
@@ -98,22 +97,6 @@ export function loadRecaptcha(): Promise<Grecaptcha> {
   return recaptchaPromise
 }
 
-/** Loads the Zoho SalesIQ widget once. */
-export function loadSalesIq() {
-  const w = leadWindow()
-  w.$zoho = w.$zoho || {}
-  w.$zoho.salesiq = w.$zoho.salesiq || {
-    widgetcode: SALESIQ_WIDGET_CODE,
-    values: {},
-    ready() {},
-  }
-  if (document.getElementById('zsiqscript')) return
-  const script = document.createElement('script')
-  script.id = 'zsiqscript'
-  script.defer = true
-  script.src = SALESIQ_SRC
-  document.body.appendChild(script)
-}
 
 /** Zoho's trackVisitor: links the lead to the SalesIQ visitor. Never throws. */
 export function trackSalesIqVisitor(
