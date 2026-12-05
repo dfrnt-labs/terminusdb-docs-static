@@ -57,7 +57,7 @@ TerminusDB implements Datalog through **WOQL** (Web Object Query Language), whic
 
 ### RDF: The Data Model
 
-TerminusDB stores data using **RDF** (Resource Description Framework) — a W3C standard for representing information as a graph. Understanding RDF is helps understand how Datalog queries work in TerminusDB in the document graph.
+[TerminusDB](/docs/terminusdb-explanation/) stores data using **RDF** (Resource Description Framework) — a W3C standard for representing information as a graph. Understanding RDF helps you understand how Datalog queries work in TerminusDB in the document graph.
 
 In RDF, all data is expressed as **triples** — statements with three parts:
 - **Subject** — the resource being described (a node in the graph)
