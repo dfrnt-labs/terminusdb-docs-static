@@ -67,6 +67,17 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Keep history URLs same-origin when the page is served through a proxy
+            that injects <base href="https://terminusdb.com/..."> (e.g. Zoho PageSense
+            heatmap editor at pagesense-proxy.eu). Next.js calls history.replaceState
+            with a relative URL, which resolves against <base> to terminusdb.com and
+            throws a SecurityError. Must run before the Next.js runtime. No-op when the
+            URL is already same-origin. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var h=window.history;if(!h)return;function fix(url){if(url==null)return url;try{var u=new URL(String(url),document.baseURI);if(u.origin!==location.origin)return location.origin+u.pathname+u.search+u.hash}catch(e){}return url}['pushState','replaceState'].forEach(function(m){var orig=h[m];if(typeof orig!=='function')return;h[m]=function(state,title,url){try{return arguments.length>2?orig.call(this,state,title,fix(url)):orig.apply(this,arguments)}catch(e){if(e&&e.name==='SecurityError')return;throw e}}})})()`,
+          }}
+        />
         {/* Reload once when a deploy leaves a cached page pointing at chunks
             that no longer exist; mirrors src/lib/chunk-error.ts. */}
         <script
