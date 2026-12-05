@@ -32,7 +32,8 @@ const roleCode = `{
   label: "Knowledge Ninja",
   skills: ["branch", "merge", "time-travel", "datalog"],
   "add-on-roles": ["Role/CowDuckFriend"],
-  note: "You followed a link. That's graph traversal. You're hired."
+  note: "You followed a link. " +
+    "That's graph traversal. You're hired."
 }`
 
 const tabs = [
@@ -130,7 +131,7 @@ export function Hero() {
               <div className="relative rounded-2xl bg-[#0A101F]/80 ring-1 ring-white/10 backdrop-blur-sm">
                 <div className="absolute -top-px right-11 left-20 h-px bg-linear-to-r from-sky-300/0 via-sky-300/70 to-sky-300/0" />
                 <div className="absolute right-20 -bottom-px left-11 h-px bg-linear-to-r from-blue-400/0 via-blue-400 to-blue-400/0" />
-                <div className="min-h-[22.625rem] pt-6 pb-4 pl-4">
+                <div className="pt-6 pb-4 pl-4">
                   <TrafficLightsIcon className="h-2.5 w-auto stroke-slate-500/30" />
                   <div className="mt-4 flex space-x-2 text-xs">
                     {tabs.map((tab) => {
@@ -142,7 +143,7 @@ export function Hero() {
                           aria-pressed={isActive}
                           onClick={() => selectTab(tab.id)}
                           className={clsx(
-                            'flex h-6 rounded-full',
+                            'flex h-6 cursor-text rounded-full select-text',
                             isActive
                               ? 'bg-linear-to-r from-sky-400/30 via-sky-400 to-sky-400/30 p-px font-medium text-sky-300'
                               : 'text-slate-500',
