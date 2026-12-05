@@ -44,7 +44,13 @@ const chunkBlob = jsFiles.map((f) => readFileSync(f, "utf8")).join("\n");
 // 'dark' every compound .dark .dark\:x rule dies and dark mode breaks.
 const runtimeClasses = "dark hidden active relative group/cell";
 
-const tokenize = (text) => text.match(/[^\s"'`{}<>()]+/g) || [];
+// Two passes: split on () for code-ish tokens, and keep () so Tailwind
+// arbitrary values like lg:left-[calc(50%+14rem)] or
+// [mask-image:linear-gradient(...)] survive as whole class names.
+const tokenize = (text) => [
+  ...(text.match(/[^\s"'`{}<>()]+/g) || []),
+  ...(text.match(/[^\s"'`{}<>]+/g) || []),
+];
 const baseCandidates = new Set(tokenize(chunkBlob + "\n" + runtimeClasses));
 
 // Keep a selector when every class/id/tag it names is a candidate — including
