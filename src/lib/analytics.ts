@@ -5,14 +5,25 @@
  */
 export type EventProps = Record<string, string | number | boolean>
 
+type Plausible = ((...args: unknown[]) => void) & { q?: unknown[][] }
+
+function ensurePlausible(w: Record<string, unknown>): Plausible {
+  const existing = w.plausible as Plausible | undefined
+  if (typeof existing === 'function') return existing
+
+  const queue: Plausible = (...args: unknown[]) => {
+    queue.q = queue.q || []
+    queue.q.push(args)
+  }
+  w.plausible = queue
+  return queue
+}
+
 export function trackEvent(name: string, props: EventProps = {}) {
   if (typeof window === 'undefined') return
   const w = window as unknown as Record<string, unknown>
 
-  const plausible = w.plausible as ((...args: unknown[]) => void) | undefined
-  if (typeof plausible === 'function') {
-    plausible(name, { props })
-  }
+  ensurePlausible(w)(name, { props })
 
   const pagesense = w.pagesense as unknown[] | undefined
   if (Array.isArray(pagesense)) {

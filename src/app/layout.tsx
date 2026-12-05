@@ -67,6 +67,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Reload once when a deploy leaves a cached page pointing at chunks
+            that no longer exist; mirrors src/lib/chunk-error.ts. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function reloadOnce(){var key='tdb-chunk-reload:'+location.pathname+location.search;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){return}location.reload()}function matches(error,message){var name=error&&error.name,text=message||(typeof error==='string'?error:error&&error.message)||'';return name==='ChunkLoadError'||text.indexOf('Loading chunk')!==-1||text.indexOf('Loading CSS chunk')!==-1||text.indexOf('Failed to fetch dynamically imported module')!==-1||text.indexOf('error loading dynamically imported module')!==-1||text.indexOf('Importing a module script failed')!==-1}window.addEventListener('error',function(event){var target=event.target,tag=target&&target.tagName,url=target&&(target.src||target.href);if((tag==='SCRIPT'||tag==='LINK')&&typeof url==='string'&&url.indexOf('/_next/static/')!==-1){reloadOnce();return}if(matches(event.error,event.message))reloadOnce()},true);window.addEventListener('unhandledrejection',function(event){if(matches(event.reason))reloadOnce()})})()`,
+          }}
+        />
         {/* Reveals the SSR'd consent banner before hydration when the visitor
             has no stored choice; mirrors parseConsent in src/lib/consent.ts. */}
         <script
