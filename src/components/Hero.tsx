@@ -1,4 +1,6 @@
-import { Fragment } from 'react'
+'use client'
+
+import { Fragment, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { Highlight } from 'prism-react-renderer'
 
@@ -6,6 +8,7 @@ import { Button, buttonClass } from '@/components/Button'
 import { TrackedLink } from '@/components/TrackedLink'
 import { FreshnessIndicator } from '@/components/FreshnessIndicator'
 import { HeroBackground } from '@/components/HeroBackground'
+import { trackEvent } from '@/lib/analytics'
 import { countPagesUpdatedThisMonth } from '@/lib/freshnessCount'
 // Decorative glows, sampled from the retired blur-*.webp images.
 // Pure CSS keeps them off the LCP path — a background-image counts as an
@@ -16,18 +19,28 @@ const blurIndigo =
   'radial-gradient(circle, rgb(127 142 246 / 20%), transparent 70%)'
 
 const codeLanguage = 'typescript'
-const code = `{
+const personCode = `{
   "@type": "Person",
   "@id": "Person/IE010103",
   name: "John Doe",
   role: "Role/KnowledgeNinja",
   email: "john.doe@RustyGearsInc.com"
 }`
+const roleCode = `{
+  "@type": "Role",
+  "@id": "Role/KnowledgeNinja",
+  label: "Knowledge Ninja",
+  skills: ["branch", "merge", "time-travel", "datalog"],
+  "add-on-role": "CowDuckFriend",
+  note: "You followed a link. That's graph traversal. You're hired."
+}`
 
 const tabs = [
-  { name: 'Person/IE010103', isActive: true },
-  { name: 'Role/KnowledgeNinja', isActive: false },
-]
+  { id: 'person', name: 'Person/IE010103', code: personCode },
+  { id: 'role', name: 'Role/KnowledgeNinja', code: roleCode },
+] as const
+
+type TabId = (typeof tabs)[number]['id']
 
 function TrafficLightsIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -41,6 +54,16 @@ function TrafficLightsIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export function Hero() {
   const freshnessCount = countPagesUpdatedThisMonth()
+  const [activeTab, setActiveTab] = useState<TabId>('person')
+  const roleOpened = useRef(false)
+  const activeDocument = tabs.find((tab) => tab.id === activeTab) ?? tabs[0]
+
+  function selectTab(tabId: TabId) {
+    setActiveTab(tabId)
+    if (tabId !== 'role' || roleOpened.current) return
+    roleOpened.current = true
+    trackEvent('easter_egg_open', { placement: 'hero-pane' })
+  }
 
   return (
     <div className="overflow-hidden bg-slate-900 dark:mt-[-4.75rem] dark:-mb-32 dark:pt-[4.75rem] dark:pb-32">
@@ -107,29 +130,35 @@ export function Hero() {
               <div className="relative rounded-2xl bg-[#0A101F]/80 ring-1 ring-white/10 backdrop-blur-sm">
                 <div className="absolute -top-px right-11 left-20 h-px bg-linear-to-r from-sky-300/0 via-sky-300/70 to-sky-300/0" />
                 <div className="absolute right-20 -bottom-px left-11 h-px bg-linear-to-r from-blue-400/0 via-blue-400 to-blue-400/0" />
-                <div className="pt-6 pb-4 pl-4">
+                <div className="min-h-[22.625rem] pt-6 pb-4 pl-4">
                   <TrafficLightsIcon className="h-2.5 w-auto stroke-slate-500/30" />
                   <div className="mt-4 flex space-x-2 text-xs">
-                    {tabs.map((tab) => (
-                      <div
-                        key={tab.name}
-                        className={clsx(
-                          'flex h-6 rounded-full',
-                          tab.isActive
-                            ? 'bg-linear-to-r from-sky-400/30 via-sky-400 to-sky-400/30 p-px font-medium text-sky-300'
-                            : 'text-slate-500',
-                        )}
-                      >
-                        <div
+                    {tabs.map((tab) => {
+                      const isActive = tab.id === activeTab
+                      return (
+                        <button
+                          key={tab.name}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => selectTab(tab.id)}
                           className={clsx(
-                            'flex items-center rounded-full px-2.5',
-                            tab.isActive && 'bg-slate-800',
+                            'flex h-6 rounded-full',
+                            isActive
+                              ? 'bg-linear-to-r from-sky-400/30 via-sky-400 to-sky-400/30 p-px font-medium text-sky-300'
+                              : 'text-slate-500',
                           )}
                         >
-                          {tab.name}
-                        </div>
-                      </div>
-                    ))}
+                          <span
+                            className={clsx(
+                              'flex items-center rounded-full px-2.5',
+                              isActive && 'bg-slate-800',
+                            )}
+                          >
+                            {tab.name}
+                          </span>
+                        </button>
+                      )
+                    })}
                   </div>
                   <div className="mt-6 flex items-start px-1 text-sm">
                     <div
@@ -137,7 +166,7 @@ export function Hero() {
                       className="border-r border-slate-300/5 pr-4 font-mono text-slate-600 select-none"
                     >
                       {Array.from({
-                        length: code.split('\n').length,
+                        length: activeDocument.code.split('\n').length,
                       }).map((_, index) => (
                         <Fragment key={index}>
                           {(index + 1).toString().padStart(2, '0')}
@@ -146,7 +175,7 @@ export function Hero() {
                       ))}
                     </div>
                     <Highlight
-                      code={code}
+                      code={activeDocument.code}
                       language={codeLanguage}
                       theme={{ plain: {}, styles: [] }}
                     >
@@ -180,6 +209,23 @@ export function Hero() {
                       )}
                     </Highlight>
                   </div>
+                  {activeTab === 'role' && (
+                    <p className="-mt-4 pr-4 pl-1 text-xs leading-4 text-slate-400">
+                      Want your data to work like this? We help teams switch to a
+                      knowledge graph database.{' '}
+                      <TrackedLink
+                        href="/contact/?from=easter-egg"
+                        event="contact_cta"
+                        eventProps={{
+                          placement: 'easter-egg',
+                          intent: 'enterprise',
+                        }}
+                        className="font-medium text-sky-300 underline underline-offset-2 hover:text-sky-200"
+                      >
+                        Talk to us →
+                      </TrackedLink>
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
