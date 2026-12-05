@@ -62,7 +62,7 @@ You read and write whole documents as JSON, and TerminusDB stores them as triple
 The two terms are often used as if they mean the same thing. They do not:
 
 - A **knowledge graph** is the *model*: the meaning of your data, the kinds of things that exist, and how they relate. It is usually described with an ontology or a schema.
-- A **graph database** is the *engine*: software that stores nodes, edges and properties, and lets you traverse them quickly.
+- A **graph database** is the *engine*: software that stores nodes, edges and properties, and lets you traverse them quickly using, for example, [GraphQL](/docs/path-queries-in-graphql/) or another [query language](/docs/path-queries-in-woql/).
 
 Traditionally you had to pick one side. RDF triple stores are built around the model: they speak the language of meaning and ontologies, but many of them work under the open world assumption and give weaker guarantees about whether the data is complete and consistent. Property graph databases, such as Neo4j and TigerGraph, are built around the engine: they store and traverse nodes and edges well. Some of them let you declare node and edge types, but they do not usually hold an ontology-level model of what the data means, so that model often lives in the application.
 
