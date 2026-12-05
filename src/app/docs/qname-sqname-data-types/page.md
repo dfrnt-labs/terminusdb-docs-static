@@ -40,7 +40,7 @@ The prefix `xbrl` is bound globally to `https://xbrl.org/2021` (no trailing sepa
 
 Both types store values in expanded **Clark notation**:
 
-```
+```text
 {namespace-IRI}localname
 ```
 

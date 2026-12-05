@@ -99,7 +99,7 @@ curl -X PUT http://localhost:6363/api/prefix/admin/MyDatabase/api \
 
 ### Base Endpoint
 
-```
+```text
 /api/prefix/{organization}/{database}/{prefix_name}
 ```
 

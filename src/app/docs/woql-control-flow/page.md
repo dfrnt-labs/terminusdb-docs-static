@@ -48,7 +48,7 @@ The engine evaluates a query left to right. When it reaches a predicate that can
 
 Think of it as exploring a tree of possibilities:
 
-```
+```prolog
 and(
   triple(v.person, "city", v.city),     ← choice point: many people
   triple(v.person, "age", v.age),       ← for each person, look up age

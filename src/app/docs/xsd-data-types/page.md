@@ -67,7 +67,7 @@ Extensions such as for iso 8601 intervals exist with the xdd prefix in terminusd
 
 TerminusDB implements a type hierarchy where child types inherit from parent types. This enables type subsumption—a value of a child type can be used where a parent type is expected.
 
-```
+```text
 xsd:anySimpleType
 ├── xsd:string
 │   ├── xsd:normalizedString

@@ -47,7 +47,7 @@ This works, but it materializes every triple for the `timestamp` predicate befor
 
 ### Signature
 
-```
+```prolog
 triple_slice(Subject, Predicate, Object, Low, High)
 quad_slice(Subject, Predicate, Object, Low, High, Graph)
 ```

@@ -70,7 +70,7 @@ graph LR
 ```
 
 For example, "Alice knows Bob" becomes the triple:
-```
+```text
 subject: person/alice
 predicate: knows  
 object: person/bob
@@ -84,7 +84,7 @@ Similar to its super-set Prolog, Datalog is based on **predicates**. Think of pr
 
 In TerminusDB, the most fundamental predicate is `triple`, which directly queries the RDF data:
 
-```
+```prolog
 triple(Subject, Predicate, Object)
 ```
 

@@ -70,7 +70,7 @@ Half-open intervals have three properties that make them essential for computati
 
 Converting between inclusive and half-open is straightforward — add one day to the inclusive end:
 
-```
+```text
 Inclusive:   [2025-01-01, 2025-03-31]     ← xdd:dateRange
 Half-open:   [2025-01-01, 2025-04-01)     ← xdd:dateTimeInterval
                                   ↑
@@ -79,7 +79,7 @@ Half-open:   [2025-01-01, 2025-04-01)     ← xdd:dateTimeInterval
 
 And to convert back, subtract one day from the exclusive end:
 
-```
+```text
 Half-open:   [2025-01-01, 2025-04-01)     ← xdd:dateTimeInterval
 Inclusive:   [2025-01-01, 2025-03-31]     ← xdd:dateRange
                                   ↑
@@ -120,7 +120,7 @@ TerminusDB provides three types for temporal extent, each serving a different pu
 
 `xdd:dateTimeInterval` inherits from `xsd:duration`. This means any place that accepts a duration can also accept an interval, and intervals can be typecast to durations to extract the duration component.
 
-```
+```text
 xsd:anySimpleType
   └─ xsd:duration              ← pure durations (P3M, P1Y)
        ├─ xsd:yearMonthDuration
@@ -136,7 +136,7 @@ xsd:anySimpleType
 
 The type uses the ISO 8601 solidus (`/`) separator. All four interval forms are supported:
 
-```
+```text
 2025-01-01/2025-03-31              ← Form 1: start/end (dates); stored as 2025-01-01T00:00:00Z/2025-04-01T00:00:00Z
 2025-01-01T00:00:00Z/2025-04-01T00:00:00Z  ← Form 1: start/end (dateTimes)
 2025-01-01/P3M                     ← Form 2: start/duration
@@ -346,7 +346,7 @@ The 13 relations form 6 pairs of inverses plus `equals`:
 
 ### Timeline visualization
 
-```
+```text
 before:        X━━━━━━━┛         ┗━━━━━━━Y
 meets:         X━━━━━━━┫━━━━━━━Y
 overlaps:      X━━━━━━━╋━━━┛
