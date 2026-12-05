@@ -109,7 +109,7 @@ docker volume create terminusdb_volume
 ```
 
 You should see the output:
-```
+```text
 terminusdb_volume
 ```
 
@@ -120,7 +120,7 @@ docker volume ls
 ```
 
 You should see:
-```
+```text
 DRIVER    VOLUME NAME
 local     terminusdb_volume
 ```
@@ -135,7 +135,7 @@ docker compose up -d
 
 Wait for TerminusDB to start, then open your browser and navigate to:
 
-```
+```text
 http://localhost:6363/
 ```
 
@@ -248,7 +248,7 @@ docker compose up -d terminusdb-restored
 ```
 
 The restored instance will be available at:
-```
+```text
 http://localhost:6364/
 ```
 

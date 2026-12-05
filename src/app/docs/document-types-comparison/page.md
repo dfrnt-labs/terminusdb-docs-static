@@ -109,7 +109,7 @@ When any reference to a `@shared` document is removed (through parent deletion, 
 
 The liveness check counts **all** triples pointing to the target document, regardless of which field or class they originate from. Any reference from any document keeps the `@shared` document alive.
 
-```
+```text
 Article A ──notes──► Footnote/1 (@shared)
 Article B ──notes──► Footnote/1
 
