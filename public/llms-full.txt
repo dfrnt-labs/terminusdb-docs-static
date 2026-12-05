@@ -5251,6 +5251,8 @@ URL: https://terminusdb.com/docs/cloud/
 
 TerminusDB runs where you want it: on a cloud marketplace, on your own infrastructure, or as managed hosting. This page collects the hosting options for TerminusDB — formerly DFRNT Hub and TerminusCMS, one service and one lineage, now one product name.
 
+**Need managed TerminusDB or Enterprise?**
+
 ## Hosting options
 
 ### Azure Marketplace

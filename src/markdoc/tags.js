@@ -189,6 +189,8 @@ const tags = {
     attributes: {
       href: { type: String, required: true },
       event: { type: String },
+      placement: { type: String },
+      intent: { type: String },
     },
   },
   'cta-buttons': {
@@ -197,8 +199,12 @@ const tags = {
     attributes: {
       primaryText: { type: String },
       primaryHref: { type: String },
+      primaryEvent: { type: String },
+      primaryPlacement: { type: String },
+      primaryIntent: { type: String },
       secondaryText: { type: String },
       secondaryHref: { type: String },
+      size: { type: String },
     },
   },
   'task-heading': {

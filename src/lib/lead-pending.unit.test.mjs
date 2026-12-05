@@ -39,6 +39,14 @@ describe('consumeLeadPending', () => {
     assert.equal(consumeLeadPending(storage), null)
   })
 
+  it('keeps the contact source for the conversion event', () => {
+    const storage = memoryStorage({
+      [LEAD_PENDING_KEY]: JSON.stringify({ ...pending, from: 'cloud-top' }),
+    })
+
+    assert.equal(consumeLeadPending(storage)?.from, 'cloud-top')
+  })
+
   it('returns null when there is no pending submit', () => {
     assert.equal(consumeLeadPending(memoryStorage()), null)
   })

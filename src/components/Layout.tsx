@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
+import { buttonClass } from '@/components/Button'
 import { Hero } from '@/components/Hero'
 import { Logo } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
@@ -12,6 +13,7 @@ import { Navigation } from '@/components/Navigation'
 import { Search } from '@/components/Search'
 import { ThemeSelector } from '@/components/ThemeSelector'
 import { TopicsButton } from '@/components/TopicsButton'
+import { TrackedLink } from '@/components/TrackedLink'
 import { ScrollLink } from './ScrollLink'
 import { Footer } from '@/components/Footer'
 import { SlotProvider } from '@/components/RunnableFence/SlotContext'
@@ -26,6 +28,8 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export function Header() {
   let [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const hideContactCta = /^\/contact(?:\/thanks)?\/?$/.test(pathname)
 
   useEffect(() => {
     function onScroll() {
@@ -55,6 +59,22 @@ export function Header() {
           <Logo className="hidden h-8 w-auto lg:block" />
         </ScrollLink>
       </div>
+      {!hideContactCta && (
+        <TrackedLink
+          href="/contact/?from=header"
+          event="contact_cta"
+          eventProps={{ placement: 'header', intent: 'enterprise' }}
+          aria-label="Talk to us"
+          className={buttonClass(
+            'primary',
+            'sm',
+            'mr-3 whitespace-nowrap max-sm:px-2.5 max-sm:py-1.5 max-sm:text-xs sm:mr-4',
+          )}
+        >
+          <span aria-hidden="true" className="sm:hidden">Talk</span>
+          <span aria-hidden="true" className="hidden sm:inline">Talk to us</span>
+        </TrackedLink>
+      )}
       <div className="-my-5 mr-6 sm:mr-8 md:mr-0">
         <Search />
       </div>
