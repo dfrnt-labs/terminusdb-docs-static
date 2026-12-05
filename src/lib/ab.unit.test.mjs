@@ -79,3 +79,13 @@ describe("abScript", () => {
     assert.ok(!abScript(nasty).includes("</script>"))
   })
 })
+
+describe("abStyle", () => {
+  it("hides non-control variants by default and shows only the picked one", async () => {
+    const { abStyle } = await import("./ab.ts")
+    const css = abStyle({ t: { page: "/x/", weights: { A: 1, B: 1, C: 0 } } })
+    assert.ok(css.includes('[data-ab-variant]:not([data-ab-variant="A"]){display:none}'))
+    assert.ok(css.includes('html[data-ab-t="B"] [data-ab-test="t"][data-ab-variant="B"]{display:block}'))
+    assert.ok(!css.includes('"C"]{display:block}'))
+  })
+})
