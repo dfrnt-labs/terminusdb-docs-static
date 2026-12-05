@@ -21,6 +21,8 @@ media: []
 By the end of this guide, you will know how to traverse graph paths using TerminusDB's GraphQL path queries.
 
 *Path queries in GraphQL were added in [TerminusDB 10.1.10](/docs/releases/10-1-10-graphql-backlinks-path-queries/); whitespace in patterns was allowed from [11.1.9](/docs/releases/11-1-9-graphql-path-whitespace/).*
+
+Prefer WOQL? See [Path Queries in WOQL](/docs/path-queries-in-woql/).
 {% /callout %}
 
 > **Prerequisites:** TerminusDB running on `localhost:6363` with the Star Wars dataset cloned. If you haven't done this yet, follow the [Explore a Real Dataset](/docs/explore-a-real-dataset/) tutorial (Steps 1–2), or run:
