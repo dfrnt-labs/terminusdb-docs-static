@@ -31,7 +31,7 @@ const roleCode = `{
   "@id": "Role/KnowledgeNinja",
   label: "Knowledge Ninja",
   skills: ["branch", "merge", "time-travel", "datalog"],
-  "add-on-role": "CowDuckFriend",
+  "add-on-roles": ["Role/CowDuckFriend"],
   note: "You followed a link. That's graph traversal. You're hired."
 }`
 
