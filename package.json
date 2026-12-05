@@ -80,7 +80,6 @@
     "@types/react-highlight-words": "^0.16.4",
     "@types/swagger-ui-react": "^5.18.0",
     "axios": "^1.8.4",
-    "caniuse-lite": "^1.0.30001747",
     "cheerio": "^1.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

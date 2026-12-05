@@ -29,10 +29,8 @@ const personCode = `{
 const roleCode = `{
   "@type": "Role",
   "@id": "Role/KnowledgeNinja",
-  label: "Knowledge Ninja",
   skills: ["branch", "merge", "time-travel", "datalog"],
-  "add-on-roles": ["Role/CowDuckFriend"],
-  note: "You followed a link. " +
+  note: "You found a hidden CowDuck link." +
     "That's graph traversal. You're hired."
 }`
 
@@ -161,7 +159,7 @@ export function Hero() {
                       )
                     })}
                   </div>
-                  <div className="mt-6 flex items-start px-1 text-sm">
+                  <div className="mt-6 flex items-start px-1 text-xs">
                     <div
                       aria-hidden="true"
                       className="border-r border-slate-300/5 pr-4 font-mono text-slate-600 select-none"
@@ -212,8 +210,7 @@ export function Hero() {
                   </div>
                   {activeTab === 'role' && (
                     <p className="-mt-4 pr-4 pl-1 text-xs leading-4 text-slate-400">
-                      Want your data to work like this? We help teams switch to a
-                      knowledge graph database.{' '}
+                      Want your data in a graph? Switch to TerminusDB today.{' '}
                       <TrackedLink
                         href="/contact/?from=easter-egg"
                         event="contact_cta"
@@ -223,7 +220,7 @@ export function Hero() {
                         }}
                         className="font-medium text-sky-300 underline underline-offset-2 hover:text-sky-200"
                       >
-                        Talk to us →
+                        Talk&nbsp;to&nbsp;us&nbsp;→
                       </TrackedLink>
                     </p>
                   )}

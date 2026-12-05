@@ -72,7 +72,7 @@ export function Header() {
           )}
         >
           <span aria-hidden="true" className="sm:hidden">Talk</span>
-          <span aria-hidden="true" className="hidden sm:inline">Talk to us</span>
+          <span aria-hidden="true" className="hidden sm:inline">Talk to sales</span>
         </TrackedLink>
       )}
       <div className="-my-5 mr-6 sm:mr-8 md:mr-0">
