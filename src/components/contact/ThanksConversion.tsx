@@ -12,6 +12,7 @@ export function ThanksConversion() {
     trackEvent('contact_submit', {
       intent: pending.intent,
       category: pending.category,
+      ...(pending.from ? { from: pending.from } : {}),
     })
     trackPageSenseEvent('lead_submit')
   }, [])

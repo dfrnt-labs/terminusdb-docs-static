@@ -21,6 +21,11 @@ import {
   ZOHO_HONEYPOT_NAME,
   type LeadMagnetCategory,
 } from '@/lib/contact-form-config'
+import {
+  contactIntentForSource,
+  normalizeContactSource,
+  type ContactSource,
+} from '@/lib/contact-source'
 import { LEAD_PENDING_KEY } from '@/lib/lead-pending'
 
 type LeadFormProps = {
@@ -108,7 +113,8 @@ export function LeadForm({
   const [consentChecked, setConsentChecked] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [submitting, setSubmitting] = useState(false)
-  const leadIntent = intent.slice(0, 255)
+  const [contactSource, setContactSource] = useState<ContactSource>()
+  const leadIntent = contactIntentForSource(contactSource, intent)
 
   const ids = {
     firstName: `${reactId}-first-name`,
@@ -119,6 +125,14 @@ export function LeadForm({
     message: `${reactId}-message`,
     consent: `${reactId}-consent`,
   }
+
+  useEffect(() => {
+    setContactSource(
+      normalizeContactSource(
+        new URLSearchParams(window.location.search).get('from'),
+      ),
+    )
+  }, [])
 
   useEffect(() => {
     setConsentChecked(hasAnalyticsConsent())
@@ -185,7 +199,12 @@ export function LeadForm({
     try {
       window.sessionStorage.setItem(
         LEAD_PENDING_KEY,
-        JSON.stringify({ intent: leadIntent, category, ts: Date.now() }),
+        JSON.stringify({
+          intent: leadIntent,
+          category,
+          ...(contactSource ? { from: contactSource } : {}),
+          ts: Date.now(),
+        }),
       )
     } catch {
       // Storage blocked: the lead still posts, but the conversion cannot be counted.

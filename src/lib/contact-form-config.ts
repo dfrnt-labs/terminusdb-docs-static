@@ -33,7 +33,7 @@ export type LeadMagnetCategory = (typeof LEAD_MAGNET_CATEGORIES)[number]
 
 export const DEFAULT_LEAD_CATEGORY: LeadMagnetCategory =
   'TerminusDB Contact Us Lead'
-export const DEFAULT_CONTACT_INTENT = 'terminusdb-contact-us-form'
+export { DEFAULT_CONTACT_INTENT } from './contact-source'
 
 export const CURRENT_SYSTEM_OPTIONS = [
   '-None-',

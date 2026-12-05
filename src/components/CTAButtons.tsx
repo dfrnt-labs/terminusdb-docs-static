@@ -1,20 +1,28 @@
 'use client'
 
-import { Button, buttonClass } from './Button'
+import { Button, buttonClass, type ButtonSize } from './Button'
 import { CtaLink } from './CtaLink'
 
 interface CTAButtonsProps {
   primaryText?: string
   primaryHref?: string
+  primaryEvent?: string
+  primaryPlacement?: string
+  primaryIntent?: string
   secondaryText?: string
   secondaryHref?: string
+  size?: ButtonSize
 }
 
 export function CTAButtons({
   primaryText = "Try TerminusDB Cloud",
   primaryHref = "/docs/cloud",
+  primaryEvent,
+  primaryPlacement,
+  primaryIntent,
   secondaryText = "Run Docker Locally",
   secondaryHref = "/docs/install-terminusdb-as-a-docker-container",
+  size = 'lg',
 }: CTAButtonsProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -22,7 +30,10 @@ export function CTAButtons({
           first, so the click can carry a tracking reference onward. */}
       <CtaLink
         href={primaryHref}
-        className={buttonClass('primary-inverted', 'lg', 'inline-flex items-center gap-2')}
+        event={primaryEvent}
+        placement={primaryPlacement}
+        intent={primaryIntent}
+        className={buttonClass('primary-inverted', size, 'inline-flex items-center gap-2')}
       >
         {primaryText}
         <svg 
@@ -41,14 +52,16 @@ export function CTAButtons({
       </CtaLink>
 
       {/* Secondary CTA - Border variant, subtle */}
-      <Button
-        href={secondaryHref}
-        variant="secondary-outline"
-        size="lg"
-        className="inline-flex items-center gap-2"
-      >
-        {secondaryText}
-      </Button>
+      {secondaryText && secondaryHref && (
+        <Button
+          href={secondaryHref}
+          variant="secondary-outline"
+          size={size}
+          className="inline-flex items-center gap-2"
+        >
+          {secondaryText}
+        </Button>
+      )}
     </div>
   )
 }

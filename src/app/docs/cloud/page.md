@@ -17,6 +17,10 @@ nextjs:
 
 TerminusDB runs where you want it: on a cloud marketplace, on your own infrastructure, or as managed hosting. This page collects the hosting options for TerminusDB — formerly DFRNT Hub and TerminusCMS, one service and one lineage, now one product name.
 
+**Need managed TerminusDB or Enterprise?**
+
+{% cta-buttons primaryText="Talk to sales" primaryHref="/contact/?from=cloud-top" primaryEvent="contact_cta" primaryPlacement="cloud-top" primaryIntent="cloud" secondaryText="Self-host for free" secondaryHref="/docs/install-terminusdb-as-a-docker-container/" size="sm" /%}
+
 ## Hosting options
 
 ### Azure Marketplace
@@ -29,11 +33,13 @@ TerminusDB is open source under Apache 2.0 and runs anywhere Docker does. See th
 
 ### Managed TerminusDB Cloud
 
-Gettier, the team maintaining TerminusDB since 2025, hosts TerminusDB data products as a managed service — currently in early access. Managed deployments are available on Azure, AWS, or Google Cloud, and other TerminusDB Enterprise purchasing paths are open too: {% cta-link href="/contact/" event="cloud_contact" %}contact the team at Gettier{% /cta-link %}.
+Gettier, the team maintaining TerminusDB since 2025, hosts TerminusDB data products as a managed service — currently in early access. Managed deployments are available on Azure, AWS, or Google Cloud, and other TerminusDB Enterprise purchasing paths are open too: {% cta-link href="/contact/?from=cloud-inline" event="contact_cta" placement="cloud-inline" intent="cloud" %}contact the team at Gettier{% /cta-link %}.
 
 Already have an account? [Connect a client to your cloud instance](/docs/how-to-connect-terminusdb-cloud/).
 
 {% callout type="note" %}
 **Design partners wanted**
 We are building TerminusDB Cloud with a small group of design partners. If you run versioned or audit-heavy data workloads and want managed hosting that fits them, get in touch — early users shape what ships.
+
+{% cta-buttons primaryText="Talk to sales" primaryHref="/contact/?from=cloud-bottom" primaryEvent="contact_cta" primaryPlacement="cloud-bottom" primaryIntent="cloud" secondaryText="" secondaryHref="" size="sm" /%}
 {% /callout %}

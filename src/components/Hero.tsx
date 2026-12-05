@@ -70,7 +70,7 @@ export function Hero() {
                   Get started
                 </Button>
                 <TrackedLink
-                  href="/contact/"
+                  href="/contact/?from=hero"
                   event="contact_cta"
                   eventProps={{ placement: 'hero', intent: 'enterprise' }}
                   className={buttonClass('outline-on-dark', 'lg', 'inline-flex items-center')}
