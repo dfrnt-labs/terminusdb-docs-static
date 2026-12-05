@@ -8,6 +8,8 @@ import { describe, it } from "node:test"
 import {
   CONSENT_CHANGE_EVENT,
   CONSENT_VERSION,
+  PAGESENSE_SRC,
+  loadPageSense,
   parseConsent,
   setConsent,
 } from "./consent.ts"
@@ -29,6 +31,30 @@ describe("parseConsent", () => {
     assert.equal(parseConsent("[]"), null)
     assert.equal(parseConsent(JSON.stringify({ analytics: "yes", v: CONSENT_VERSION, at: "x" })), null)
     assert.equal(parseConsent(JSON.stringify({ analytics: true, v: 0, at: "x" })), null)
+  })
+})
+
+describe("loadPageSense", () => {
+  it("installs only the Marketing Automation project and only once", () => {
+    const inserted = []
+    globalThis.document = {
+      createElement: () => ({}),
+      head: {
+        appendChild: (script) => inserted.push(script),
+      },
+      getElementById: (id) => inserted.find((script) => script.id === id) ?? null,
+    }
+
+    try {
+      loadPageSense()
+      loadPageSense()
+
+      assert.equal(inserted.length, 1)
+      assert.equal(inserted[0].src, PAGESENSE_SRC)
+      assert.equal(inserted[0].src.includes("cdd3332c50bb410281516caefcb8a2d7"), true)
+    } finally {
+      delete globalThis.document
+    }
   })
 })
 

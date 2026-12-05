@@ -9,7 +9,7 @@ import { PlausibleAnalytics } from '@/components/PlausibleAnalytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import abTests from '@/config/ab-tests.json'
 import { abScript, abStyle } from '@/lib/ab'
-import { PAGESENSE_SRC_NEW } from '@/lib/consent'
+import { PAGESENSE_SRC } from '@/lib/consent'
 
 // import '@/styles/globals.css'
 import '@/styles/tailwind.css'
@@ -93,14 +93,14 @@ export default function RootLayout({
             to its popup. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=JSON.parse(localStorage.getItem('tdb-consent')),z=!!(window.opener&&/[?&]ps_verifyscript=/.test(location.search));if(!(c&&c.v===1&&typeof c.analytics==='boolean'&&typeof c.at==='string'))document.documentElement.dataset.consentVisible='';if(z){var s=document.createElement('script');s.id='pagesense-script-new';s.async=true;s.src=${JSON.stringify(PAGESENSE_SRC_NEW)};document.head.appendChild(s)}}catch(e){document.documentElement.dataset.consentVisible=''}`,
+            __html: `try{var c=JSON.parse(localStorage.getItem('tdb-consent')),z=!!(window.opener&&/[?&]ps_verifyscript=/.test(location.search));if(!(c&&c.v===1&&typeof c.analytics==='boolean'&&typeof c.at==='string'))document.documentElement.dataset.consentVisible='';if(z){var s=document.createElement('script');s.id='pagesense-script';s.async=true;s.src=${JSON.stringify(PAGESENSE_SRC)};document.head.appendChild(s)}}catch(e){document.documentElement.dataset.consentVisible=''}`,
           }}
         />
         {/* A/B assignment before first paint; no cookie or storage (see src/lib/ab.ts). */}
         <style dangerouslySetInnerHTML={{ __html: abStyle(abTests) }} />
         <script dangerouslySetInnerHTML={{ __html: abScript(abTests) }} />
         {/* Zoho verification looks for this URL; text/plain exposes the consent-gated installation without fetching or executing it. */}
-        <script type="text/plain" async src={PAGESENSE_SRC_NEW} />
+        <script type="text/plain" async src={PAGESENSE_SRC} />
       </head>
       <body className="flex min-h-full bg-white dark:bg-slate-900">
         <Providers>
