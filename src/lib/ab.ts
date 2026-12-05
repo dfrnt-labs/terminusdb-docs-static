@@ -33,3 +33,26 @@ export function abScript(config: AbConfig): string {
   const json = JSON.stringify(config).replace(/</g, '\\u003c')
   return `(function(){var config=${json};var norm=function(p){p=String(p||'');return p!=='/'&&p.slice(-1)==='/'?p.slice(0,-1):p};var path=norm(window.location.pathname);var chosen={};var css=[];for(var test in config){var t=config[test];if(!t||!t.page||!t.weights)continue;if(norm(t.page)!==path)continue;var total=0;var variants=[];for(var v in t.weights){var w=Number(t.weights[v]);if(w>0){variants.push(v);total+=w}}if(!variants.length||total<=0)continue;var r=Math.random()*total;var acc=0;var pick=variants[variants.length-1];for(var i=0;i<variants.length;i++){acc+=Number(t.weights[variants[i]]);if(r<acc){pick=variants[i];break}}document.documentElement.setAttribute('data-ab-'+test,pick);chosen[test]=pick;css.push('[data-ab-test="'+test+'"][data-ab-variant]:not([data-ab-variant="'+pick+'"])')}if(css.length){var style=document.createElement('style');style.textContent=css.join(',')+'{display:none}';(document.head||document.documentElement).appendChild(style)}window.${AB_VARIANTS_GLOBAL}=chosen})()`
 }
+
+/**
+ * Static CSS for the <head>, rendered with the page. It hides every variant
+ * block except control "A" by default, and shows a block only when the inline
+ * script has picked it (data-ab-<test> on <html>). The inline script only runs
+ * on a full page load, so after a client-side navigation the visitor sees the
+ * control, never all variants at once.
+ */
+export function abStyle(config: AbConfig): string {
+  const rules = ['[data-ab-variant]:not([data-ab-variant="A"]){display:none}']
+  for (const test in config) {
+    const t = config[test]
+    if (!t || !t.weights) continue
+    for (const v in t.weights) {
+      if (v === 'A' || !(Number(t.weights[v]) > 0)) continue
+      const q = (x: string) => JSON.stringify(x)
+      rules.push(
+        `html[data-ab-${test}=${q(v)}] [data-ab-test=${q(test)}][data-ab-variant=${q(v)}]{display:block}`,
+      )
+    }
+  }
+  return rules.join('').replace(/</g, '\\3c ')
+}

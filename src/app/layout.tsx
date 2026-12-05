@@ -8,7 +8,7 @@ import { Layout } from '@/components/Layout'
 import { PlausibleAnalytics } from '@/components/PlausibleAnalytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import abTests from '@/config/ab-tests.json'
-import { abScript } from '@/lib/ab'
+import { abScript, abStyle } from '@/lib/ab'
 import { PAGESENSE_SRC_NEW } from '@/lib/consent'
 
 // import '@/styles/globals.css'
@@ -97,6 +97,7 @@ export default function RootLayout({
           }}
         />
         {/* A/B assignment before first paint; no cookie or storage (see src/lib/ab.ts). */}
+        <style dangerouslySetInnerHTML={{ __html: abStyle(abTests) }} />
         <script dangerouslySetInnerHTML={{ __html: abScript(abTests) }} />
         {/* Zoho verification looks for this URL; text/plain exposes the consent-gated installation without fetching or executing it. */}
         <script type="text/plain" async src={PAGESENSE_SRC_NEW} />
