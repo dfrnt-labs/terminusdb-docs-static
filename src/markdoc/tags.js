@@ -10,6 +10,7 @@ import { CallToAction } from '@/components/CallToAction'
 import { TopicCard, TopicGrid } from '@/components/TopicGrid'
 import { CTAButtons } from '@/components/CTAButtons'
 import { TaskHeading } from '@/components/TaskHeading'
+import { TutorialDialog } from '@/components/TutorialDialog'
 import { Walkthrough, WalkthroughStep } from '@/components/Walkthrough'
 import { LazyWoqlPlayground as WoqlPlayground } from '@/components/LazyWidgets'
 import { HttpExample } from '@/components/HttpExample'
@@ -23,6 +24,7 @@ import { ApiStep } from '@/components/ApiStep'
 import { Prerequisites } from '@/components/Prerequisites'
 import { GhMark, Tnum } from '@/components/InlineMarks'
 import { CtaLink } from '@/components/CtaLink'
+import { AbVariant } from '@/components/AbVariant'
 
 const tags = {
   gh: {
@@ -191,6 +193,16 @@ const tags = {
       event: { type: String },
       placement: { type: String },
       intent: { type: String },
+    },
+  },
+  // A/B test variant block: test is the id in src/config/ab-tests.json,
+  // variant is one of its weight keys. The inline head script shows exactly
+  // one variant and hides the others; links inside report ab_cta_click.
+  'ab-variant': {
+    render: AbVariant,
+    attributes: {
+      test: { type: String, required: true },
+      variant: { type: String, required: true },
     },
   },
   'cta-buttons': {
@@ -366,6 +378,13 @@ const tags = {
       fixture: { type: String, required: true },
     },
     selfClosing: true,
+  },
+  'tutorial-dialog': {
+    render: TutorialDialog,
+    attributes: {
+      title: { type: String, required: true },
+      buttonLabel: { type: String, default: 'Open tutorial' },
+    },
   },
   walkthrough: {
     render: Walkthrough,

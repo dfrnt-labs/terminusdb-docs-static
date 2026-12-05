@@ -18,6 +18,168 @@ media: []
 
 **Datalog** is a declarative logic language. You write facts and rules, and the engine finds every answer that follows from them. It is a small, safe subset of **Prolog**, and it is good at questions SQL finds hard, like "find all ancestors" or "who can reach whom" across any number of links.
 
+{% ab-variant test="datalog-next-step" variant="B" %}
+{% callout title="Run this in TerminusDB" %}
+[Get started](/docs/get-started/) clones the Star Wars dataset, so you can run a recursive query like this straight away. It finds every pair of people who have shared a vehicle as pilot, however many hops apart:
+
+```javascript
+let v = Vars("person1", "person2")
+path(v.person1, "(<pilot,pilot>)+", v.person2)
+```
+
+For queries that span data products, see [Datalog queries between data products](/docs/datalog-queries-between-data-products/).
+{% /callout %}
+{% /ab-variant %}
+
+{% ab-variant test="datalog-next-step" variant="C" %}
+**Try it: find ancestors in TerminusDB**
+
+{% tutorial-dialog title="Datalog tutorial" buttonLabel="Open tutorial" %}
+{% prerequisites-connected /%}
+
+**1. Load a tiny family graph.** Create `datalog-tutorial`, add a `Person` schema, and insert five people. Ada has mother Maria and father Jonas; Maria has mother Elena; Jonas has father Boris.
+
+{% http-example method="POST" path="/api/db/admin/datalog-tutorial" fixture="datalog-tutorial" %}
+{"label":"datalog-tutorial","comment":"Datalog tutorial"}
+{% /http-example %}
+
+{% http-example method="POST" path="/api/document/admin/datalog-tutorial?graph_type=schema&author=admin&message=Add+Person+schema" %}
+[
+  {
+    "@type": "Class",
+    "@id": "Person",
+    "@key": {"@type": "Lexical", "@fields": ["name"]},
+    "name": "xsd:string",
+    "mother": {"@class": "Person", "@type": "Optional"},
+    "father": {"@class": "Person", "@type": "Optional"}
+  }
+]
+{% /http-example %}
+
+{% http-example method="POST" path="/api/document/admin/datalog-tutorial?author=admin&message=Add+family+graph" %}
+[
+  {"@id": "Person/Ada", "@type": "Person", "name": "Ada", "mother": "Person/Maria", "father": "Person/Jonas"},
+  {"@id": "Person/Maria", "@type": "Person", "name": "Maria", "mother": "Person/Elena"},
+  {"@id": "Person/Jonas", "@type": "Person", "name": "Jonas", "father": "Person/Boris"},
+  {"@id": "Person/Elena", "@type": "Person", "name": "Elena"},
+  {"@id": "Person/Boris", "@type": "Person", "name": "Boris"}
+]
+{% /http-example %}
+
+**2. Ask for Ada's ancestors.** The path `(mother|father)+` follows mother or father links one or more times.
+
+{% http-example method="POST" path="/api/woql/admin/datalog-tutorial/local/branch/main" %}
+{% http-woql %}
+const query = WOQL.and(
+  WOQL.triple("v:Person", "name", WOQL.string("Ada")),
+  WOQL.path("v:Person", "(mother|father)+", "v:Ancestor"),
+  WOQL.triple("v:Ancestor", "name", "v:Name")
+);
+{% /http-woql %}
+```json
+{
+  "query": {
+    "@type": "And",
+    "and": [
+      {
+        "@type": "Triple",
+        "subject": {"@type": "NodeValue", "variable": "Person"},
+        "predicate": {"@type": "NodeValue", "node": "name"},
+        "object": {"@type": "DataValue", "data": "Ada"}
+      },
+      {
+        "@type": "Path",
+        "subject": {"@type": "Value", "variable": "Person"},
+        "pattern": {
+          "@type": "PathPlus",
+          "plus": {
+            "@type": "PathOr",
+            "or": [
+              {"@type": "PathPredicate", "predicate": "mother"},
+              {"@type": "PathPredicate", "predicate": "father"}
+            ]
+          }
+        },
+        "object": {"@type": "Value", "variable": "Ancestor"}
+      },
+      {
+        "@type": "Triple",
+        "subject": {"@type": "NodeValue", "variable": "Ancestor"},
+        "predicate": {"@type": "NodeValue", "node": "name"},
+        "object": {"@type": "DataValue", "variable": "Name"}
+      }
+    ]
+  }
+}
+```
+{% http-expected %}
+{"@type":"api:WoqlResponse","api:status":"api:success","api:variable_names":["Person","Ancestor","Name"]}
+{% /http-expected %}
+{% /http-example %}
+
+The query returns four names: **Maria**, **Jonas**, **Elena**, and **Boris**.
+
+**3. Change one fact and run it again.** Set Ada's mother to Elena, then run the same query. Maria is no longer an ancestor.
+
+{% http-example method="PUT" path="/api/document/admin/datalog-tutorial?author=admin&message=Change+Ada%27s+mother" %}
+{"@id":"Person/Ada","@type":"Person","name":"Ada","mother":"Person/Elena","father":"Person/Jonas"}
+{% /http-example %}
+
+{% http-example method="POST" path="/api/woql/admin/datalog-tutorial/local/branch/main" %}
+{% http-woql %}
+const query = WOQL.and(
+  WOQL.triple("v:Person", "name", WOQL.string("Ada")),
+  WOQL.path("v:Person", "(mother|father)+", "v:Ancestor"),
+  WOQL.triple("v:Ancestor", "name", "v:Name")
+);
+{% /http-woql %}
+```json
+{
+  "query": {
+    "@type": "And",
+    "and": [
+      {
+        "@type": "Triple",
+        "subject": {"@type": "NodeValue", "variable": "Person"},
+        "predicate": {"@type": "NodeValue", "node": "name"},
+        "object": {"@type": "DataValue", "data": "Ada"}
+      },
+      {
+        "@type": "Path",
+        "subject": {"@type": "Value", "variable": "Person"},
+        "pattern": {
+          "@type": "PathPlus",
+          "plus": {
+            "@type": "PathOr",
+            "or": [
+              {"@type": "PathPredicate", "predicate": "mother"},
+              {"@type": "PathPredicate", "predicate": "father"}
+            ]
+          }
+        },
+        "object": {"@type": "Value", "variable": "Ancestor"}
+      },
+      {
+        "@type": "Triple",
+        "subject": {"@type": "NodeValue", "variable": "Ancestor"},
+        "predicate": {"@type": "NodeValue", "node": "name"},
+        "object": {"@type": "DataValue", "variable": "Name"}
+      }
+    ]
+  }
+}
+```
+{% http-expected %}
+{"@type":"api:WoqlResponse","api:status":"api:success","api:variable_names":["Person","Ancestor","Name"]}
+{% /http-expected %}
+{% /http-example %}
+
+Now it returns **Elena**, **Jonas**, and **Boris**.
+
+**Next:** [the full tutorial](/docs/datalog-queries-between-data-products/) shows Datalog across data products. [Get started](/docs/get-started/) sets up your own database.
+{% /tutorial-dialog %}
+{% /ab-variant %}
+
 Its foundation is **first-order logic**, more exactly a subset called **Horn clauses**. This gives a clear and flexible way to handle multi-hop relationships that traditional query languages struggle with.
 
 The Datalog query language offers a logical framework with clarity and simplicity that makes it ideal for:

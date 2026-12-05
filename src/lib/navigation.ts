@@ -1366,3 +1366,20 @@ export const navigation: Navigation[] = [
     ],
   },
 ]
+
+export type NavigableLink = SubNavigation & { href: string }
+
+export function flattenNavigationLinks(links: SubNavigation[]): NavigableLink[] {
+  const result: NavigableLink[] = []
+
+  for (const link of links) {
+    if (link.href) {
+      result.push({ ...link, href: link.href })
+    }
+    if (link.links) {
+      result.push(...flattenNavigationLinks(link.links))
+    }
+  }
+
+  return result
+}

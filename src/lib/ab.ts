@@ -1,0 +1,35 @@
+/**
+ * A/B test framework for the static docs site.
+ *
+ * Tests are configured in src/config/ab-tests.json and inlined into a tiny
+ * inline <head> script (see layout.tsx) so a variant is assigned before first
+ * paint. Assignment uses Math.random only — no cookie or storage, so no
+ * consent is needed. All variants are rendered in the static HTML; the script
+ * sets data-ab-<test>="<variant>" on <html> and injects one CSS rule that hides
+ * the variant blocks the visitor was not assigned. The chosen variants are
+ * also exposed on window.__abVariants so Plausible can attach them to the
+ * pageview as the ab_variant custom property.
+ */
+
+export type AbTestConfig = {
+  /** Site path the test runs on, e.g. "/docs/what-is-datalog/". */
+  page: string
+  /** Variant id -> traffic weight. Need not sum to 1. */
+  weights: Record<string, number>
+}
+
+export type AbConfig = Record<string, AbTestConfig>
+
+/** window global holding { testId: variantId } for the current page. */
+export const AB_VARIANTS_GLOBAL = '__abVariants'
+
+/**
+ * Returns the source of the inline assignment script with the config baked in.
+ * Must stay dependency-free and synchronous: it runs during HTML parsing,
+ * before first paint and before any bundled script.
+ */
+export function abScript(config: AbConfig): string {
+  // Escape "<" so a config value can never close the surrounding <script>.
+  const json = JSON.stringify(config).replace(/</g, '\\u003c')
+  return `(function(){var config=${json};var norm=function(p){p=String(p||'');return p!=='/'&&p.slice(-1)==='/'?p.slice(0,-1):p};var path=norm(window.location.pathname);var chosen={};var css=[];for(var test in config){var t=config[test];if(!t||!t.page||!t.weights)continue;if(norm(t.page)!==path)continue;var total=0;var variants=[];for(var v in t.weights){var w=Number(t.weights[v]);if(w>0){variants.push(v);total+=w}}if(!variants.length||total<=0)continue;var r=Math.random()*total;var acc=0;var pick=variants[variants.length-1];for(var i=0;i<variants.length;i++){acc+=Number(t.weights[variants[i]]);if(r<acc){pick=variants[i];break}}document.documentElement.setAttribute('data-ab-'+test,pick);chosen[test]=pick;css.push('[data-ab-test="'+test+'"][data-ab-variant]:not([data-ab-variant="'+pick+'"])')}if(css.length){var style=document.createElement('style');style.textContent=css.join(',')+'{display:none}';(document.head||document.documentElement).appendChild(style)}window.${AB_VARIANTS_GLOBAL}=chosen})()`
+}
