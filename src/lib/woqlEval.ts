@@ -15,7 +15,7 @@ type JsonLd = Record<string, any>
 
 // All WOQL predicates available in the playground, generated from this list.
 const WOQL_PREDICATES = [
-  'eq', 'and', 'or', 'not', 'opt',
+  'eq', 'and', 'or', 'not', 'opt', 'path',
   'triple', 'quad', 'isa', 'select',
   'greater', 'less', 'gte', 'lte',
   'limit', 'order_by', 'group_by', 'length',
