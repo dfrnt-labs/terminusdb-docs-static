@@ -116,7 +116,20 @@ export function LeadForm({
     }
   }, [])
 
-  // Load scripts and render the captcha only after the privacy tick.
+  // The Zoho site key is an invisible reCAPTCHA v2 key. Run the check now; the
+  // callback writes the token into g-recaptcha-response and turns Submit on.
+  const runCaptcha = useCallback(() => {
+    const widget = widgetRef.current
+    if (!widget) return
+    try {
+      widget.api.reset(widget.id)
+      widget.api.execute(widget.id)
+    } catch {
+      setErrors((current) => ({ ...current, captcha: RECAPTCHA_ERROR }))
+    }
+  }, [])
+
+  // Load scripts and run the captcha only after the privacy tick.
   useEffect(() => {
     if (!view.loadScripts) return
     let cancelled = false
@@ -126,27 +139,31 @@ export function LeadForm({
       .then((api) => {
         const el = captchaRef.current
         if (cancelled || !el) return
-        if (widgetRef.current?.el === el) {
-          resetCaptcha()
-          return
+        if (widgetRef.current?.el !== el) {
+          widgetRef.current = {
+            api,
+            el,
+            id: api.render(el, {
+              sitekey: RECAPTCHA_SITE_KEY,
+              size: 'invisible',
+              badge: 'inline',
+              theme: 'light',
+              callback: () => {
+                setErrors((current) => ({ ...current, captcha: undefined }))
+                dispatch({ type: 'captcha-verified' })
+              },
+              'expired-callback': () => {
+                dispatch({ type: 'captcha-expired' })
+                runCaptcha()
+              },
+              'error-callback': () => {
+                dispatch({ type: 'captcha-expired' })
+                setErrors((current) => ({ ...current, captcha: RECAPTCHA_ERROR }))
+              },
+            }),
+          }
         }
-        widgetRef.current = {
-          api,
-          el,
-          id: api.render(el, {
-            sitekey: RECAPTCHA_SITE_KEY,
-            theme: 'light',
-            callback: () => {
-              setErrors((current) => ({ ...current, captcha: undefined }))
-              dispatch({ type: 'captcha-verified' })
-            },
-            'expired-callback': () => dispatch({ type: 'captcha-expired' }),
-            'error-callback': () => {
-              dispatch({ type: 'captcha-expired' })
-              setErrors((current) => ({ ...current, captcha: RECAPTCHA_ERROR }))
-            },
-          }),
-        }
+        runCaptcha()
       })
       .catch(() => {
         if (!cancelled) {
@@ -156,7 +173,7 @@ export function LeadForm({
     return () => {
       cancelled = true
     }
-  }, [view.loadScripts, resetCaptcha])
+  }, [view.loadScripts, runCaptcha])
 
   function handlePrivacyChange(accepted: boolean) {
     dispatch({ type: 'privacy', accepted })

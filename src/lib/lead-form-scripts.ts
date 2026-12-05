@@ -16,6 +16,8 @@ export type Grecaptcha = {
     container: HTMLElement,
     params: {
       sitekey: string
+      size?: 'normal' | 'compact' | 'invisible'
+      badge?: 'bottomright' | 'bottomleft' | 'inline'
       theme?: 'light' | 'dark'
       callback?: (token: string) => void
       'expired-callback'?: () => void
@@ -23,6 +25,7 @@ export type Grecaptcha = {
     },
   ) => number
   reset: (widgetId?: number) => void
+  execute: (widgetId?: number) => void
 }
 
 type SalesIqVisitor = {
