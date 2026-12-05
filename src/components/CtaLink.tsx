@@ -27,6 +27,8 @@ type CtaLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string
   event?: string
   eventProps?: EventProps
+  placement?: string
+  intent?: string
   children: ReactNode
 }
 
@@ -39,6 +41,8 @@ export function CtaLink({
   href,
   event = 'cloud_cta',
   eventProps,
+  placement,
+  intent,
   onClick,
   onAuxClick,
   children,
@@ -46,7 +50,14 @@ export function CtaLink({
 }: CtaLinkProps) {
   const stamp = (e: MouseEvent<HTMLAnchorElement>) => {
     const ref = clickRef()
-    trackEvent(event, { ref, link: href, page: window.location.pathname, ...eventProps })
+    trackEvent(event, {
+      ref,
+      link: href,
+      page: window.location.pathname,
+      ...(placement ? { placement } : {}),
+      ...(intent ? { intent } : {}),
+      ...eventProps,
+    })
     e.currentTarget.href = withRef(href, ref)
   }
 

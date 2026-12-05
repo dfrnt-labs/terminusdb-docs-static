@@ -539,7 +539,7 @@ for (let i = 0; i < 1000; i++) {
 ### Cannot Delete Document with JSON
 
 **Problem:**
-```
+```text
 Error: Cannot delete document - referenced by other documents
 ```
 

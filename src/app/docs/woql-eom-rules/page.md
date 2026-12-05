@@ -31,7 +31,7 @@ Days have a fixed length: 86,400 seconds. Weeks have a fixed length: 7 days. But
 
 This means "add 1 month" is ambiguous:
 
-```
+```text
 January 15 + 1 month = February 15     ← straightforward, day 15 exists
 January 31 + 1 month = February ???    ← February has no 31st day
 ```
@@ -91,7 +91,7 @@ Each row shows the start date, whether it is EOM, the result of adding one month
 
 Notice how EOM preservation creates a consistent chain:
 
-```
+```text
 Jan 31 → Feb 29 → Mar 31 → Apr 30 → May 31 → Jun 30 → Jul 31 → ...
 ```
 
@@ -101,7 +101,7 @@ Every date in this chain is the last day of its month. The chain never breaks. T
 
 The distinction between clamping and EOM matters when February is involved:
 
-```
+```text
 2020-01-30 + P1M = 2020-02-29    ← clamped (30 > 29)
 2020-01-31 + P1M = 2020-02-29    ← EOM preserved
 
@@ -264,7 +264,7 @@ WOQL.month_end_dates(v.accrual_date,
 
 A loan with monthly payments starting on Jan 31:
 
-```
+```text
 Payment 1:  2025-01-31  (start)
 Payment 2:  2025-02-28  (EOM: last day of Feb)
 Payment 3:  2025-03-31  (EOM: last day of Mar)

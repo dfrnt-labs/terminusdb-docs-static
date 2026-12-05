@@ -5,6 +5,7 @@ export const LEAD_PENDING_KEY = 'tdb_lead_pending'
 export type LeadPending = {
   intent: string
   category: LeadMagnetCategory
+  from?: string
   ts: number
 }
 
@@ -23,13 +24,15 @@ export function parseLeadPending(raw: string | null): LeadPending | null {
       typeof pending.category !== 'string' ||
       pending.category.length === 0 ||
       typeof pending.ts !== 'number' ||
-      !Number.isFinite(pending.ts)
+      !Number.isFinite(pending.ts) ||
+      (pending.from !== undefined && typeof pending.from !== 'string')
     ) {
       return null
     }
     return {
       intent: pending.intent,
       category: pending.category as LeadMagnetCategory,
+      ...(pending.from ? { from: pending.from } : {}),
       ts: pending.ts,
     }
   } catch {

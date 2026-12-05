@@ -145,7 +145,7 @@ volumes:
 
 With a `Caddyfile`:
 
-```
+```text
 terminusdb.example.com {
     reverse_proxy terminusdb:6363
 }

@@ -357,7 +357,7 @@ echo "Database Resource ID: ${DB_RESOURCE_ID}"
 ```
 
 **Example Output:**
-```
+```text
 Database Resource ID: UserDatabase/SsGIjJtbWy0tHzBf
 ```
 

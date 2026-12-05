@@ -418,7 +418,7 @@ If two branches have the same `schema.layer_identifier` or `instance.layer_ident
 
 Layer identifiers are always 40 hexadecimal characters (160 bits), representing a SHA-1 hash:
 
-```
+```text
 a3f5e7b2c4d1f8e9a6b3c5d2e4f1a7b9c2d5e8f1
 ```
 
@@ -426,7 +426,7 @@ a3f5e7b2c4d1f8e9a6b3c5d2e4f1a7b9c2d5e8f1
 
 While you typically work with layer identifiers through GraphQL, TerminusDB stores the actual layer data in `.larch` files under the storage directory, organized by the first three characters of the identifier as a prefix:
 
-```
+```text
 storage/db_hash/a3f/a3f5e7b2c4d1f8e9a6b3c5d2e4f1a7b9c2d5e8f1.larch
 ```
 

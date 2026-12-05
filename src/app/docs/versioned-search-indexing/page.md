@@ -130,7 +130,7 @@ The `last_indexed_commit` field shows the latest indexed commit ID and `status: 
 
 Before embedding, TerminusDB renders each document into a plain text string using the GraphQL query and Handlebars template from the schema. For Yoda, the query `query($id: ID){ Character(id: $id) { name bio } }` extracts the `name` and `bio` fields, and the template `{{name}}. {{bio}}` produces:
 
-```
+```text
 Yoda. A wise old Jedi master, small and green.
 ```
 

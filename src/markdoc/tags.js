@@ -191,6 +191,8 @@ const tags = {
     attributes: {
       href: { type: String, required: true },
       event: { type: String },
+      placement: { type: String },
+      intent: { type: String },
     },
   },
   // A/B test variant block: test is the id in src/config/ab-tests.json,
@@ -209,8 +211,12 @@ const tags = {
     attributes: {
       primaryText: { type: String },
       primaryHref: { type: String },
+      primaryEvent: { type: String },
+      primaryPlacement: { type: String },
+      primaryIntent: { type: String },
       secondaryText: { type: String },
       secondaryHref: { type: String },
+      size: { type: String },
     },
   },
   'task-heading': {

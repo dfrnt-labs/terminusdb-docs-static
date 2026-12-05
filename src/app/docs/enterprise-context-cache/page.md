@@ -22,7 +22,7 @@ Remote JSON-LD contexts like `https://schema.org/` are large files that change i
 
 The context cache uses two storage locations under a single configurable path:
 
-```
+```text
 <cache_path>/
 ├── catalog/                  # Catalog directory (plain files)
 │   ├── catalog               # SWI-Prolog SGML Open catalog

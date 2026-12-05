@@ -33,7 +33,7 @@ A page is **done** when ALL of the following are true:
 
 ## Template for New Pages
 
-```
+```text
 src/app/docs/{page-slug}/tests/
   blocks.test.mjs    — All layers in one file
   DOD.md             — Coverage matrix + status

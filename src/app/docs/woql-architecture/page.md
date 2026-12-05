@@ -121,7 +121,7 @@ This is not a claim that WOQL applications are invulnerable to all security issu
 
 The execution boundary is clean and explicit:
 
-```
+```text
 ┌──────────────────┐          JSON-LD           ┌──────────────────┐
 │   Client (TS/Py) │  ──── AST over HTTP ────▶  │  TerminusDB      │
 │                  │                             │  Server           │

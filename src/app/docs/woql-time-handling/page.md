@@ -32,7 +32,7 @@ Most time-related bugs come from conflating four distinct concepts. Before learn
 
 An instant is a single point on the timeline. A filing timestamp. A trade execution time. A regulatory deadline.
 
-```
+```text
 2025-03-31T16:00:00Z      ← a specific moment
 2025-03-31                 ← a specific calendar date (implicitly the whole day)
 ```
@@ -43,7 +43,7 @@ In TerminusDB, instants are `xsd:date`, `xsd:dateTime`, or `xsd:dateTimeStamp` v
 
 A duration is a length of time with no anchor to the calendar. "90 days" is a duration. "3 months" is a duration. Neither tells you when something starts or ends.
 
-```
+```text
 P90D       ← 90 days
 P3M        ← 3 months (but 3 months from January 31 is not the same as 3 months from February 28)
 PT8H30M    ← 8 hours and 30 minutes
@@ -59,7 +59,7 @@ An interval is a duration anchored to specific dates. "Q1 2025" is an interval: 
 
 TerminusDB stores all `xdd:dateTimeInterval` endpoints as fully qualified UTC datetimes. When an endpoint is written as a plain `xsd:date` without a time component, the stored end is the **start of the next calendar day** at `00:00:00Z`. This follows the half-open convention used by XBRL-JSON and keeps the interval unambiguous.
 
-```
+```text
 2025-01-01/2025-04-01      ← what you type (Q1 2025, inclusive date end)
 2025-01-01T00:00:00Z/2025-04-02T00:00:00Z  ← how TerminusDB stores it
 ```
@@ -72,7 +72,7 @@ In TerminusDB, intervals are `xdd:dateTimeInterval` values. They answer *from wh
 
 Given two intervals, you can ask: does one come before the other? Do they overlap? Does one contain the other? Allen's Interval Algebra gives you exactly 13 possible answers, and exactly one of them is always correct.
 
-```
+```text
 Q1 meets Q2     ← Q1 ends exactly where Q2 starts
 Q2 during FY    ← Q2 is entirely contained within the fiscal year
 ```
@@ -294,7 +294,7 @@ lte(literal("0.1", "xsd:decimal"), literal("0.2", "xsd:decimal"))
 
 A general-purpose half-open range check. Equivalent to `gte(Value, Start), lt(Value, End)` but more readable and intentional.
 
-```
+```prolog
 in_range(Value, Start, End)
 ```
 
@@ -350,7 +350,7 @@ in_range(
 
 Generates a sequence of values in a half-open range `[Start, End)`. Works as both a **generator** (Value unbound → produces each value) and a **matcher** (Value ground → succeeds if value is in the sequence).
 
-```
+```prolog
 sequence(Value, Start, End)
 sequence(Value, Start, End, Step)
 sequence(Value, Start, End, Step, Count)

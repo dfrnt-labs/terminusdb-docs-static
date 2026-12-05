@@ -9,6 +9,7 @@ import { PlausibleAnalytics } from '@/components/PlausibleAnalytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import abTests from '@/config/ab-tests.json'
 import { abScript } from '@/lib/ab'
+import { PAGESENSE_SRC_NEW } from '@/lib/consent'
 
 // import '@/styles/globals.css'
 import '@/styles/tailwind.css'
@@ -87,15 +88,18 @@ export default function RootLayout({
             __html: `(function(){function reloadOnce(){var key='tdb-chunk-reload:'+location.pathname+location.search;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){return}location.reload()}function matches(error,message){var name=error&&error.name,text=message||(typeof error==='string'?error:error&&error.message)||'';return name==='ChunkLoadError'||text.indexOf('Loading chunk')!==-1||text.indexOf('Loading CSS chunk')!==-1||text.indexOf('Failed to fetch dynamically imported module')!==-1||text.indexOf('error loading dynamically imported module')!==-1||text.indexOf('Importing a module script failed')!==-1}window.addEventListener('error',function(event){var target=event.target,tag=target&&target.tagName,url=target&&(target.src||target.href);if((tag==='SCRIPT'||tag==='LINK')&&typeof url==='string'&&url.indexOf('/_next/static/')!==-1){reloadOnce();return}if(matches(event.error,event.message))reloadOnce()},true);window.addEventListener('unhandledrejection',function(event){if(matches(event.reason))reloadOnce()})})()`,
           }}
         />
-        {/* Reveals the SSR'd consent banner before hydration when the visitor
-            has no stored choice; mirrors parseConsent in src/lib/consent.ts. */}
+        {/* Reveals the SSR'd consent banner before hydration. Zoho verification
+            needs an executable script; window.opener confines the consent exception
+            to its popup. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=JSON.parse(localStorage.getItem('tdb-consent'));if(!(c&&c.v===1&&typeof c.analytics==='boolean'&&typeof c.at==='string'))document.documentElement.dataset.consentVisible=''}catch(e){document.documentElement.dataset.consentVisible=''}`,
+            __html: `try{var c=JSON.parse(localStorage.getItem('tdb-consent')),z=!!(window.opener&&/[?&]ps_verifyscript=/.test(location.search));if(!(c&&c.v===1&&typeof c.analytics==='boolean'&&typeof c.at==='string'))document.documentElement.dataset.consentVisible='';if(z){var s=document.createElement('script');s.id='pagesense-script-new';s.async=true;s.src=${JSON.stringify(PAGESENSE_SRC_NEW)};document.head.appendChild(s)}}catch(e){document.documentElement.dataset.consentVisible=''}`,
           }}
         />
         {/* A/B assignment before first paint; no cookie or storage (see src/lib/ab.ts). */}
         <script dangerouslySetInnerHTML={{ __html: abScript(abTests) }} />
+        {/* Zoho verification looks for this URL; text/plain exposes the consent-gated installation without fetching or executing it. */}
+        <script type="text/plain" async src={PAGESENSE_SRC_NEW} />
       </head>
       <body className="flex min-h-full bg-white dark:bg-slate-900">
         <Providers>

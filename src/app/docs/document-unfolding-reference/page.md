@@ -326,7 +326,7 @@ The unfolding implementation uses a **path stack** to track the current traversa
 For complex graphs with multiple interconnected cycles, each path is tracked independently. Nodes are expanded until they appear again in the current traversal path.
 
 **Graph:**
-```
+```text
 A → B → C → A (cycle)
 A → D → A (cycle)
 B → D
