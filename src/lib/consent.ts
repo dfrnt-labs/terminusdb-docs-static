@@ -8,14 +8,7 @@ export const CONSENT_VERSION = 1
 export const CONSENT_OPEN_EVENT = 'tdb-consent:open'
 export const CONSENT_CHANGE_EVENT = 'tdb-consent:change'
 export const PAGESENSE_SRC =
-  'https://cdn-eu.pagesense.io/js/dfrntportal/f8362a538f154a008185ef60836499f5.js'
-/** Second PageSense project. Both run side by side for a while; the old one is removed in Feb 2027. */
-export const PAGESENSE_SRC_NEW =
   'https://cdn-eu.pagesense.io/js/dfrntportal/cdd3332c50bb410281516caefcb8a2d7.js'
-const PAGESENSE_SCRIPTS = [
-  { id: 'pagesense-script', src: PAGESENSE_SRC },
-  { id: 'pagesense-script-new', src: PAGESENSE_SRC_NEW },
-]
 
 export type Consent = { analytics: boolean; v: number; at: string }
 
@@ -81,16 +74,14 @@ export function acceptAnalyticsConsent(): Consent {
   return consent
 }
 
-/** Injects each PageSense script once. Call only after consent. */
+/** Injects the PageSense script once. Call only after consent. */
 export function loadPageSense() {
-  for (const { id, src } of PAGESENSE_SCRIPTS) {
-    if (document.getElementById(id)) continue
-    const script = document.createElement('script')
-    script.id = id
-    script.async = true
-    script.src = src
-    document.head.appendChild(script)
-  }
+  if (document.getElementById('pagesense-script')) return
+  const script = document.createElement('script')
+  script.id = 'pagesense-script'
+  script.async = true
+  script.src = PAGESENSE_SRC
+  document.head.appendChild(script)
 }
 
 /** Reopens the consent banner (footer "Cookie settings"). */
