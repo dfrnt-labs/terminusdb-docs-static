@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'TerminusDB Pricing', description: 'C
 const faq: Array<[string,string]> = [
   ['Is self-hosting free?','Yes. The open-source database can be self-hosted under its open-source license. Operational responsibility stays with your team.'],
   ['Is there a fixed enterprise price?','Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required. The first step is a technical conversation.'],
-  ['Is managed cloud generally available?','Cloud and Azure work should be treated as preview/early-access unless the current docs state otherwise. Register interest rather than assuming production availability.'],
+  ['Is managed cloud generally available?','TerminusDB already runs under commercial agreements on production workloads. It can be deployed from the Azure Marketplace as a private offer, and AWS deployment is available to commercial design partners for the new cloud service. The new TerminusDB Cloud offering is not generally available yet; we continuously invite design partners.'],
 ]
 export default function PricingPage() {
   return <>
