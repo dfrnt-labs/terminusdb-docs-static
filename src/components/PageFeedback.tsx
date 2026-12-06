@@ -71,6 +71,15 @@ export function PageFeedback({ compact = false, showNewsletter = true }: { compa
         <div className="flex items-center gap-1">
           <button
             type="button"
+            onClick={() => handleFeedback('positive')}
+            className={buttonClass('positive')}
+            title="Yes, this page helped"
+            aria-label="Yes, this page helped"
+            aria-pressed={feedback === 'positive'}
+          >
+            <ThumbUpIcon className="h-4 w-4" />
+          </button><button
+            type="button"
             onClick={() => handleFeedback('negative')}
             className={buttonClass('negative')}
             title="No, this page didn't help"
@@ -79,16 +88,7 @@ export function PageFeedback({ compact = false, showNewsletter = true }: { compa
           >
             <ThumbDownIcon className="h-4 w-4" />
           </button>
-          <button
-            type="button"
-            onClick={() => handleFeedback('positive')}
-            className={buttonClass('positive')}
-            title="Yes, this page helped"
-            aria-label="Yes, this page helped"
-            aria-pressed={feedback === 'positive'}
-          >
-            <ThumbUpIcon className="h-4 w-4" />
-          </button>
+          
         </div>
         {feedback && (
           <p className="text-xs text-slate-500 dark:text-slate-400">
