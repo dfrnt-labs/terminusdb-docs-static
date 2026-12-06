@@ -96,13 +96,13 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
   // ── Badge text ────────────────────────────────────────────────────────────
 
   function getBadge(tabId: TabId): string {
-    if (tabId === "bookmarks" && bookmarkCount > 0) return ` (${bookmarkCount})`
-    if (tabId === "selection" && selectionCount > 0) return ` (${selectionCount})`
+    if (tabId === "bookmarks" && bookmarkCount > 0) return String(bookmarkCount)
+    if (tabId === "selection" && selectionCount > 0) return String(selectionCount)
     return ""
   }
 
   return (
-    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-hidden xl:border-l xl:border-slate-200 xl:py-16 xl:pr-6 xl:pl-6 dark:xl:border-slate-800">
+    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-hidden xl:border-l xl:border-slate-200 xl:pt-16 xl:pr-6 xl:pl-6 dark:xl:border-slate-800">
       <div className="flex h-full w-60 flex-col">
         {/* Optional top content (e.g. RecentBlogPosts) */}
         {topContent && <div className="mb-6">{topContent}</div>}
@@ -112,7 +112,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           ref={tablistRef}
           role="tablist"
           aria-label="Sidebar sections"
-          className="flex h-8 flex-none items-center border-b border-slate-200 dark:border-slate-700"
+          className="flex flex-none items-end gap-3 border-b border-slate-200 dark:border-slate-800"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id
@@ -128,20 +128,20 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={handleTabKeyDown}
                 className={clsx(
-                  "px-2 py-1.5 text-xs transition-colors",
+                  "-mb-px inline-flex items-center gap-1 border-b-2 pb-2 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500",
                   isActive
-                    ? "border-b-2 border-sky-500 font-medium text-slate-900 dark:text-white"
-                    : "cursor-pointer font-normal text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-300",
+                    ? "border-sky-500 text-slate-900 dark:text-white"
+                    : "cursor-pointer border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
                 )}
               >
                 {tab.label}
                 {badge && (
                   <span
                     className={clsx(
-                      "text-[10px]",
+                      "rounded-full px-1.5 text-[10px] leading-4 tabular-nums",
                       isActive
-                        ? "text-slate-900 dark:text-white"
-                        : "text-slate-600 dark:text-slate-400",
+                        ? "bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300"
+                        : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
                     )}
                   >
                     {badge}
@@ -152,7 +152,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           })}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-4">
 {/* Tab panels */}
         <div
           id={TABS[0].panelId}
@@ -184,7 +184,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           {activeTab === "selection" && <SelectionTab />}
         </div>
         </div>
-        {bottomContent && <div className="mt-6 flex-none border-t border-slate-200 pt-4 dark:border-slate-700">{bottomContent}</div>}
+        {bottomContent && <div className="-mx-6 flex-none border-t border-slate-200 bg-slate-50/70 px-6 pt-3 pb-5 dark:border-slate-800 dark:bg-slate-950/30">{bottomContent}</div>}
       </div>
     </div>
   )

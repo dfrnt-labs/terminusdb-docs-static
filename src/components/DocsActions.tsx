@@ -7,12 +7,15 @@ import { NewsletterSignup } from '@/components/NewsletterSignup'
 export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRawMarkdown?: boolean; compact?: boolean }) {
   if (compact) {
     return (
-      <nav aria-label="Page actions" className="space-y-1 text-sm">
-        <PageFeedback compact showNewsletter={false} />
-        <div className="border-t border-slate-200 pt-2 dark:border-slate-700">
-          <div className="px-2 py-1"><AiActionsMenu hasRawMarkdown={hasRawMarkdown} align="left" side="top" /></div>
+      <nav aria-label="Page actions" className="text-sm">
+        <div className="-mx-2 flex items-center gap-0.5">
+          <PageFeedback compact showNewsletter={false} />
+          <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+          <GitHubIssueButton iconOnly />
+        </div>
+        <div className="-mx-2 mt-2 flex flex-col gap-0.5 border-t border-slate-200/70 pt-2 dark:border-slate-800">
+          <AiActionsMenu hasRawMarkdown={hasRawMarkdown} align="left" side="top" variant="link" />
           <GitHubEditButton />
-          <GitHubIssueButton />
         </div>
       </nav>
     )
