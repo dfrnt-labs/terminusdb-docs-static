@@ -63,7 +63,7 @@ export default function HomePage() {
       <TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Open the full quickstart →</TrackedLink>
     </SiteSection>
     <SiteSection>
-      <SectionHeading eyebrow="Origin" title="Maintained by the team behind Seshat and Gettier"><p>TerminusDB grew out of serious research and operational knowledge-graph work. Gettier continues that maintainer tradition with a focus on decisions you can defend: traceable models, deterministic answers and governed record-to-report workflows.</p></SectionHeading>
+      <SectionHeading eyebrow="Origin" title="Maintained by the Gettier team, built together with the team behind Seshat."><p>TerminusDB grew out of serious research and operational knowledge-graph work. Gettier continues that maintainer tradition with a focus on decisions you can defend: traceable models, deterministic answers and governed record-to-report workflows.</p></SectionHeading>
       <TrackedLink href="https://gettier.ai/?utm_source=terminusdb" className="mt-6 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn about Gettier →</TrackedLink>
     </SiteSection>
     <SiteSection><SectionHeading eyebrow="FAQ" title="Common questions" /><SiteFaq items={faq} /></SiteSection>
