@@ -61,7 +61,7 @@ export function StaticFence({
 
   return (
     <div className="relative">
-      <div className="group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-x-auto">
+      <div className="group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
         <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
             {label}
@@ -70,7 +70,7 @@ export function StaticFence({
         </div>
         <Highlight code={code} language={highlightLang} theme={themes.vsDark}>
           {({ className, style, tokens, getTokenProps }) => (
-            <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 max-h-64 overflow-x-auto overflow-y-auto`} style={style}>
+            <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 max-h-72 overflow-x-auto overflow-y-auto overscroll-contain`} style={style}>
               <code>
                 {tokens.map((line, lineIndex) => (
                   <Fragment key={lineIndex}>

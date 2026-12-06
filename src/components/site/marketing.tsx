@@ -10,12 +10,12 @@ export function SiteSection({ id, dark, children, className }: { id?: string; da
 }
 
 export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
-  return <div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">{eyebrow}</p><h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl dark:text-white">{title}</h2>{children && <div className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">{children}</div>}</div>
+  return <div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">{eyebrow}</p><h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl dark:text-white">{title}</h2>{children && <div className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">{children}</div>}</div>
 }
 
-export function BentoGrid({ items }: { items: Array<{ title: string; body: string; href?: string; large?: boolean }> }) {
+export function BentoGrid({ items }: { items: Array<{ title: string; body: string; href?: string; cta?: string; large?: boolean }> }) {
   return <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map((item) => {
-    const inner = <><h3 className="font-display text-xl font-medium text-slate-950 dark:text-white">{item.title}</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.body}</p>{item.href && <span className="mt-4 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn more →</span>}</>;
+    const inner = <><h3 className="font-display text-xl font-medium text-slate-950 dark:text-white">{item.title}</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.body}</p>{item.href && <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 dark:text-sky-300">{item.cta ?? 'Learn more'} {item.href.startsWith('http') ? <span aria-label="external link" title="External link">↗</span> : <span aria-hidden="true">→</span>}</span>}</>;
     const cls = clsx('rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/5 dark:border-slate-800 dark:bg-slate-900/70', item.large && 'sm:col-span-2 lg:row-span-2');
     return item.href ? <ScrollLink key={item.title} href={item.href} className={cls}>{inner}</ScrollLink> : <div key={item.title} className={cls}>{inner}</div>
   })}</div>
@@ -31,7 +31,7 @@ export function DeploymentOptions() {
 }
 
 export function LeadPanel({ intent, title = 'Talk to the TerminusDB team', children }: { intent: string; title?: string; children?: ReactNode }) {
-  return <div className="grid gap-8 lg:grid-cols-[1fr_38rem] lg:items-start"><div><h2 className="font-display text-3xl font-medium tracking-tight text-slate-950 dark:text-white">{title}</h2><div className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">{children ?? <p>Tell us what you are building, how you plan to deploy it, and what you need to validate next.</p>}</div></div><LeadForm intent={intent} /></div>
+  return <div className="grid gap-8 lg:grid-cols-[1fr_38rem] lg:items-start"><div><h2 className="font-display text-3xl font-medium tracking-tight text-slate-950 dark:text-white">{title}</h2><div className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">{children ?? <p>Tell us what you are building, how you plan to deploy it, and what you need to validate next.</p>}</div></div><LeadForm intent={intent} /></div>
 }
 
 export function SiteFaq({ items }: { items: Array<[string, string]> }) {

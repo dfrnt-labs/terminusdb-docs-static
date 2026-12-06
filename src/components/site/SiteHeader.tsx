@@ -42,9 +42,9 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <nav id="site-mobile-nav" className={clsx('border-t border-slate-200 px-4 py-3 md:hidden dark:border-slate-800', !open && 'hidden')}>
-        {nav.map(([label, href]) => <ScrollLink key={href} href={href} onClick={() => setOpen(false)} aria-current={active(href) ? 'page' : undefined} className={clsx('block border-l-2 py-2 pl-3 text-sm font-medium', active(href) ? 'border-sky-500 text-sky-700 dark:text-sky-300' : 'border-transparent text-slate-700 dark:text-slate-200')}>{label}</ScrollLink>)}
-        <TrackedLink href="/contact/?intent=enterprise&from=site-header" className="block py-2 text-sm font-semibold text-sky-600 dark:text-sky-300">Talk to us</TrackedLink>
+      <nav id="site-mobile-nav" className={clsx('border-t border-slate-200 bg-white px-4 py-2 md:hidden dark:border-slate-800 dark:bg-slate-950', !open && 'hidden')}>
+        {nav.map(([label, href]) => <ScrollLink key={href} href={href} onClick={() => setOpen(false)} aria-current={active(href) ? 'page' : undefined} className={clsx('flex h-11 items-center border-l-2 pl-3 text-sm font-medium', active(href) ? 'border-sky-500 text-sky-700 dark:text-sky-300' : 'border-transparent text-slate-700 dark:text-slate-200')}>{label}</ScrollLink>)}
+        <TrackedLink href="/contact/?intent=enterprise&from=site-header" className="mt-2 flex h-11 items-center justify-center rounded-lg bg-sky-300 text-sm font-semibold text-slate-950">Talk to us</TrackedLink>
       </nav>
     </header>
   )

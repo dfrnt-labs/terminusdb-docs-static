@@ -36,15 +36,15 @@ export function Callout({
   let IconComponent = icons[type]
 
   return (
-    <div className={clsx('my-8 flex items-start rounded-lg p-6 overflow-hidden', styles[type].container)}>
-      <IconComponent className="mt-6 h-8 w-8 flex-none" />
-      <div className="ml-4 min-w-0 flex-auto">
+    <div className={clsx('my-6 flex items-start rounded-xl p-4 sm:my-8 sm:p-6 overflow-hidden', styles[type].container)}>
+      <IconComponent className="mt-0.5 h-5 w-5 flex-none sm:h-6 sm:w-6" />
+      <div className="ml-3 min-w-0 flex-auto sm:ml-4">
         <p
-          className={clsx('not-prose font-display text-xl', styles[type].title)}
+          className={clsx('not-prose font-display text-lg leading-6 sm:text-xl sm:leading-7', styles[type].title)}
         >
           {title}
         </p>
-        <div className={clsx('prose mt-2.5 max-w-none', styles[type].body)}>
+        <div className={clsx('prose prose-sm mt-2 max-w-none sm:prose-base', styles[type].body)}>
           {children}
         </div>
       </div>

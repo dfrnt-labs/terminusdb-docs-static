@@ -101,3 +101,41 @@
 html[data-consent-visible] #consent-banner {
   display: block;
 }
+
+/* Thin, low-contrast scrollbars keep scrollable code and navigation regions
+   visible without turning the viewport chrome into a second interface. */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.55) transparent;
+}
+
+.dark {
+  scrollbar-color: rgb(71 85 105 / 0.8) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: rgb(148 163 184 / 0.55);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(71 85 105 / 0.8);
+  background-clip: padding-box;
+}

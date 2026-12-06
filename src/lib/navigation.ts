@@ -161,6 +161,10 @@ export const navigation: Navigation[] = [
         href: '/docs/releases',
         links: [
           {
+            title: '12.1 Changelog',
+            href: '/docs/releases/12-1-changelog',
+          },
+          {
             title: '12.0 Changelog',
             href: '/docs/releases/12-0-changelog',
           },

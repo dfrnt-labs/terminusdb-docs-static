@@ -25,10 +25,10 @@ export default function HomePage() {
     <Hero />
     <SiteSection>
       <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now even harder to break">
-        <p>The 12.1.0-rc series introduces VectorLink 2.0 hybrid full-text and vector search, moves the web server foundation to Rust, improves write throughput under parallel workloads, adds GraphQL subscriptions, a local MCP server, admin/data dashboards and JSON Schema rendering. Later candidates strengthen schema migration, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution, vector indexing resilience and large document-stream responsiveness.</p>
+        <p>12.1 is a platform release: hybrid vector search arrives, write throughput improves under parallel workloads, and the web-server foundation moves to Rust.</p><p className="mt-3">The release candidates also add GraphQL subscriptions, a local MCP server, admin/data dashboards, JSON Schema rendering, migration hardening, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution and more responsive document streams.</p>
       </SectionHeading>
       <BentoGrid items={[
-        { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: 'https://github.com/terminusdb/terminusdb/releases', large: true },
+        { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc6', cta: 'Read the mirrored release notes', large: true },
         { title: 'Branch, diff and merge', body: 'Git-like workflows apply to graph and document data, with visible history instead of destructive overwrite.', href: '/docs/use-the-collaboration-features/' },
         { title: 'Graph, documents and vectors', body: 'Model relationships, store documents and index embeddings in one commit-oriented database.', href: '/product/', large: true },
         { title: 'Hybrid search per commit', body: 'Vectorlink indexing follows branch state, with release-candidate hardening for retries, disconnects and startup delays.', href: '/docs/versioned-search/' },

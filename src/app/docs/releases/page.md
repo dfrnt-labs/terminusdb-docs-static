@@ -17,6 +17,15 @@ nextjs:
 
 Release notes for every open-source TerminusDB release, newest first. Releases with a feature page are linked to a short write-up of what shipped; each minor line also has a full changelog.
 
+## [TerminusDB 12.1](/docs/releases/12-1-changelog/)
+
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc6" /%} {% tnum %}2026-12-04{% /tnum %} ([v12.1.0-rc6](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc6)): Minor bug fixes and maintenance
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc5" /%} {% tnum %}2026-11-25{% /tnum %} ([v12.1.0-rc5](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc5)): Minor bug fixes and maintenance
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc4" /%} {% tnum %}2026-11-21{% /tnum %} ([v12.1.0-rc4](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc4)): Minor bug fixes and maintenance
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc3" /%} {% tnum %}2026-11-14{% /tnum %} ([v12.1.0-rc3](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc3)): Minor bug fixes and maintenance
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc2" /%} {% tnum %}2026-11-03{% /tnum %} ([v12.1.0-rc2](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc2)): [Indexed Counting](/docs/releases/12-1-0-rc2-indexed-counting/)
+- {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc1" /%} {% tnum %}2026-10-25{% /tnum %} ([v12.1.0-rc1](https://github.com/terminusdb/terminusdb/releases/tag/v12.1.0-rc1)): Minor bug fixes and maintenance
+
 ## [TerminusDB 12.0](/docs/releases/12-0-changelog/)
 
 - {% gh href="https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9" /%} {% tnum %}2026-10-28{% /tnum %} ([v12.0.9](https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9)): [Security Fixes and Patch for Raw JSON Documents](/docs/releases/12-0-9-security-fixes-raw-json-patch/)

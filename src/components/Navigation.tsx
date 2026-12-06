@@ -69,7 +69,7 @@ export function Navigation({
   }
 
   return (
-    <nav className={clsx('text-base lg:text-sm', className)}>
+    <nav className={clsx('text-sm', className)}>
       <ul role="list" className="space-y-4">
         {navigation.map((section) => {
           const isOpen = openMainSections[section.title] ?? false
