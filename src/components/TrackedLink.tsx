@@ -2,6 +2,8 @@
 
 import { type AnchorHTMLAttributes, type MouseEvent } from 'react'
 
+import { ExternalLink } from 'lucide-react'
+
 import { eventForHref, trackEvent, type EventProps } from '@/lib/analytics'
 
 type TrackedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -21,12 +23,24 @@ export function TrackedLink({
   eventProps,
   onClick,
   onAuxClick,
+  children,
   ...rest
 }: TrackedLinkProps) {
   const name = event ?? eventForHref(href)
+  const external = /^https?:\/\//.test(href) && !href.startsWith('https://terminusdb.com')
+  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const content = <>
+    {children}
+    {external && (
+      <>
+        <ExternalLink aria-hidden="true" className="ml-0.5 inline h-[0.8em] w-[0.8em] align-[-0.05em] opacity-70" />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </>
+    )}
+  </>
 
   if (!name) {
-    return <a href={href} onClick={onClick} onAuxClick={onAuxClick} {...rest} />
+    return <a href={href} onClick={onClick} onAuxClick={onAuxClick} {...externalProps} {...rest}>{content}</a>
   }
 
   const send = () =>
@@ -43,7 +57,10 @@ export function TrackedLink({
         if (e.button === 1) send()
         onAuxClick?.(e)
       }}
+      {...externalProps}
       {...rest}
-    />
+    >
+      {content}
+    </a>
   )
 }

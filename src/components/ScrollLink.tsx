@@ -4,6 +4,7 @@ import Link, { LinkProps } from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { forwardRef, useCallback } from 'react'
 import { scrollToAnchor } from '@/utils/scroll'
+import { ExternalLink } from 'lucide-react'
 
 type ScrollLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps> & 
   LinkProps & {
@@ -143,9 +144,20 @@ export const ScrollLink = forwardRef<HTMLAnchorElement, ScrollLinkProps>(
       // Default: Let Next.js handle it normally
     }, [href, onClick, router, currentPathname])
     
+    const hrefString = typeof href === 'string' ? href : href.pathname || ''
+    const external = /^https?:\/\//.test(hrefString) && !hrefString.startsWith('https://terminusdb.com')
+    const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+    const simpleText = typeof children === 'string'
+
     return (
-      <Link ref={ref} href={href} onClick={handleClick} {...props}>
+      <Link ref={ref} href={href} onClick={handleClick} {...externalProps} {...props}>
         {children}
+        {external && simpleText && (
+          <>
+            <ExternalLink aria-hidden="true" className="ml-0.5 inline h-[0.8em] w-[0.8em] align-[-0.05em] opacity-70" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </>
+        )}
       </Link>
     )
   }

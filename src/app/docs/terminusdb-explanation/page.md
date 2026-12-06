@@ -138,7 +138,7 @@ TerminusDB supports [WOQL](/docs/woql-explanation/) (a Datalog-based language), 
 
 ### Is TerminusDB open source?
 
-Yes. TerminusDB is licensed under the Apache License 2.0. The source code is available on [GitHub](https://github.com/terminusdb/terminusdb).
+Yes. TerminusDB is licensed under the Apache License 2.0. The source code is available on [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb).
 
 ### How does TerminusDB handle large datasets?
 

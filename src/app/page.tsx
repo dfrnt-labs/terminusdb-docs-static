@@ -63,7 +63,7 @@ export default function HomePage() {
     </SiteSection>
     <SiteSection>
       <SectionHeading eyebrow="Origin" title="Maintained by the Gettier team, built together with the team behind Seshat."><p>TerminusDB grew out of serious research and operational knowledge-graph work. Gettier continues that maintainer tradition with a focus on decisions you can defend: traceable models, deterministic answers and governed record-to-report workflows.</p></SectionHeading>
-      <TrackedLink href="https://gettier.ai/?utm_source=terminusdb" className="mt-6 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn about Gettier →</TrackedLink>
+      <TrackedLink href="https://gettier.ai/?utm_source=terminusdb" className="mt-6 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn about Gettier</TrackedLink>
     </SiteSection>
     <SiteSection><SectionHeading eyebrow="FAQ" title="Common questions" /><SiteFaq items={faq} /></SiteSection>
     <SiteSection id="community"><SectionHeading eyebrow="Community" title="Open source from the start"><p>Follow development, read the docs, and hear when 12.1 reaches final release.</p></SectionHeading><div className="mt-8 max-w-xl"><NewsletterSignup /></div></SiteSection>

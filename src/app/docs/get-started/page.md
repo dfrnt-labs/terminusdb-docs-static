@@ -173,7 +173,7 @@ In 7 steps you used the full git-for-data workflow:
 
 ### Other ways to run and use TerminusDB
 
-- [Install from source code](/docs/install-terminusdb-from-source-code/) — build the server yourself from [GitHub](https://github.com/terminusdb/terminusdb)
+- [Install from source code](/docs/install-terminusdb-from-source-code/) — build the server yourself from [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb)
 - [Docker container install](/docs/install-terminusdb-as-a-docker-container/) — more options for the Docker setup you used above
 - [GraphQL reference](/docs/graphql-query-reference/) — query your data with the GraphQL schema that TerminusDB makes for you
 - [CLI commands](/docs/terminusdb-cli-commands/) — work with databases from the command line

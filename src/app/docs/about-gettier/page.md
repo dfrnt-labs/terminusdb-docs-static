@@ -36,7 +36,7 @@ Here is what shipped most recently. The 12.1 release candidates come first, then
 - [12.0.1](/docs/releases/12-0-1-graphql-count-woql-set-operators/) (December 2025) — GraphQL `_count` and WOQL set operators.
 - [12.0.0](/docs/releases/12-0-0-precise-numbers-free-form-json/) (December 2025) — precise numbers and free-form JSON documents.
 
-The full lists are in the [12.1 changelog](/docs/releases/12-1-changelog/) and [12.0 changelog](/docs/releases/12-0-changelog/). You can follow the code on [GitHub](https://github.com/terminusdb/terminusdb).
+The full lists are in the [12.1 changelog](/docs/releases/12-1-changelog/) and [12.0 changelog](/docs/releases/12-0-changelog/). You can follow the code on [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb).
 
 ## Open source stays open source
 

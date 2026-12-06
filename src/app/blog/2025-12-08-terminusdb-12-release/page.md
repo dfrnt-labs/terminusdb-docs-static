@@ -433,7 +433,7 @@ Contact [Gettier](https://gettier.ai?utm_source=terminusdb) for enterprise suppo
 
 ## Join the Community
 
-- [GitHub](https://github.com/terminusdb/terminusdb) — Star the repo, report issues, contribute
+- [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb) — Star the repo, report issues, contribute
 - [Discord](https://discord.gg/GZ5gaCmBHc) — Real-time discussion with maintainers and users
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/terminusdb) — Technical Q&A
 
