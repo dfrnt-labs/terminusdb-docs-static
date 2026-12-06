@@ -29,7 +29,7 @@ p { color: #94a3b8; font-size: 26px; line-height: 1.45; margin-top: 26px; max-wi
 .url b { color: #38bdf8; font-weight: 600; }
 .duck-wrap { position: relative; margin-left: 48px; margin-right: 8px; align-self: center; flex: none; }
 .duck-glow { position: absolute; inset: -40px -30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(56,189,248,0.16), transparent); }
-.duck { position: relative; height: 452px; filter: drop-shadow(0 24px 48px rgba(2,6,23,0.65)); }
+.duck { position: relative; height: 452px; transform: scaleX(-1); filter: drop-shadow(0 24px 48px rgba(2,6,23,0.65)); }
 </style></head><body>
 <div class="grid"></div>
 <div class="content">
