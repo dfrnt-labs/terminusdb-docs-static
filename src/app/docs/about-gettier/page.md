@@ -15,9 +15,11 @@ nextjs:
 media: []
 ---
 
-TerminusDB is actively maintained and in [excellent health according to the Linux Foundation's Open Source Health Check](https://insights.linuxfoundation.org/project/terminusdb-terminusdb). [Gettier](https://gettier.ai) acquired all relevant assets in TerminusDB as of October 2026.
+TerminusDB is actively maintained and in [excellent health](https://insights.linuxfoundation.org/project/terminusdb-terminusdb) according to the Linux Foundation's Open Source Health Check. [Gettier](https://gettier.ai) acquired all relevant assets in TerminusDB as of October 2026 and is the active maintainer since 2025.
 
-The core maintainers look after the project, and have done so since 2025. We ship regular releases of both the open-source community version and the enterprise version that provides additional enterprise features, performance improvements, and enterprise-grade security features to support our enterprise customers in regulated industries.
+The new maintainers contributed significant stability and reliability to the project, and have done so since 2025 with a focus on enterprise reliability and security.
+
+We ship regular releases of both the open-source community version and the enterprise version that provides additional enterprise features, performance improvements, and enterprise-grade security features to support our enterprise customers in regulated industries.
 
 ## Recent releases
 
