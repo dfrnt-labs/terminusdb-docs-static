@@ -19,18 +19,24 @@ TerminusDB is actively maintained. [Gettier](https://gettier.ai) and the core ma
 
 ## Recent releases
 
-Here is what shipped in the 12.0 series:
+Here is what shipped most recently. The 12.1 release candidates come first, then the stable 12.0 series:
 
-- [12.0.0](/docs/releases/12-0-0-precise-numbers-free-form-json/) (December 2025) — precise numbers and free-form JSON documents.
-- [12.0.1](/docs/releases/12-0-1-graphql-count-woql-set-operators/) (December 2025) — GraphQL `_count` and WOQL set operators.
-- [12.0.4](/docs/releases/12-0-4-range-queries-time-intervals/) (February 2026) — fast range queries and interval algebra.
-- [12.0.5](/docs/releases/12-0-5-streaming-history-diffs/) (March 2026) — streaming history with diffs.
-- [12.0.6](/docs/releases/12-0-6-shared-documents-cascade-delete/) (June 2026) — shared documents and Handlebars text rendering.
-- [12.0.7](/docs/releases/12-0-7-insert-delete-patches-folded-diffs/) (August 2026) — resolve merge conflicts with insert and delete patches.
-- [12.0.8](/docs/releases/12-0-8-uuid-v7-faster-json-loading/) (October 2026) — UUID v7 keys and faster raw JSON loading.
+- [12.1.0-rc6](/docs/releases/12-1-changelog/#v12-1-0-rc6) (December 2026) — explicit rebase conflict resolution, content-addressed JSON improvements, vectorlink hardening, and faster large document streams.
+- [12.1.0-rc5](/docs/releases/12-1-changelog/#v12-1-0-rc5) (November 2026) — List and Array collections across rebase and squash merges, plus indexer and loader liveness fixes.
+- [12.1.0-rc4](/docs/releases/12-1-changelog/#v12-1-0-rc4) (November 2026) — merge provenance, branch origins, and squash-apply conflict hardening.
+- [12.1.0-rc3](/docs/releases/12-1-changelog/#v12-1-0-rc3) (November 2026) — atomic commit application, verbatim raw JSON reads, embedded vectorlink startup, and major parallel-write speedups.
+- [12.1.0-rc2](/docs/releases/12-1-changelog/#v12-1-0-rc2) (November 2026) — indexed counting, search capabilities, migrations, intervals, and JSON document collections.
+- [12.1.0-rc1](/docs/releases/12-1-changelog/#v12-1-0-rc1) (October 2026) — hybrid full-text and vector search, GraphQL subscriptions, the Rust web-server foundation, and the local MCP server.
 - [12.0.9](/docs/releases/12-0-9-security-fixes-raw-json-patch/) (October 2026) — security fixes and a patch for raw JSON documents.
+- [12.0.8](/docs/releases/12-0-8-uuid-v7-faster-json-loading/) (October 2026) — UUID v7 keys and faster raw JSON loading.
+- [12.0.7](/docs/releases/12-0-7-insert-delete-patches-folded-diffs/) (August 2026) — resolve merge conflicts with insert and delete patches.
+- [12.0.6](/docs/releases/12-0-6-shared-documents-cascade-delete/) (June 2026) — shared documents and Handlebars text rendering.
+- [12.0.5](/docs/releases/12-0-5-streaming-history-diffs/) (March 2026) — streaming history with diffs.
+- [12.0.4](/docs/releases/12-0-4-range-queries-time-intervals/) (February 2026) — fast range queries and interval algebra.
+- [12.0.1](/docs/releases/12-0-1-graphql-count-woql-set-operators/) (December 2025) — GraphQL `_count` and WOQL set operators.
+- [12.0.0](/docs/releases/12-0-0-precise-numbers-free-form-json/) (December 2025) — precise numbers and free-form JSON documents.
 
-The full list is in the [12.0 changelog](/docs/releases/12-0-changelog/). You can follow the code on [GitHub](https://github.com/terminusdb/terminusdb).
+The full lists are in the [12.1 changelog](/docs/releases/12-1-changelog/) and [12.0 changelog](/docs/releases/12-0-changelog/). You can follow the code on [GitHub](https://github.com/terminusdb/terminusdb).
 
 ## Open source stays open source
 
