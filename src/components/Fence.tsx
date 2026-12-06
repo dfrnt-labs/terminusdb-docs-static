@@ -443,7 +443,7 @@ export function Fence({
               theme={themes.vsDark}
             >
               {({ className, style, tokens, getTokenProps }) => (
-                <pre className={`${className} !m-0 !rounded-none !bg-slate-950 !text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
+                <pre className={`${className} !m-0 !rounded-none !bg-slate-950 !p-0 !text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
                   <code className={numberedCodeClass}>
                     <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                   </code>

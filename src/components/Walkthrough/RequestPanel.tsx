@@ -13,6 +13,7 @@ import { resolveRequest, executeLive, simulate, substituteSlotValue, consumerBlo
 import { generateCurl } from "../HttpExample/curlGenerator"
 import { resolvePath } from "../HttpExample"
 import { HttpView } from "../RunnableFence/HttpView"
+import { NumberedCodeLines, numberedCodeClass } from "../CodeLines"
 import { parseCurlToFetch } from "../RunnableFence/parseCurl"
 import type { ParsedCurl } from "../RunnableFence/parseCurl"
 import type { RunnableState, ExecutionResult, ExecutionError } from "../RunnableFence/types"
@@ -247,6 +248,7 @@ export function RequestCard({ request, runner }: { request?: StepRequestDescript
   return (
     <div className="flex h-full min-h-0 flex-col">
       <ExecutorShell
+        flushMobile="md"
         state={state}
         className="min-h-0 flex-1"
         header={
@@ -282,7 +284,7 @@ export function RequestCard({ request, runner }: { request?: StepRequestDescript
           </>
         }
       >
-        <div className="min-h-0 flex-1 overflow-auto bg-slate-900">
+        <div className="min-h-0 flex-1 overflow-auto bg-slate-950">
           {activeTab === "curl" && request.kind === "woql" ? (
             <div className="relative h-full">
               <Highlight code={code} language="javascript" theme={themes.vsDark}>
@@ -323,20 +325,11 @@ export function RequestCard({ request, runner }: { request?: StepRequestDescript
             <Highlight code={displayCode} language="bash" theme={themes.vsDark}>
               {({ className, style, tokens, getTokenProps }) => (
                 <pre
-                  className={`${className} !m-0 whitespace-pre-wrap break-all !bg-transparent p-4 font-mono text-xs leading-relaxed`}
+                  className={`${className} !m-0 !bg-transparent font-mono text-xs leading-relaxed`}
                   style={{ ...style, background: "transparent" }}
                 >
-                  <code>
-                    {tokens.map((line, lineIndex) => (
-                      <Fragment key={lineIndex}>
-                        {line
-                          .filter((token) => !token.empty)
-                          .map((token, tokenIndex) => (
-                            <span key={tokenIndex} {...getTokenProps({ token })} />
-                          ))}
-                        {lineIndex < tokens.length - 1 && "\n"}
-                      </Fragment>
-                    ))}
+                  <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                   </code>
                 </pre>
               )}

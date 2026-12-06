@@ -21,11 +21,11 @@ export function NumberedCodeLines({
         <Fragment key={lineIndex}>
           <span
             aria-hidden="true"
-            className="sticky left-0 z-10 min-h-5 select-none border-r border-slate-800 bg-slate-950 pr-2 pl-3 text-right font-mono leading-5 text-slate-600"
+            className="sticky left-0 z-10 block min-h-5 select-none border-r border-slate-800 bg-slate-950 pr-2 pl-3 text-right font-mono leading-5 text-slate-600"
           >
             {lineIndex + 1}
           </span>
-          <span className="min-h-5 px-3 leading-5 whitespace-pre">
+          <span className="block min-h-5 px-3 leading-5 whitespace-pre">
             {line
               .filter((token) => !token.empty)
               .map((token, tokenIndex) => (
@@ -43,3 +43,6 @@ export const numberedPreClass =
 
 export const numberedCodeClass =
   'grid w-fit min-w-full grid-cols-[auto_1fr] py-3'
+
+export const numberedCompactCodeClass =
+  'grid w-fit min-w-full grid-cols-[auto_1fr]'

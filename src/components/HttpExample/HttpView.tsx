@@ -1,7 +1,8 @@
 "use client"
 
-import { Fragment, useMemo } from "react"
+import { useMemo } from "react"
 import { Highlight, themes } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCompactCodeClass } from "../CodeLines"
 
 interface HttpViewProps {
   method: string
@@ -118,17 +119,8 @@ export function HttpView({ method, path, headers, body, authHeader }: HttpViewPr
                 className={`${className} !m-0 !p-0 !bg-transparent`}
                 style={{ ...style, background: "transparent" }}
               >
-                <code>
-                  {tokens.map((line, lineIndex) => (
-                    <Fragment key={lineIndex}>
-                      {line
-                        .filter((token) => !token.empty)
-                        .map((token, tokenIndex) => (
-                          <span key={tokenIndex} {...getTokenProps({ token })} />
-                        ))}
-                      {lineIndex < tokens.length - 1 && "\n"}
-                    </Fragment>
-                  ))}
+                <code className={numberedCompactCodeClass}>
+                  <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                 </code>
               </pre>
             )}
