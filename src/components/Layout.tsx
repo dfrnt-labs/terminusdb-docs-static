@@ -89,8 +89,8 @@ export function Header() {
                 href={href}
                 aria-current={isActive ? 'page' : undefined}
                 className={isActive
-                  ? 'border-b-2 border-sky-500 py-1 text-sm font-medium text-slate-950 dark:text-white'
-                  : 'border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'}
+                  ? 'whitespace-nowrap border-b-2 border-sky-500 py-1 text-sm font-medium text-slate-950 dark:text-white'
+                  : 'whitespace-nowrap border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'}
               >
                 {label}
               </ScrollLink>
@@ -98,7 +98,7 @@ export function Header() {
           })}
         </nav>
         {pageTitle && (
-          <span className={`hidden max-w-64 truncate border-l border-slate-200 pl-5 text-sm font-medium text-slate-500 transition-opacity duration-200 lg:block dark:border-slate-700 dark:text-slate-400 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
+          <span className={`hidden max-w-64 truncate border-l border-slate-200 pl-5 text-sm font-medium text-slate-500 transition-opacity duration-200 xl:block dark:border-slate-700 dark:text-slate-400 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
             {pageTitle}
           </span>
         )}
