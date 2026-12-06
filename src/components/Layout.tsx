@@ -29,20 +29,22 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
-      <div className="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="grid h-16 grid-cols-[2.5rem_1fr_auto] items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:flex lg:px-8">
         <div className="lg:hidden">
           <MobileNavigation />
         </div>
-        <ScrollLink href="/" aria-label="Home page" className="shrink-0">
-          <Logo className="h-8 w-auto" />
-        </ScrollLink>
-        <ScrollLink
-          href="/docs/start-here/"
-          aria-current="page"
-          className="hidden rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 min-[400px]:inline-flex dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
-        >
-          Docs
-        </ScrollLink>
+        <div className="flex min-w-0 flex-col items-center justify-self-center lg:items-start lg:justify-self-start">
+          <ScrollLink href="/" aria-label="Home page" className="shrink-0">
+            <Logo className="h-6 w-auto sm:h-7 lg:h-8" />
+          </ScrollLink>
+          <ScrollLink
+            href="/docs/start-here/"
+            aria-current="page"
+            className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.28em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
+          >
+            Documentation
+          </ScrollLink>
+        </div>
         <nav className="ml-4 hidden items-center gap-5 lg:flex" aria-label="Documentation sections">
           {[
             ['Start here', '/docs/start-here/'],
@@ -64,7 +66,7 @@ export function Header() {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center justify-self-end gap-2 sm:gap-3 lg:ml-auto">
           {!hideContactCta && (
             <TrackedLink
               href="/contact/?from=header"
