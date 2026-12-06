@@ -273,7 +273,7 @@ export function NewsletterSignup({
       setProgress(undefined)
       setError(
         error instanceof Error && error.message.includes('spam protection')
-          ? 'Zoho spam protection rejected this signup. Please wait and try again.'
+          ? 'Our site spam protection rejected this signup. Please wait and try again.'
           : 'We could not confirm the newsletter signup. Please try again.',
       )
     }
