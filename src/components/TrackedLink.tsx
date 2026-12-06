@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { isValidElement, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 
 import { ExternalLink } from 'lucide-react'
 
@@ -29,9 +29,10 @@ export function TrackedLink({
   const name = event ?? eventForHref(href)
   const external = /^https?:\/\//.test(href) && !href.startsWith('https://terminusdb.com')
   const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const iconOnly = isValidElement(children)
   const content = <>
     {children}
-    {external && (
+    {external && !iconOnly && (
       <>
         <ExternalLink aria-hidden="true" className="ml-0.5 inline h-[0.8em] w-[0.8em] align-[-0.05em] opacity-70" />
         <span className="sr-only"> (opens in a new tab)</span>
