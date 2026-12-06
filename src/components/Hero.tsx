@@ -65,13 +65,13 @@ export function Hero() {
   }
 
   return (
-    <div className="overflow-hidden bg-slate-900 dark:mt-[-4.75rem] dark:-mb-32 dark:pt-[4.75rem] dark:pb-32">
+    <div className="relative isolate overflow-hidden bg-slate-900 dark:mt-[-4.75rem] dark:-mb-32 dark:pt-[4.75rem] dark:pb-32">
       <div className="py-16 sm:px-2 lg:relative lg:px-0 lg:py-20">
         <div className="mx-auto grid max-w-2xl grid-cols-1 items-center gap-x-8 gap-y-16 px-4 lg:max-w-8xl lg:grid-cols-2 lg:px-8 xl:gap-x-16 xl:px-12">
           <div className="relative z-10 md:text-center lg:text-left">
             <div
               aria-hidden="true"
-              className="absolute right-full bottom-full -mr-72 -mb-56 h-[530px] w-[530px] bg-cover bg-center opacity-50"
+              className="absolute right-full bottom-full -mr-72 -mb-56 hidden h-[530px] w-[530px] lg:block bg-cover bg-center opacity-50"
               style={{ backgroundImage: blurCyan }}
             />
             <div className="relative">
@@ -110,18 +110,18 @@ export function Hero() {
             </div>
           </div>
           <div className="relative lg:static xl:pl-10">
-            <div className="absolute inset-x-[-50vw] -top-32 -bottom-48 [mask-image:linear-gradient(transparent,white,white)] lg:-top-32 lg:right-0 lg:-bottom-32 lg:left-[calc(50%+14rem)] lg:[mask-image:none] dark:[mask-image:linear-gradient(transparent,white,transparent)] lg:dark:[mask-image:linear-gradient(white,white,transparent)]">
+            <div className="absolute inset-x-[-50vw] hidden lg:block -top-32 -bottom-48 [mask-image:linear-gradient(transparent,white,white)] lg:-top-32 lg:right-0 lg:-bottom-32 lg:left-[calc(50%+14rem)] lg:[mask-image:none] dark:[mask-image:linear-gradient(transparent,white,transparent)] lg:dark:[mask-image:linear-gradient(white,white,transparent)]">
               <HeroBackground className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-0 lg:translate-x-0 lg:translate-y-[-60%]" />
             </div>
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -top-64 -right-64 h-[530px] w-[530px] bg-cover bg-center"
+                className="absolute -top-64 -right-64 hidden h-[530px] w-[530px] lg:block bg-cover bg-center"
                 style={{ backgroundImage: blurCyan }}
               />
               <div
                 aria-hidden="true"
-                className="absolute -right-44 -bottom-40 h-[567px] w-[567px] bg-cover bg-center"
+                className="absolute -right-44 -bottom-40 hidden h-[567px] w-[567px] lg:block bg-cover bg-center"
                 style={{ backgroundImage: blurIndigo }}
               />
               <div className="absolute inset-0 rounded-2xl bg-linear-to-tr from-sky-300 via-sky-300/70 to-blue-300 opacity-10 blur-lg" />

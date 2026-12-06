@@ -54,7 +54,7 @@ export default function HomePage() {
     </SiteSection>
     <SiteSection id="quickstart">
       <SectionHeading eyebrow="Quickstart" title="From zero to a versioned database in minutes"><p>Run TerminusDB locally, then branch, commit, diff and query real data.</p></SectionHeading>
-      <div className="mt-8 rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
+      <div className="mt-8 overflow-x-auto rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
       <TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Open the full quickstart →</TrackedLink>
     </SiteSection>
     <SiteSection>
