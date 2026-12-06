@@ -11,7 +11,7 @@ nextjs:
     keywords: woql temporal pattern generator matcher unification backtracking business day calendar fiscal scheduling constraint satisfaction gap overlap detection playground
     description: Hands-on tutorial using the WOQL Playground to solve real business problems by exploiting WOQL's logic-programming nature — generators, matchers, unification, and composition of temporal predicates.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-tutorial-patterns/
 media: []

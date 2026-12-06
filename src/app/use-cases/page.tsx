@@ -1,0 +1,6 @@
+import type { Metadata } from 'next'
+import { SiteSection, SectionHeading, BentoGrid } from '@/components/site/marketing'
+import { siteMetadata } from '@/lib/site-metadata'
+
+export const metadata: Metadata = siteMetadata({title:'Knowledge graph use cases — TerminusDB',description:'Use cases for versioned knowledge graphs: AI agents, regulated reference data, Digital Product Passport and research history.',path:'/use-cases/'})
+export default function UseCasesPage(){return <SiteSection className="border-t-0"><SectionHeading as="h1" eyebrow="Use cases" title="Start with the data problem"/><p>These pages frame where versioned knowledge graphs are a strong fit. Demand is measured before broader industry expansion.</p><BentoGrid items={[{title:'AI agents and GraphRAG',body:'Ground agents in entities, relationships and provenance.',href:'/use-cases/ai-agents-graphrag/'},{title:'Regulated reference data',body:'Control change to shared reference models and vocabularies.',href:'/use-cases/regulated-reference-data/'},{title:'Digital Product Passport',body:'Version product data, identifiers, evidence and supply-chain relationships.',href:'/use-cases/product-data-digital-product-passport/'},{title:'Research history',body:'Preserve provenance and competing interpretations.',href:'/use-cases/research-history/'}]} /></SiteSection>}

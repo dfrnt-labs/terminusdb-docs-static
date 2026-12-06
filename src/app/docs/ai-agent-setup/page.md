@@ -11,7 +11,7 @@ nextjs:
     description: Let Claude Code, Codex, or Cursor install TerminusDB for you — one prompt brings up the 12.1 release candidate with vector search, creates a database, and runs a first query.
     keywords: terminusdb ai agent setup, claude code terminusdb, docker compose terminusdb, vector search setup, local embeddings
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/ai-agent-setup/
 media: []

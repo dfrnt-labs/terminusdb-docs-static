@@ -10,7 +10,7 @@ nextjs:
     description: Comprehensive guides for querying and modifying data in TerminusDB using GraphQL including queries, mutations, filtering, and more.
     keywords: GraphQL, query, mutation, TerminusDB, database query, insert, update, delete
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/how-to-query-with-graphql/
 media: []

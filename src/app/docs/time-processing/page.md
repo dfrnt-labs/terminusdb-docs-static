@@ -10,7 +10,7 @@ nextjs:
     keywords: iso8601 time date datetime duration interval allen temporal woql financial reporting xbrl as-of half-open eom sequence range_min range_max triple_slice
     description: Learn to process dates, times, durations, and intervals accurately in TerminusDB. Four progressive tutorials cover everything from basic date comparison to creative temporal pattern-solving for financial reporting and scheduling.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-processing/
 media: []

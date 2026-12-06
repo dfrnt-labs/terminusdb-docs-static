@@ -10,7 +10,7 @@ nextjs:
     keywords: GraphQL, Layer, Repository, Commit Graph, Meta Graph
     description: Learn how to query TerminusDB layer objects using GraphQL to navigate version control history and repository structure.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/querying-layers-with-graphql/
 ---

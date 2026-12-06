@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
@@ -15,44 +14,37 @@ function ArrowIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+function normalizePath(path: string) {
+  return path.replace(/\/+$/, '') || '/'
+}
+
 function PageLink({
   title,
   href,
-  dir = 'next',
-  ...props
-}: Omit<React.ComponentPropsWithoutRef<'div'>, 'dir' | 'title'> & {
+  dir,
+}: {
   title: string
-  href?: string
-  dir?: 'previous' | 'next'
+  href: string
+  dir: 'previous' | 'next'
 }) {
   return (
-    <div {...props}>
-      <dt className="font-display text-sm font-medium text-slate-900 dark:text-white">
-        {dir === 'next' ? 'Next' : 'Previous'}
-      </dt>
-      <dd className="mt-1">
-        <ScrollLink
-          href={href??"/"}
-          className={clsx(
-            'flex items-center gap-x-1 text-base font-semibold text-slate-500 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-300 rounded focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none',
-            dir === 'previous' && 'flex-row-reverse',
-          )}
-        >
-          {title}
-          <ArrowIcon
-            className={clsx(
-              'h-4 w-4 flex-none fill-current',
-              dir === 'previous' && '-scale-x-100',
-            )}
-          />
-        </ScrollLink>
-      </dd>
-    </div>
+    <ScrollLink
+      href={href}
+      className={clsx(
+        'group flex min-h-20 flex-col justify-center rounded-xl border border-slate-200 p-4 transition hover:border-sky-300 hover:bg-sky-50/60 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-slate-800 dark:hover:border-sky-800 dark:hover:bg-sky-950/20 dark:focus-visible:ring-offset-slate-900',
+        dir === 'next' && 'sm:items-end sm:text-right',
+      )}
+    >
+      <span className="flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        {dir === 'previous' && <ArrowIcon className="h-3.5 w-3.5 -scale-x-100 fill-current" />}
+        {dir === 'previous' ? 'Previous' : 'Next'}
+        {dir === 'next' && <ArrowIcon className="h-3.5 w-3.5 fill-current" />}
+      </span>
+      <span className="mt-1.5 text-sm font-semibold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
+        {title}
+      </span>
+    </ScrollLink>
   )
-}
-
-function normalizePath(path: string) {
-  return path.replace(/\/+$/, '') || '/'
 }
 
 export function PrevNextLinks() {
@@ -63,14 +55,14 @@ export function PrevNextLinks() {
   let previousPage = linkIndex > -1 ? allLinks[linkIndex - 1] : null
   let nextPage = linkIndex > -1 ? allLinks[linkIndex + 1] : null
 
-  if (!nextPage && !previousPage) {
-    return null
-  }
+  if (!nextPage && !previousPage) return null
 
   return (
-    <dl className="mt-12 flex border-t border-slate-200 pt-6 dark:border-slate-800">
-      {previousPage && <PageLink dir="previous" {...previousPage} />}
-      {nextPage && <PageLink className="ml-auto text-right" {...nextPage} />}
-    </dl>
+    <nav aria-label="Pagination" className="mt-10 border-t border-slate-200 pt-6 dark:border-slate-800">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>{previousPage && <PageLink dir="previous" {...previousPage} />}</div>
+        <div>{nextPage && <PageLink dir="next" {...nextPage} />}</div>
+      </div>
+    </nav>
   )
 }

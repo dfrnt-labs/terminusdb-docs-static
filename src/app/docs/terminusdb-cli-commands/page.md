@@ -11,7 +11,7 @@ nextjs:
     description: Documentation of the TerminusDB command line interface (CLI) that enables users to interact with the local database using git-for-data and other operations
     keywords: terminusdb, command line interface (cli) commands, document, document database, documents, json-ld
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-cli-commands/
 media: []
@@ -40,7 +40,7 @@ terminusdb accepts a command, sometimes followed by a subcommand. The accepted c
 Display help regarding terminusdb.
 
 *   `-m`, `--markdown`\
-    https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+    https://terminusdb.com/images/og-terminusdb-docs.jpg
 media: []
 ---
 

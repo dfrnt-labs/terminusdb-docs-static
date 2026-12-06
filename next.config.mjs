@@ -101,7 +101,6 @@ const nextConfig = {
       { source: '/about/', destination: '/#community', permanent: true },
       { source: '/hub/', destination: '/docs/cloud/', permanent: true },
       { source: '/cloud/', destination: '/docs/cloud/', permanent: true },
-      { source: '/pricing/', destination: '/docs/cloud/', permanent: true },
       { source: '/faq/', destination: '/docs/start-here/', permanent: true },
       { source: '/llm.txt', destination: '/docs/llms.txt', permanent: true },
       { source: '/docs/install-terminusdb/', destination: '/docs/self-hosted-installation/', permanent: true },

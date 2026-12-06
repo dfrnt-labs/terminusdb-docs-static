@@ -26,6 +26,18 @@ async function launch() {
   try {
     return await puppeteer.launch({ args: ['--no-sandbox'] })
   } catch (e) {
+    if (/error while loading shared libraries/.test(e.message || '')) {
+      const missing = [...(e.message || '').matchAll(/error while loading shared libraries: ([\w.-]+)/g)]
+        .map((m) => m[1])
+      console.error(
+        'Chrome cannot start: system libraries are missing' +
+          (missing.length ? ` (${missing.join(', ')})` : '') +
+          '\nOn Debian/Ubuntu install them with:\n' +
+          '  sudo apt-get install -y libnss3 libnspr4 libasound2t64\n' +
+          '(libasound2 on releases older than 24.04)',
+      )
+      process.exit(1)
+    }
     if (!/Could not find Chrome|executable/i.test(e.message || '')) throw e
     console.warn('Puppeteer browser missing — running `npx puppeteer browsers install chrome`')
     const { execFileSync } = await import('node:child_process')

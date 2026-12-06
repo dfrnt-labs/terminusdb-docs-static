@@ -113,7 +113,7 @@ export default async function BlogIndex() {
 
       {/* Sidebar with Recent Posts */}
       <div className="hidden xl:block xl:w-56 xl:flex-none">
-        <div className="sticky top-[4.75rem]">
+        <div className="sticky top-[4rem]">
           <RecentBlogPosts posts={posts.slice(0, 5).map(p => ({ title: p.title, href: p.href, date: p.date }))} />
         </div>
       </div>

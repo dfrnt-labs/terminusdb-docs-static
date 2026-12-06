@@ -1,21 +1,21 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import clsx from 'clsx'
+import { useEffect, useState } from 'react'
 
-import { buttonClass } from '@/components/Button'
-import { Hero } from '@/components/Hero'
 import { Logo } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
 import { Navigation } from '@/components/Navigation'
 import { Search } from '@/components/Search'
 import { ThemeSelector } from '@/components/ThemeSelector'
-import { TopicsButton } from '@/components/TopicsButton'
 import { TrackedLink } from '@/components/TrackedLink'
 import { ScrollLink } from './ScrollLink'
 import { Footer } from '@/components/Footer'
+import { AnnouncementBar } from '@/components/site/AnnouncementBar'
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { isDocsZonePath } from '@/lib/site-zone'
+import { navigation } from '@/lib/navigation'
 import { SlotProvider } from '@/components/RunnableFence/SlotContext'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -27,67 +27,103 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 export function Header() {
-  let [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
   const hideContactCta = /^\/contact(?:\/thanks)?\/?$/.test(pathname)
+  const [scrolled, setScrolled] = useState(false)
+  const [headingTitle, setHeadingTitle] = useState<string>()
+  const navigationTitle = navigation
+    .flatMap((section) => section.links)
+    .find((link) => link.href === pathname)?.title
+  const pageTitle = navigationTitle ?? headingTitle
 
   useEffect(() => {
-    function onScroll() {
-      setIsScrolled(window.scrollY > 0)
-    }
+    setHeadingTitle(undefined)
+    const frame = requestAnimationFrame(() => {
+      setHeadingTitle(document.querySelector('main h1')?.textContent ?? undefined)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 160)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header
-      className={clsx(
-        'sticky top-0 z-50 flex flex-none flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 sm:px-6 lg:px-8 dark:shadow-none',
-        isScrolled
-          ? 'dark:bg-slate-900/95 dark:backdrop-blur-sm dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75'
-          : 'dark:bg-transparent',
-      )}
-    >
-      <div className="mr-6 flex lg:hidden">
-        <MobileNavigation />
-      </div>
-      <div className="relative flex grow basis-0 items-center">
-        <ScrollLink href="/" aria-label="Home page">
-          <Logo className="hidden h-8 w-auto lg:block" />
-        </ScrollLink>
-      </div>
-      {!hideContactCta && (
-        <TrackedLink
-          href="/contact/?from=header"
-          event="contact_cta"
-          eventProps={{ placement: 'header', intent: 'enterprise' }}
-          aria-label="Talk to us"
-          className={buttonClass(
-            'primary',
-            'sm',
-            'mr-3 whitespace-nowrap max-sm:px-2.5 max-sm:py-1.5 max-sm:text-xs sm:mr-4',
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+      <div className="grid h-16 grid-cols-[2.5rem_1fr_auto] items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:flex lg:px-8">
+        <div className="lg:hidden">
+          <MobileNavigation />
+        </div>
+        <div className="relative flex h-10 min-w-0 shrink-0 flex-col items-center justify-self-center lg:justify-self-start">
+          <div className={`flex flex-col items-center transition-opacity duration-200 ${scrolled && pageTitle ? 'opacity-0 lg:opacity-100' : 'opacity-100'}`}>
+            <ScrollLink href="/" aria-label="Home page">
+              <Logo className="h-8 w-auto" />
+            </ScrollLink>
+            <ScrollLink
+              href="/docs/start-here/"
+              aria-current="page"
+              className="-mt-1.5 self-end text-[8px] font-semibold uppercase leading-none tracking-[0.24em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
+            >
+              Documentation
+            </ScrollLink>
+          </div>
+          {pageTitle && (
+            <div className={`absolute inset-x-0 top-1/2 flex min-w-0 -translate-y-1/2 justify-center transition-opacity duration-200 lg:hidden ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+              <span className="max-w-full truncate text-sm font-semibold text-slate-900 dark:text-white">{pageTitle}</span>
+            </div>
           )}
-        >
-          <span aria-hidden="true" className="sm:hidden">Talk</span>
-          <span aria-hidden="true" className="hidden sm:inline">Talk to sales</span>
-        </TrackedLink>
-      )}
-      <div className="-my-5 mr-6 sm:mr-8 md:mr-0">
-        <Search />
-      </div>
-      <div className="relative flex basis-0 justify-end gap-6 sm:gap-8 md:grow">
-        <TopicsButton />
-        <ThemeSelector className="relative z-10" />
-        <ScrollLink
-          href="https://github.com/terminusdb/terminusdb"
-          className="group"
-          aria-label="GitHub"
-        >
-          <GitHubIcon className="h-6 w-6 fill-slate-400 group-hover:fill-slate-500 dark:group-hover:fill-slate-300" />
-        </ScrollLink>
+        </div>
+        <nav className="ml-4 hidden items-center gap-5 lg:flex" aria-label="Documentation sections">
+          {[
+            ['Start here', '/docs/start-here/'],
+            ['Topics', '/docs/topics/'],
+            ["What's new", '/docs/whats-new/'],
+          ].map(([label, href]) => {
+            const isActive = pathname.startsWith(href.replace(/\/$/, ''))
+            return (
+              <ScrollLink
+                key={href}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                className={isActive
+                  ? 'whitespace-nowrap border-b-2 border-sky-500 py-1 text-sm font-medium text-slate-950 dark:text-white'
+                  : 'whitespace-nowrap border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'}
+              >
+                {label}
+              </ScrollLink>
+            )
+          })}
+        </nav>
+        {pageTitle && (
+          <span className={`hidden max-w-64 truncate border-l border-slate-200 pl-5 text-sm font-medium text-slate-500 transition-opacity duration-200 xl:block dark:border-slate-700 dark:text-slate-400 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
+            {pageTitle}
+          </span>
+        )}
+        <div className="flex items-center justify-self-end gap-2 sm:gap-3 lg:ml-auto">
+          {!hideContactCta && (
+            <TrackedLink
+              href="/contact/?from=header"
+              event="contact_cta"
+              eventProps={{ placement: 'header', intent: 'enterprise' }}
+              aria-label="Talk to us"
+              className="hidden h-10 items-center whitespace-nowrap rounded-lg bg-sky-300 px-4 text-sm font-semibold text-slate-900 transition hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500 sm:inline-flex"
+            >
+              Talk to us
+            </TrackedLink>
+          )}
+          <Search />
+          <ThemeSelector className="relative z-10 hidden sm:block" />
+          <ScrollLink
+            href="https://github.com/terminusdb/terminusdb"
+            className="hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 md:flex dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+            aria-label="GitHub"
+          >
+            <GitHubIcon className="h-5 w-5 fill-current" />
+          </ScrollLink>
+        </div>
       </div>
     </header>
   )
@@ -95,21 +131,33 @@ export function Header() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   let pathname = usePathname()
-  let isHomePage = pathname === '/'
+  const docsZone = isDocsZonePath(pathname)
+
+  if (!docsZone) {
+    return (
+      <SlotProvider>
+        <div className="flex min-h-screen w-full flex-col bg-white dark:bg-slate-950">
+          <AnnouncementBar />
+          <SiteHeader />
+          <div className="flex flex-auto flex-col">{children}</div>
+          <SiteFooter />
+        </div>
+      </SlotProvider>
+    )
+  }
 
   return (
     <SlotProvider>
       <div className="flex w-full flex-col">
+        <AnnouncementBar />
         <Header />
 
-        {isHomePage && <Hero />}
-
         <div className="relative mx-auto flex w-full max-w-8xl flex-auto justify-center sm:px-2 lg:px-8 xl:px-12">
-          <div className="hidden lg:relative lg:block lg:flex-none lg:min-h-[calc(100vh-4.75rem)]">
+          <div className="hidden lg:relative lg:block lg:flex-none lg:min-h-[calc(100vh-4rem)]">
             <div className="absolute inset-y-0 right-0 w-[50vw] bg-slate-50 dark:hidden" />
             <div className="absolute top-16 right-0 bottom-0 hidden h-12 w-px bg-linear-to-t from-slate-800 dark:block" />
             <div className="absolute top-28 right-0 bottom-0 hidden w-px bg-slate-800 dark:block" />
-            <div className="sticky top-[4.75rem] -ml-0.5 h-[calc(100vh-4.75rem)] w-64 overflow-x-hidden overflow-y-auto py-16 pr-8 pl-0.5 xl:w-72 xl:pr-16">
+            <div className="sticky top-[4rem] -ml-0.5 h-[calc(100vh-4rem)] w-64 overflow-x-hidden overflow-y-auto py-16 pr-8 pl-0.5 xl:w-72 xl:pr-16">
               <Navigation />
             </div>
           </div>

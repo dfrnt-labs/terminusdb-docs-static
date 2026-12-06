@@ -1,5 +1,17 @@
 # terminusdb-docs-static — Claude Code Context
 
+## Prerequisites
+
+`npm run build` pre-renders mermaid diagrams with a headless Chrome. On minimal Linux systems (WSL, containers, CI images) Chrome needs system libraries that desktop installs already have:
+
+```bash
+sudo apt-get install -y libnss3 libnspr4 libasound2t64   # Ubuntu 24.04+
+sudo apt-get install -y libnss3 libnspr4 libasound2      # older Debian/Ubuntu
+```
+
+If they are missing the build exits with the exact libraries Chrome could not load.
+
+
 ## Purpose
 
 This is the TerminusDB documentation static site, built with Next.js. All documentation pages live under `src/app/docs/`. Navigation is defined in `src/lib/navigation.ts`.

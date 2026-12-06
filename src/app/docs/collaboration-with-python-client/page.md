@@ -10,7 +10,7 @@ nextjs:
     description: How to guides to help you get to grips with TerminusDB collaboration features using the Python Client.
     keywords: terminusdb, collaboration features with the python client, python, terminusdb python client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/collaboration-with-python-client/
 media: []

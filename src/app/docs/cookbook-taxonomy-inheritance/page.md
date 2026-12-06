@@ -11,7 +11,7 @@ nextjs:
     description: Learn how to implement value inheritance and property inheritance in hierarchical data structures, including product taxonomies and legal entity relationships
     keywords: taxonomy, inheritance, property inheritance, hierarchical data, reference data, classification
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://medium.com/the-semantic-data-practitioner/build-advanced-collaborative-taxonomies-using-hypergraphs-f752403887db
 media: []

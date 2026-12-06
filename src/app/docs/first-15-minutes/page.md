@@ -6,7 +6,7 @@ nextjs:
     description: Build a complete git-for-data workflow from scratch. Create a database, insert a document, branch, edit, diff branches, and merge — step by step with curl.
     keywords: terminusdb, branch, curl, diff, document, javascript, merge, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/first-15-minutes/
 tags:

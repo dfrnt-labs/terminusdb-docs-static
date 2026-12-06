@@ -6,7 +6,7 @@ nextjs:
     description: Learn how to write custom plugins for TerminusDB to extend database functionality with hooks and custom behavior.
     keywords: terminusdb, writing plugins for terminusdb
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/writing-plugins/
 media: []

@@ -13,7 +13,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/enterprise-configuration/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 ---
 
 Enterprise adds several environment variables for controlling features, caching behavior, and performance tuning. These variables are read at server startup and apply to all requests.

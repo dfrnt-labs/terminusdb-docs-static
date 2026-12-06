@@ -10,7 +10,7 @@ nextjs:
     description: How to manually clone branches between data products
     keywords: terminusdb, branch, clone, commit, git for data, manual reverse branch cloning, version control
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/manual-reverse-branch-cloning/
 media: []

@@ -6,7 +6,7 @@ nextjs:
     description: Understanding @unfoldable annotation, cycle detection, and performance characteristics of document traversal in TerminusDB
     keywords: TerminusDB, @unfoldable, document unfolding, cycle detection, self-referencing documents, performance
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/document-unfolding-reference/
 media: []

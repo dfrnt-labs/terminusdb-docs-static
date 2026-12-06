@@ -6,7 +6,7 @@ nextjs:
     description: A step-by-step TerminusDB tutorial that uses only the terminusdb command line tool. Create a database, add a schema, insert a document, branch, diff and merge.
     keywords: terminusdb cli, terminusdb cli tutorial, terminusdb command line, terminusdb db create, terminusdb doc insert, terminusdb branch create, terminusdb diff, terminusdb apply
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-cli-tutorial/
 media: []

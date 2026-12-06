@@ -10,7 +10,7 @@ nextjs:
     keywords: woql query datalog tutorial javascript
     description: Hands-on learn by doing tutorial to learn the WOQL Datalog language with working JavaScript examples
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/how-to-query-with-woql/
 media: []

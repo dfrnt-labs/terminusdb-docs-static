@@ -1,7 +1,8 @@
 "use client"
 
-import { Fragment, useMemo } from "react"
+import { useMemo } from "react"
 import { Highlight, themes } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCompactCodeClass } from "../CodeLines"
 
 interface HttpViewProps {
   method: string
@@ -81,7 +82,7 @@ export function HttpView({ method, path, headers, body, authHeader }: HttpViewPr
   const hasBody = method.toUpperCase() !== "GET" && formattedBody !== null
 
   return (
-    <div className="p-4 font-mono text-xs max-h-64 overflow-y-auto">
+    <div className="p-4 font-mono text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto">
       {/* Method + URL line */}
       <div className="flex items-center gap-2 flex-wrap break-all">
         <MethodBadge method={method} />
@@ -118,17 +119,8 @@ export function HttpView({ method, path, headers, body, authHeader }: HttpViewPr
                 className={`${className} !m-0 !p-0 !bg-transparent`}
                 style={{ ...style, background: "transparent" }}
               >
-                <code>
-                  {tokens.map((line, lineIndex) => (
-                    <Fragment key={lineIndex}>
-                      {line
-                        .filter((token) => !token.empty)
-                        .map((token, tokenIndex) => (
-                          <span key={tokenIndex} {...getTokenProps({ token })} />
-                        ))}
-                      {lineIndex < tokens.length - 1 && "\n"}
-                    </Fragment>
-                  ))}
+                <code className={numberedCompactCodeClass}>
+                  <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                 </code>
               </pre>
             )}

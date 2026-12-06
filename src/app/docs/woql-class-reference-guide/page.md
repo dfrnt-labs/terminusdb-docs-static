@@ -10,7 +10,7 @@ nextjs:
     description: Complete reference for all WOQL query language classes, generated from the authoritative schema definition.
     keywords: terminusdb, datalog, query, query language, schema, terminusdb query, woql, woql class reference guide
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-class-reference-guide/
 media: []

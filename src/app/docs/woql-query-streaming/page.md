@@ -10,7 +10,7 @@ nextjs:
     keywords: woql backtracking streaming ndjson chunked encoding datalog query processing solutions bindings knowledge graph goal-seeking
     description: Understand how TerminusDB's Datalog engine uses goal-seeking backtracking to find solutions in the knowledge graph, how results can be collected or streamed as ndjson with chunked transfer encoding, and when to use each approach.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-query-streaming/
 media: []

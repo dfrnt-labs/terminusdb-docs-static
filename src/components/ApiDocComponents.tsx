@@ -391,7 +391,7 @@ export function ClassSection({
   
   return (
     <section id={id} className="mb-10">
-      <div className="sticky top-16 z-10 -mx-4 px-4 py-3 bg-gradient-to-r from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-900 backdrop-blur-sm border-l-4 border-l-sky-500 border-b border-slate-200 dark:border-slate-700 mb-6 shadow-sm">
+      <div className="-mx-4 px-4 py-3 bg-gradient-to-r from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-900 border-l-4 border-l-sky-500 border-b border-slate-200 dark:border-slate-700 mb-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white m-0">

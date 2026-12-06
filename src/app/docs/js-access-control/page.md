@@ -6,7 +6,7 @@ nextjs:
     description: A reference guide to help understand TerminusDB access control using the JavaScript Client to manage teams, users and database access
     keywords: terminusdb, access control, javascript, terminusdb javascript client, typescript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/js-access-control/
 media: []

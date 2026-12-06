@@ -6,7 +6,7 @@ nextjs:
     description: Fix data model issues in TerminusDB including wrong @id format, Set vs Array confusion, Optional field handling, and @key strategy problems.
     keywords: terminusdb, document database, documents, javascript, json-ld, terminusdb javascript client, typescript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/troubleshooting-data-model/
 media: []

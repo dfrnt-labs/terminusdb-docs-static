@@ -76,10 +76,10 @@ export function MobileNavigation() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="relative rounded focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
         aria-label="Open navigation"
       >
-        <MenuIcon className="h-6 w-6 stroke-slate-500" />
+        <MenuIcon className="h-5 w-5 stroke-current" />
       </button>
       <Suspense fallback={null}>
         <CloseOnNavigation close={close} />
@@ -90,21 +90,29 @@ export function MobileNavigation() {
         className="fixed inset-0 z-50 flex items-start overflow-y-auto bg-slate-900/50 pr-10 backdrop-blur-sm lg:hidden"
         aria-label="Navigation"
       >
-        <DialogPanel className="min-h-full w-full max-w-xs bg-white px-4 pt-5 pb-12 sm:px-6 dark:bg-slate-900">
-          <div className="flex items-center">
+        <DialogPanel className="flex min-h-full w-full max-w-xs flex-col bg-white dark:bg-slate-900">
+          <div className="flex h-16 items-center border-b border-slate-200 px-4 dark:border-slate-800">
             <button
               type="button"
               onClick={() => close()}
-              className="rounded focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
               aria-label="Close navigation"
             >
-              <CloseIcon className="h-6 w-6 stroke-slate-500" />
+              <CloseIcon className="h-5 w-5 stroke-current" />
             </button>
             <ScrollLink href="/" className="ml-4" aria-label="Home page">
-              <Logo className="h-9 w-auto" />
+              <Logo className="h-8 w-auto" />
             </ScrollLink>
           </div>
-          <Navigation className="mt-5 px-1" onLinkClick={onLinkClick} />
+          <div className="flex-1 overflow-y-auto px-3 py-4">
+            <ScrollLink href="/" onClick={onLinkClick} className="flex h-10 items-center justify-between rounded-lg px-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 dark:text-white dark:hover:bg-slate-800/60">
+              Home <span aria-hidden="true" className="text-slate-400">→</span>
+            </ScrollLink>
+            <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
+              <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Documentation</p>
+              <Navigation className="mt-1" onLinkClick={onLinkClick} />
+            </div>
+          </div>
         </DialogPanel>
       </Dialog>
     </>

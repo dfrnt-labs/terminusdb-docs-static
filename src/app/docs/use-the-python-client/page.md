@@ -10,7 +10,7 @@ nextjs:
     description: Bite sized how to guides to help you get started with the Python Client
     keywords: terminusdb, python, terminusdb python client, use the python client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/use-the-python-client/
 media: []

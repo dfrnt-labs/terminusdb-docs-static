@@ -9,7 +9,7 @@ nextjs:
     keywords: terminusdb, what is terminusdb, git for data, document database version control, immutable database, graph database, branch merge data, terminusdb vs postgresql
     description: TerminusDB is the open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-explanation/
 media: []
@@ -138,7 +138,7 @@ TerminusDB supports [WOQL](/docs/woql-explanation/) (a Datalog-based language), 
 
 ### Is TerminusDB open source?
 
-Yes. TerminusDB is licensed under the Apache License 2.0. The source code is available on [GitHub](https://github.com/terminusdb/terminusdb).
+Yes. TerminusDB is licensed under the Apache License 2.0. The source code is available on [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb).
 
 ### How does TerminusDB handle large datasets?
 

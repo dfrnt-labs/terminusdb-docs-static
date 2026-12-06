@@ -10,7 +10,7 @@ nextjs:
     description: Practical tips and tricks for writing robust WOQL queries, including handling optional bindings, debugging techniques, and query composition patterns.
     keywords: terminusdb, datalog, query, query language, terminusdb query, woql, woql tips and tricks
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-tips-and-tricks-1/
 media: []

@@ -12,7 +12,7 @@ nextjs:
     description: Build an advanced product taxonomy with curl, JSON and WOQL. Model behavioral traits such as Perishable and Fragile as abstract mixin classes, inherit their attributes, and materialize the full taxonomy.
     keywords: advanced product taxonomy, product traits, mixin classes, abstract classes, multiple inheritance, taxonomy materialization
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/advanced-product-taxonomy/
 media: []

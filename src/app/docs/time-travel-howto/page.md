@@ -10,7 +10,7 @@ nextjs:
     description: Run time travel queries in TerminusDB — get commit history, query at a specific commit, compare points in time and restore. HTTP, TypeScript, Python.
     keywords: time travel queries, time travel database, query historical data, database history, point-in-time query, terminusdb time travel, database audit trail, immutable database history, version history database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-travel-howto/
 media: []

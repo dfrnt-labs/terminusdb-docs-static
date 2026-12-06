@@ -12,7 +12,7 @@ nextjs:
     description: Quick introduction to the terminusdb CLI WOQL Query interface which has a distinct syntax to other flavours.
     keywords: terminusdb, datalog, find, query, search, terminusdb query, use the terminusdb cli query interface, woql
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-db-cli-querying/
 media: []

@@ -11,7 +11,7 @@ nextjs:
     description: The Document UI Template provides ready-made React components to assemble a document-driven dashboard quickly with TerminusDB.
     keywords: terminusdb, dashboard, terminusdb cloud, document, document database, document ui template, documents, javascript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/document-ui-template/
 media: []

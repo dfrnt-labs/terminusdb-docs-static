@@ -10,7 +10,7 @@ nextjs:
     description: A reference guide to path queries in TerminusDB.
     keywords: terminusdb, datalog, find, graph traversal, path, path query, query, relationships
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/path-query-reference-guide/
 media: []

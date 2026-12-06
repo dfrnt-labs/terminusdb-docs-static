@@ -6,7 +6,7 @@ nextjs:
     description: Learn how to include TerminusDB React Table components in your projects to display documents in an interactive table
     keywords: terminusdb, document, document database, documents, javascript, json-ld, terminusdb javascript client, terminusdb react table
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/tdb-react-table/
 media: []

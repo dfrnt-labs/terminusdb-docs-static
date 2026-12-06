@@ -10,7 +10,7 @@ nextjs:
     description: Ten practical WOQL query patterns you can copy and adapt — filter, join, aggregate, path query, insert, update, delete, schema query, time-travel, and subgraph queries.
     keywords: woql examples, woql query patterns, terminusdb query tutorial, woql filter, woql join, woql aggregate
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-common-patterns/
 media: []

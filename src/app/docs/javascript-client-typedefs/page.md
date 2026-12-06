@@ -6,7 +6,7 @@ nextjs:
     description: Reference for the typedefs exported by the TerminusDB JavaScript client — WOQLQueryResult, WithDataVersion, APIErrorBody, TerminusDBError and the DocParams objects.
     keywords: terminusdb, typescript, javascript client, typedef, types, reference
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/javascript-client-typedefs/
 tags:

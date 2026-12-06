@@ -10,7 +10,7 @@ nextjs:
     description: Information about the TerminusDB Dashboard component, its discontinuation, and how to continue using it if needed.
     keywords: terminusdb, dashboard, terminusdb cloud, terminusdb cms, terminusdb dashboard status
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/dashboard/
 media: []

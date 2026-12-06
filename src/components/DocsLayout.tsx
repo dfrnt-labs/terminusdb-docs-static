@@ -11,10 +11,7 @@ import { Prose } from '@/components/Prose'
 import { RecentBlogPosts } from '@/components/RecentBlogPosts'
 import { RightSidebar } from '@/components/RightSidebar'
 import { SimilarDocs } from '@/components/SimilarDocs'
-import { GitHubEditButton } from '@/components/GitHubEditButton'
-import { OpenInAI } from '@/components/OpenInAI'
-import { GitHubIssueButton } from '@/components/GitHubIssueButton'
-import { PageFeedback } from '@/components/PageFeedback'
+import { DocsActions } from '@/components/DocsActions'
 import { TableCellCopy } from '@/components/TableCellCopy'
 import {
   FAQ_HEADING,
@@ -123,7 +120,15 @@ export function DocsLayout({
     <>
       <main className="max-w-2xl min-w-0 flex-auto px-4 py-16 lg:max-w-none lg:pr-0 lg:pl-8 xl:px-16">
         <article className="figure-reset">
-          <DocsHeader title={title} hasRawMarkdown={hasRawMarkdown} />
+          <DocsHeader
+            title={title}
+            hasRawMarkdown={hasRawMarkdown}
+            updatedDate={
+              pageDates.updated && pageDates.updated.slice(0, 10) !== pageDates.created?.slice(0, 10)
+                ? pageDates.updated
+                : null
+            }
+          />
           <Prose>
             {children}
             <FaqSection faq={faq} />
@@ -134,15 +139,10 @@ export function DocsLayout({
         <PageFooterMetadata
           tags={tags}
           createdDate={pageDates.created}
-          updatedDate={pageDates.updated}
+          updatedDate={null}
         />
-        <div className="mt-12 flex flex-col gap-8 border-t border-slate-200 pt-8 dark:border-slate-800">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <OpenInAI hasRawMarkdown={hasRawMarkdown} />
-            <GitHubEditButton />
-            <GitHubIssueButton />
-          </div>
-          <PageFeedback />
+        <div className="mt-12 flex flex-col gap-8 border-t border-slate-200 pt-8 xl:hidden dark:border-slate-800">
+          <DocsActions hasRawMarkdown={hasRawMarkdown} />
         </div>
         <PrevNextLinks />
         <SimilarDocs />
@@ -150,6 +150,7 @@ export function DocsLayout({
       <RightSidebar
         tableOfContents={tableOfContents}
         topContent={showRecentPosts ? <RecentBlogPosts /> : undefined}
+        bottomContent={<DocsActions compact hasRawMarkdown={hasRawMarkdown} />}
       />
     </>
   )

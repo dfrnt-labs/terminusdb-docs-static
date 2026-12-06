@@ -12,7 +12,7 @@ nextjs:
     description: Step-by-step tutorial for new Python users — declare a TerminusDB schema as pydantic models, write and read documents, query with GraphQL and WOQL, and evolve the schema safely.
     keywords: terminusdb, pydantic, python client, tutorial, TerminusModel, graphql, woql, getting started
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/pydantic-quickstart/
 media: []

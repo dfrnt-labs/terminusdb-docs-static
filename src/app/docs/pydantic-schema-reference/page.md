@@ -10,7 +10,7 @@ nextjs:
     description: "Reference for the TerminusDB pydantic schema layer: TerminusModel class attributes, annotation-to-schema mappings, unfold and array markers, PydanticSchema API, tdbpy flags and errors."
     keywords: terminusdb, pydantic, TerminusModel, TerminusUnion, schema reference, python client, tdbpy
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/pydantic-schema-reference/
 media: []

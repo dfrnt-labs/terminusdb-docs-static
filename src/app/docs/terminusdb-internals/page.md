@@ -11,7 +11,7 @@ nextjs:
     description: Examples to use the internals of TerminusDB from the command line.
     keywords: terminusdb, document database, documents, json-ld, terminusdb internals
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-internals/
 media: []

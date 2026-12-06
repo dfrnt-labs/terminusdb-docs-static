@@ -10,7 +10,7 @@ nextjs:
     description: TerminusDB on Azure — Azure Marketplace coming autumn 2026, plus early access to managed TerminusDB Enterprise on Azure, AWS, and Google Cloud via the team at Gettier.
     keywords: terminusdb azure, azure marketplace, terminusdb enterprise, deploy terminusdb, cloud deployment
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/deploy-on-azure/
 ---

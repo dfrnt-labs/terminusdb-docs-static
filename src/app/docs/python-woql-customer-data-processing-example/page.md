@@ -11,7 +11,7 @@ nextjs:
     description: A guide to show how to perform basic document queries using the Python Client for customer management.
     keywords: python datalog
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/python-woql-customer-data-processing-example/
 media: []

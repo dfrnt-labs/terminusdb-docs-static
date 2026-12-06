@@ -10,7 +10,7 @@ nextjs:
     description: WOQL (Web Object Query Language) is TerminusDB's declarative Datalog-based query language. Traverse document relationships without JOINs, branch-aware, with built-in unification.
     keywords: what is woql, woql terminusdb, woql query language, datalog, graph query, unification, declarative query
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-explanation/
 media: []

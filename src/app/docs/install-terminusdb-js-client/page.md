@@ -11,7 +11,7 @@ nextjs:
     description: Install the TerminusDB client for TypeScript, Python, or Rust. One command to start building.
     keywords: terminusdb, install, client, npm, pip, cargo, typescript, python, rust, setup, getting started
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/install-terminusdb-js-client/
 media: []

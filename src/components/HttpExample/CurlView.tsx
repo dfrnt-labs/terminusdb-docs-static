@@ -2,6 +2,7 @@
 
 import { Fragment, useMemo, useState, useEffect } from "react"
 import { Highlight, themes } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCodeClass } from "@/components/CodeLines"
 import { generateCurl } from "./curlGenerator"
 
 interface CurlViewProps {
@@ -31,7 +32,7 @@ export function CurlView({ method, path, headers, body, serverUrl, user, passwor
 
   if (!mounted) {
     return (
-      <pre className="!m-0 !rounded-none !bg-slate-900 max-h-64 overflow-y-auto">
+      <pre className="!m-0 !rounded-none !bg-slate-950 !p-0 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto">
         <code className="text-slate-400 text-xs p-4 block">Loading…</code>
       </pre>
     )
@@ -45,21 +46,12 @@ export function CurlView({ method, path, headers, body, serverUrl, user, passwor
     >
       {({ className, style, tokens, getTokenProps }) => (
         <pre
-          className={`${className} !m-0 !rounded-none !bg-slate-900 max-h-64 overflow-y-auto`}
+          className={`${className} !m-0 !rounded-none !bg-slate-950 !p-0 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`}
           style={style}
         >
-          <code>
-            {tokens.map((line, lineIndex) => (
-              <Fragment key={lineIndex}>
-                {line
-                  .filter((token) => !token.empty)
-                  .map((token, tokenIndex) => (
-                    <span key={tokenIndex} {...getTokenProps({ token })} />
-                  ))}
-                {lineIndex < tokens.length - 1 && "\n"}
-              </Fragment>
-            ))}
-          </code>
+          <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
+                  </code>
         </pre>
       )}
     </Highlight>

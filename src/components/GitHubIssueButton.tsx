@@ -1,8 +1,10 @@
 'use client'
 
+import { Bug } from 'lucide-react'
+
 import { usePathname } from 'next/navigation'
 
-export function GitHubIssueButton() {
+export function GitHubIssueButton({ iconOnly = false }: { iconOnly?: boolean }) {
   const pathname = usePathname()
   
   const getGitHubIssueUrl = () => {
@@ -20,24 +22,12 @@ export function GitHubIssueButton() {
       href={getGitHubIssueUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/50 transition-colors"
+      className={`inline-flex h-8 items-center gap-2 rounded-md text-sm ${iconOnly ? 'w-8 justify-center' : 'px-2'} text-slate-600 hover:bg-slate-100 hover:text-red-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-red-400 transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none`}
       title="Report an issue with this page"
+      aria-label={iconOnly ? 'Report an issue with this page' : undefined}
     >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-        />
-      </svg>
-      <span>Report issue</span>
+      <Bug className="h-4 w-4" aria-hidden="true" />
+      {!iconOnly && <span>Report an issue</span>}
     </a>
   )
 }

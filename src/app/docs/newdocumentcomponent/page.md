@@ -6,7 +6,7 @@ nextjs:
     description: The NewDocumentComponent allows you to create new documents using the FrameViewer
     keywords: terminusdb, document, document database, documents, javascript, json-ld, newdocumentcomponent, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/newdocumentcomponent/
 media: []

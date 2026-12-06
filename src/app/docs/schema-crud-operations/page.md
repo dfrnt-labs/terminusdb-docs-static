@@ -8,7 +8,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/schema-crud-operations/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 tags:
   - typescript
   - python

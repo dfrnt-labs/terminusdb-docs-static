@@ -10,7 +10,7 @@ nextjs:
     description: Examples to Get Started with the TerminusDB Web Object Query Langauge (WOQL)
     keywords: terminusdb, datalog, fetch, get, query, query language, read, retrieve
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-getting-started/
 media: []

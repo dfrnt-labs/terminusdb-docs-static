@@ -320,11 +320,6 @@
       "statusCode": 301
     },
     {
-      "route": "/pricing",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
       "route": "/faq",
       "redirect": "/docs/start-here/",
       "statusCode": 301

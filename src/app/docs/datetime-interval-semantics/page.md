@@ -9,7 +9,7 @@ nextjs:
     keywords: datetime, interval, dateTimeInterval, xdd, ISO 8601, half-open, inclusive end, next day, UTC, midnight, day_after
     description: Reference for xdd:dateTimeInterval storage semantics — how plain date endpoints are converted to fully qualified UTC datetimes and why.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/datetime-interval-semantics/
 media: []

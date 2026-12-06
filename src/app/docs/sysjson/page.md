@@ -6,7 +6,7 @@ nextjs:
     description: How to use sys:JSON properties in the document UI
     keywords: terminusdb, document, document database, documents, javascript, json-ld, sys:json properties in the document ui, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/sysjson/
 media: []

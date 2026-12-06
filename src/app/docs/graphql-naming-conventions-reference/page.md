@@ -9,7 +9,7 @@ nextjs:
     description: A reference guide detail the GraphQL naming conventions in TerminusDB and TerminusDB.
     keywords: terminusdb, api, graphql, graphql naming conventions reference guide, query, terminusdb graphql
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graphql-naming-conventions-reference/
 media: []

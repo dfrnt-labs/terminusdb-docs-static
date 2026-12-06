@@ -9,7 +9,7 @@ nextjs:
     description: A neutral, factual comparison of TerminusDB and Neo4j — data model, query language, version control, schema enforcement, and when to choose each.
     keywords: terminusdb vs neo4j, graph database comparison, neo4j alternative, knowledge graph database, cypher vs woql, property graph vs rdf
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-vs-neo4j/
 media: []

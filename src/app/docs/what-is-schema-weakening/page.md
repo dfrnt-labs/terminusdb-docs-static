@@ -10,7 +10,7 @@ nextjs:
     description: An explanation about schema weakening and why you need it to change a schema which provides constraints and assurances of the shapes of your graph data
     keywords: schema weakening, schema change, schema migration, graph data
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/what-is-schema-weakening/
 media: []

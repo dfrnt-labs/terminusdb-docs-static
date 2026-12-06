@@ -31,13 +31,13 @@ export function TopicsButton() {
       rel="nofollow"
       aria-label="Topics — browse documentation by topic"
       className={clsx(
-        'group flex items-center gap-1.5 rounded focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none',
+        'group flex h-10 items-center gap-1.5 rounded-lg px-2 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none',
         isActive
           ? 'text-sky-500 dark:text-sky-400'
           : 'text-slate-600 hover:text-sky-500 dark:text-slate-300 dark:hover:text-sky-400',
       )}
     >
-      <BookOpenIcon className="h-6 w-6 lg:h-5 lg:w-5" />
+      <BookOpenIcon className="h-5 w-5" />
       <span className="hidden text-sm font-medium lg:inline">Topics</span>
     </Link>
   )

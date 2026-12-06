@@ -12,7 +12,7 @@ nextjs:
     description: Run TerminusDB with one Docker command, clone a sample dataset, then branch, diff and merge it. The full git-for-data workflow in 10 minutes, no sign-up.
     keywords: terminusdb, branch, clone, commit, diff, fetch, get, git for data
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/get-started/
 ---
@@ -173,7 +173,7 @@ In 7 steps you used the full git-for-data workflow:
 
 ### Other ways to run and use TerminusDB
 
-- [Install from source code](/docs/install-terminusdb-from-source-code/) — build the server yourself from [GitHub](https://github.com/terminusdb/terminusdb)
+- [Install from source code](/docs/install-terminusdb-from-source-code/) — build the server yourself from [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb)
 - [Docker container install](/docs/install-terminusdb-as-a-docker-container/) — more options for the Docker setup you used above
 - [GraphQL reference](/docs/graphql-query-reference/) — query your data with the GraphQL schema that TerminusDB makes for you
 - [CLI commands](/docs/terminusdb-cli-commands/) — work with databases from the command line

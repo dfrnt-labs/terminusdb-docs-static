@@ -11,7 +11,7 @@ nextjs:
     description: Clone a demo database from the public templates server to your local TerminusDB instance — no account required.
     keywords: terminusdb, clone, demo database, getting started, star wars, ecommerce
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/clone-a-demo-project/
 media: []

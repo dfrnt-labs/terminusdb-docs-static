@@ -12,7 +12,7 @@ nextjs:
     description: Use curl and the TerminusDB HTTP API to create a database, store unstructured JSON, then add a schema for structured JSON-LD documents.
     keywords: terminusdb, curl, http api, document database, json documents, json-ld
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/quickstart-example/
 media: []

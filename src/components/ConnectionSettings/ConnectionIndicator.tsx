@@ -78,7 +78,7 @@ export function ConnectionIndicator() {
     <div className="relative">
       <button
         onClick={handleToggle}
-        className="inline-flex items-center justify-center w-7 h-7 rounded transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className="inline-flex items-center justify-center h-8 w-8 rounded-md transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
         title={tooltipText(connectionStatus, settings.serverUrl)}
         aria-label={ariaLabelText(connectionStatus, settings.serverUrl)}
         aria-expanded={isOpen}

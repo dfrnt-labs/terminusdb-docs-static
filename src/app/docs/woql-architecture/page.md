@@ -8,7 +8,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/woql-architecture/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 tags:
   - woql
   - explanation

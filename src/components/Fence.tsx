@@ -2,6 +2,7 @@
 
 import { Fragment, useState, useEffect, useCallback, useRef, useId } from "react"
 import { Highlight, themes, Prism } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCodeClass } from "@/components/CodeLines"
 // @ts-ignore - refractor doesn't have TypeScript definitions
 import bashLang from "refractor/lang/bash"
 import { TabBar } from "./RunnableFence/TabBar"
@@ -377,14 +378,15 @@ export function Fence({
 
   return (
     <div className="relative" aria-busy={isRunning}>
-      <div className={`group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-x-auto transition-opacity duration-200 ${isRunning ? "opacity-70" : "opacity-100"}`}>
+      <div className={`group relative -mx-4 rounded-none border-y border-slate-200 dark:border-slate-700 overflow-hidden sm:mx-0 sm:rounded-lg sm:border transition-opacity duration-200 ${isRunning ? "opacity-70" : "opacity-100"}`}>
         {/* Header with label/tabs, run button, and copy button */}
         <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
           {hasTabs ? (
             <TabBar activeTab={activeTab} onTabChange={setActiveTab} instanceId={instanceId} />
           ) : (
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
               {label}
+              <span aria-hidden="true" title="Scroll horizontally" className="text-sm normal-case text-slate-400 sm:hidden">↔</span>
             </span>
           )}
           <div className="flex items-center gap-1">
@@ -402,7 +404,7 @@ export function Fence({
             {inWalkthroughStep && <OpenDemoButton />}
             <button
               onClick={copyToClipboard}
-              className="flex items-center gap-1.5 px-2 py-1 rounded text-xs font-medium text-slate-600 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+              className="flex cursor-pointer items-center gap-1.5 px-2 py-1 rounded text-xs font-medium text-slate-600 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
               title="Copy code"
             >
               {copied ? (
@@ -431,7 +433,7 @@ export function Fence({
           aria-labelledby={hasTabs ? `tab-${activeTab}-${instanceId}` : undefined}
         >
           {hasTabs && activeTab === "http" ? (
-            <div className="bg-slate-900">
+            <div className="bg-slate-950">
               <HttpView parsed={parsedCurl!} />
             </div>
           ) : (
@@ -441,18 +443,9 @@ export function Fence({
               theme={themes.vsDark}
             >
               {({ className, style, tokens, getTokenProps }) => (
-                <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 max-h-64 overflow-x-auto overflow-y-auto`} style={style}>
-                  <code>
-                    {tokens.map((line, lineIndex) => (
-                      <Fragment key={lineIndex}>
-                        {line
-                          .filter((token) => !token.empty)
-                          .map((token, tokenIndex) => (
-                            <span key={tokenIndex} {...getTokenProps({ token })} />
-                          ))}
-                        {lineIndex < tokens.length - 1 && "\n"}
-                      </Fragment>
-                    ))}
+                <pre className={`${className} !m-0 !rounded-none !bg-slate-950 !p-0 !text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
+                  <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                   </code>
                 </pre>
               )}

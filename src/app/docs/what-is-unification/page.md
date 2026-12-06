@@ -10,7 +10,7 @@ nextjs:
     description: Understand unification of variables, a unique and powerful datalog concept included in TerminusDB
     keywords: unification, prolog, datalog, variable, concept
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/what-is-unification/
 media: []

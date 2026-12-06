@@ -11,7 +11,7 @@ nextjs:
     description: Complete guide to installing and running TerminusDB with Docker on Windows, including backup and restore instructions
     keywords: terminusdb, backup, docker, getting started, install, install terminusdb with docker on windows, setup
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/install-terminusdb-docker-windows/
 media: []

@@ -6,7 +6,7 @@ nextjs:
     description: Compute structural diffs between JSON documents and apply them as patches with the TerminusDB JSON Diff and Patch API. Works standalone against any two JSON objects, or against TerminusDB's immutable history to compare two commits or layers. Includes a no-auth quickstart, HTTP endpoint reference, curl examples, JavaScript and Python client examples, and the full set of patch operation types.
     keywords: json diff, json patch, json diff and patch, terminusdb diff api, terminusdb patch api, structural json diff, json document comparison, json delta, document version comparison, json diff python, json diff javascript, json diff curl, dataversion diff, commit diff, json patch operations, swap value, copy list, modify table, terminusdb
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/json-diff-and-patch/
 media: []

@@ -1,5 +1,6 @@
 import { Fragment } from "react"
 import { Highlight, themes } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCodeClass } from "@/components/CodeLines"
 import { FenceChrome } from "./FenceChrome"
 
 const languageAliases: Record<string, string> = {
@@ -61,28 +62,20 @@ export function StaticFence({
 
   return (
     <div className="relative">
-      <div className="group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-x-auto">
+      <div className="group relative -mx-4 rounded-none border-y border-slate-200 dark:border-slate-700 overflow-hidden sm:mx-0 sm:rounded-lg sm:border">
         <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
             {label}
+            <span aria-hidden="true" title="Scroll horizontally" className="text-sm normal-case text-slate-400 sm:hidden">↔</span>
           </span>
           <FenceChrome code={code} languageLabel={displayLabel} copyEvent={copyEvent} />
         </div>
         <Highlight code={code} language={highlightLang} theme={themes.vsDark}>
           {({ className, style, tokens, getTokenProps }) => (
-            <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 max-h-64 overflow-x-auto overflow-y-auto`} style={style}>
-              <code>
-                {tokens.map((line, lineIndex) => (
-                  <Fragment key={lineIndex}>
-                    {line
-                      .filter((token) => !token.empty)
-                      .map((token, tokenIndex) => (
-                        <span key={tokenIndex} {...getTokenProps({ token })} />
-                      ))}
-                    {lineIndex < tokens.length - 1 && "\n"}
-                  </Fragment>
-                ))}
-              </code>
+            <pre className={`${className} !m-0 !rounded-none !bg-slate-950 !p-0 !text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
+              <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
+                  </code>
             </pre>
           )}
         </Highlight>

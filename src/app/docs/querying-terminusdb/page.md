@@ -11,7 +11,7 @@ nextjs:
     keywords: terminusdb woql vs graphql, terminusdb query language, terminusdb api comparison, woql or graphql, terminusdb query interfaces
     description: Compare TerminusDB's three query interfaces — HTTP Document API, GraphQL, and WOQL — and decide which to use for your workload.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/querying-terminusdb/
 media: []

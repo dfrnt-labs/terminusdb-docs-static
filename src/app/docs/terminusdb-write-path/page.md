@@ -13,7 +13,7 @@ nextjs:
     keywords: >-
       git-for-data, acid knowledge graph, write performance, commit pipeline, parallel elaboration, document insert, batch writes, branch performance
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-write-path/
 media: []

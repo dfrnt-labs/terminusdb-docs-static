@@ -6,7 +6,7 @@ nextjs:
     description: Technical deep dive into sys:JSON implementation, storage, and behavior in TerminusDB
     keywords: terminusdb, document database, documents, javascript, json-ld, sys:json internals - how it works, terminusdb javascript client, typescript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-internals-sysjson/
 media: []

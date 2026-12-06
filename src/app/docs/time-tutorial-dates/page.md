@@ -11,7 +11,7 @@ nextjs:
     keywords: woql date comparison range query less greater gte lte in_range as-of half-open xsd iso8601 playground
     description: Hands-on tutorial using the WOQL Playground to learn date representation, comparison predicates, half-open range filtering, and the as-of vs period query pattern.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-tutorial-dates/
 media: []

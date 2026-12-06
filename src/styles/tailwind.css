@@ -86,6 +86,16 @@
   white-space: nowrap;
 }
 
+@theme {
+  --animate-menu-in: menu-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+}
+
 @keyframes border-beam-spin {
   to {
     offset-distance: 100%;
@@ -100,4 +110,51 @@
 
 html[data-consent-visible] #consent-banner {
   display: block;
+}
+
+/* Thin, low-contrast scrollbars keep scrollable code and navigation regions
+   visible without turning the viewport chrome into a second interface. */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.55) transparent;
+}
+
+.dark {
+  scrollbar-color: rgb(71 85 105 / 0.8) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgb(148 163 184 / 0.55);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(71 85 105 / 0.8);
+  background-clip: padding-box;
+}
+
+@media (max-width: 639px) {
+  .docs-table-accessory-mobile th:nth-child(3),
+  .docs-table-accessory-mobile td:nth-child(3),
+  .docs-table-accessory-mobile th:nth-child(4),
+  .docs-table-accessory-mobile td:nth-child(4) {
+    display: none;
+  }
 }

@@ -12,7 +12,7 @@ nextjs:
     description: Build a product taxonomy data model step by step with curl and JSON. A category tree with UUID v7 keys, reads with and without children, products in one category, subtree and breadcrumb queries, and taxonomy changes on a branch.
     keywords: product taxonomy data model, product taxonomy, category hierarchy, product classification schema, taxonomy schema
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/product-taxonomy-data-model/
 media: []

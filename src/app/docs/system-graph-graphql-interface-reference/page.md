@@ -10,7 +10,7 @@ nextjs:
     description: TerminusDB technical documentation - System Graph Interface to GraphQL
     keywords: GraphQL, system graph, control graph, Commit Graph, meta Graph
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/system-graph-graphql-interface-reference/
 media: []

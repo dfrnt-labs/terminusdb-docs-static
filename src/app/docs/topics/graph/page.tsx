@@ -21,7 +21,7 @@ export default function TopicGraphPage() {
   const graphData = buildGraphData(pages, TAXONOMY, FACET_ORDER, FACET_LABELS)
 
   return (
-    <main className="flex h-[calc(100vh-4.75rem)] w-full flex-col">
+    <main className="flex h-[calc(100vh-4rem)] w-full flex-col">
       <TopicsTabBar activeRoute="graph" />
       <div className="relative flex-1">
         <TopicGraph data={graphData} />
