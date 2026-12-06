@@ -728,7 +728,7 @@ function RunnableFenceInner({
                 theme={themes.vsDark}
               >
                 {({ className, style, tokens, getTokenProps }) => (
-                  <pre className={`${className} !m-0 !rounded-none !bg-slate-900 overflow-x-auto overflow-y-visible overscroll-none sm:max-h-72 sm:overflow-y-auto`} style={style}>
+                  <pre className={`${className} !m-0 !rounded-none !bg-slate-900 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
                     <code>
                       {tokens.map((line, lineIndex) => (
                         <Fragment key={lineIndex}>

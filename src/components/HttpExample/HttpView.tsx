@@ -81,7 +81,7 @@ export function HttpView({ method, path, headers, body, authHeader }: HttpViewPr
   const hasBody = method.toUpperCase() !== "GET" && formattedBody !== null
 
   return (
-    <div className="p-4 font-mono text-xs max-h-64 overflow-y-auto">
+    <div className="p-4 font-mono text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto">
       {/* Method + URL line */}
       <div className="flex items-center gap-2 flex-wrap break-all">
         <MethodBadge method={method} />

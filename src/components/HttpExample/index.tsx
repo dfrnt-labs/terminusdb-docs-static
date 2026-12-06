@@ -420,7 +420,7 @@ export function HttpExample({
     >
       {/* Code block with tabs and run button */}
       <div className={`transition-opacity duration-200 ${isRunning ? "opacity-70" : "opacity-100"}`}>
-        <div className="group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="group relative -mx-4 rounded-none border-y border-slate-200 sm:mx-0 sm:rounded-lg sm:border dark:border-slate-700 overflow-hidden">
           {/* Header with tabs, run button, and copy button */}
           <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
             <TabBar activeTab={activeTab} onTabChange={setActiveTab} instanceId={instanceId} hasWoql={hasWoql} />

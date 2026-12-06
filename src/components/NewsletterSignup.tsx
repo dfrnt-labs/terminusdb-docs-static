@@ -335,7 +335,7 @@ export function NewsletterSignup({
     >
       <div id="customForm">
         <div {...signupBodyAttributes}>
-          <div className="flex flex-col items-center justify-center gap-3 @2xl:flex-row @2xl:flex-wrap">
+          <div className="flex flex-col items-stretch gap-3 @2xl:flex-row @2xl:flex-wrap @2xl:items-center @2xl:justify-center">
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
               Get TerminusDB release and security news
             </p>
@@ -348,7 +348,7 @@ export function NewsletterSignup({
               acceptCharset="UTF-8"
               noValidate
               onSubmit={handleSubmit}
-              className="flex w-full max-w-xl flex-col gap-2 @md:flex-row @2xl:w-auto @2xl:max-w-none"
+              className="flex w-full flex-col gap-2 @md:flex-row @2xl:w-auto"
             >
               {Object.entries(hiddenFields).map(([name, value]) => (
                 <input
@@ -442,7 +442,7 @@ export function NewsletterSignup({
             </form>
           </div>
           {!consented && (
-            <div className="mt-3 flex items-start justify-center gap-2 px-2">
+            <div className="mt-3 flex items-start gap-2 px-1 @2xl:justify-center">
               <input
                 id={consentCheckboxId}
                 type="checkbox"
@@ -454,7 +454,7 @@ export function NewsletterSignup({
               />
               <label
                 htmlFor={consentCheckboxId}
-                className="max-w-xl text-left text-xs leading-5 text-slate-600 dark:text-slate-400"
+                className="max-w-none text-left text-xs leading-5 @2xl:max-w-xl text-slate-600 dark:text-slate-400"
               >
                 I agree to the{' '}
                 <a

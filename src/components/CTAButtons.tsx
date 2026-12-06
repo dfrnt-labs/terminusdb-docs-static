@@ -25,7 +25,7 @@ export function CTAButtons({
   size = 'lg',
 }: CTAButtonsProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+    <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
       {/* Primary CTA - Inverted, high contrast, prominent. Internal cloud page
           first, so the click can carry a tracking reference onward. */}
       <CtaLink
@@ -33,7 +33,7 @@ export function CTAButtons({
         event={primaryEvent}
         placement={primaryPlacement}
         intent={primaryIntent}
-        className={buttonClass('primary-inverted', size, 'inline-flex items-center gap-2')}
+        className={buttonClass('primary-inverted', size, 'inline-flex w-full items-center justify-center gap-2 sm:w-auto')}
       >
         {primaryText}
         <svg 
@@ -57,7 +57,7 @@ export function CTAButtons({
           href={secondaryHref}
           variant="secondary-outline"
           size={size}
-          className="inline-flex items-center gap-2"
+          className="inline-flex w-full items-center justify-center gap-2 sm:w-auto"
         >
           {secondaryText}
         </Button>
