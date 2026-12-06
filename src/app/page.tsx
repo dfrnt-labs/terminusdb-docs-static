@@ -25,7 +25,7 @@ export default function HomePage() {
     <Hero />
     <SiteSection>
       <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now even harder to break">
-        <p>12.1 is a platform release: hybrid vector search arrives, write throughput improves under parallel workloads, and the web-server foundation moves to Rust.</p><p className="mt-3">The release candidates also add GraphQL subscriptions, a local MCP server, admin/data dashboards, JSON Schema rendering, migration hardening, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution and more responsive document streams.</p>
+        <p>12.1 is a platform release: hybrid vector search arrives, parallel workloads writing to the same data product get up to a 20× performance boost, and the web-server foundation moves to Rust.</p><p className="mt-3">The release candidates also add GraphQL subscriptions, a local MCP server, admin/data dashboards, JSON Schema rendering, migration hardening, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution and more responsive document streams.</p>
       </SectionHeading>
       <BentoGrid items={[
         { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc6', cta: 'Read the mirrored release notes', large: true },
