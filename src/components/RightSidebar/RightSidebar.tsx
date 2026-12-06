@@ -34,6 +34,8 @@ interface RightSidebarProps {
   tableOfContents: Array<Section>
   /** Additional content to render above the tabs (e.g. RecentBlogPosts) */
   topContent?: React.ReactNode
+  /** Utility actions pinned below the rail content */
+  bottomContent?: React.ReactNode
 }
 
 /**
@@ -47,7 +49,7 @@ interface RightSidebarProps {
  * Tab state is NOT persisted — always starts on "On this page" per spec.
  * ARIA: proper tablist/tab/tabpanel roles with keyboard navigation.
  */
-export function RightSidebar({ tableOfContents, topContent }: RightSidebarProps) {
+export function RightSidebar({ tableOfContents, topContent, bottomContent }: RightSidebarProps) {
   const [activeTab, setActiveTab] = useState<TabId>("toc")
   const [state] = useLocalStorage()
   const tablistRef = useRef<HTMLDivElement>(null)
@@ -101,7 +103,7 @@ export function RightSidebar({ tableOfContents, topContent }: RightSidebarProps)
 
   return (
     <div className="hidden xl:sticky xl:top-[4.75rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4.75rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6">
-      <div className="w-56">
+      <div className="flex h-full w-60 flex-col">
         {/* Optional top content (e.g. RecentBlogPosts) */}
         {topContent && <div className="mb-6">{topContent}</div>}
 
@@ -150,7 +152,8 @@ export function RightSidebar({ tableOfContents, topContent }: RightSidebarProps)
           })}
         </div>
 
-        {/* Tab panels */}
+        <div className="min-h-0 flex-1">
+{/* Tab panels */}
         <div
           id={TABS[0].panelId}
           role="tabpanel"
@@ -180,6 +183,8 @@ export function RightSidebar({ tableOfContents, topContent }: RightSidebarProps)
         >
           {activeTab === "selection" && <SelectionTab />}
         </div>
+        </div>
+        {bottomContent && <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-700">{bottomContent}</div>}
       </div>
     </div>
   )
