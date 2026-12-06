@@ -14,7 +14,15 @@ function promptUrl(pathname: string, tool: 'chatgpt' | 'claude' | 'mistral') {
   return `https://chat.mistral.ai/chat?q=${prompt}`
 }
 
-export function AiActionsMenu({ hasRawMarkdown = true }: { hasRawMarkdown?: boolean }) {
+export function AiActionsMenu({
+  hasRawMarkdown = true,
+  align = 'right',
+  side = 'bottom',
+}: {
+  hasRawMarkdown?: boolean
+  align?: 'left' | 'right'
+  side?: 'top' | 'bottom'
+}) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -78,7 +86,7 @@ export function AiActionsMenu({ hasRawMarkdown = true }: { hasRawMarkdown?: bool
         <div
           role="menu"
           aria-label="AI page actions"
-          className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+          className={`absolute z-50 w-48 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900 ${align === 'right' ? 'right-0' : 'left-0'} ${side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2'}`}
         >
           <p className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
             Ask about this page

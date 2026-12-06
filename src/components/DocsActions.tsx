@@ -10,7 +10,7 @@ export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRaw
       <nav aria-label="Page actions" className="space-y-1 text-sm">
         <PageFeedback compact showNewsletter={false} />
         <div className="border-t border-slate-200 pt-2 dark:border-slate-700">
-          <div className="px-2 py-1"><AiActionsMenu hasRawMarkdown={hasRawMarkdown} /></div>
+          <div className="px-2 py-1"><AiActionsMenu hasRawMarkdown={hasRawMarkdown} align="left" side="top" /></div>
           <GitHubEditButton />
           <GitHubIssueButton />
         </div>
@@ -26,7 +26,7 @@ export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRaw
           <PageFeedback compact showNewsletter={false} />
         </div>
         <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <AiActionsMenu hasRawMarkdown={hasRawMarkdown} />
+          <AiActionsMenu hasRawMarkdown={hasRawMarkdown} align="left" />
           <GitHubEditButton />
           <GitHubIssueButton />
         </div>
