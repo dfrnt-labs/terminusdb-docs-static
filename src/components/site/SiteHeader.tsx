@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
-import { buttonClass } from '@/components/Button'
 import { Logo } from '@/components/Logo'
 import { ScrollLink } from '@/components/ScrollLink'
 import { Search } from '@/components/Search'
@@ -35,8 +34,12 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-3">
           <Search />
           <ThemeSelector className="relative z-10 hidden sm:block" />
-          <TrackedLink href="/contact/?intent=enterprise&from=site-header" event="contact_cta" eventProps={{ placement: 'site-header', intent: 'enterprise' }} className={buttonClass('primary','sm','hidden sm:inline-flex')}>Talk to us</TrackedLink>
-          <button type="button" aria-expanded={open} aria-controls="site-mobile-nav" onClick={() => setOpen(!open)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold md:hidden dark:border-slate-700">Menu</button>
+          <TrackedLink href="/contact/?intent=enterprise&from=site-header" event="contact_cta" eventProps={{ placement: 'site-header', intent: 'enterprise' }} className="hidden h-10 items-center rounded-lg bg-sky-300 px-4 text-sm font-semibold text-slate-900 transition hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500 sm:inline-flex">Talk to us</TrackedLink>
+          <button type="button" aria-expanded={open} aria-controls="site-mobile-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 md:hidden dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" className="h-5 w-5 stroke-current">
+              {open ? <path d="M5 5l14 14M19 5l-14 14" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
       <nav id="site-mobile-nav" className={clsx('border-t border-slate-200 px-4 py-3 md:hidden dark:border-slate-800', !open && 'hidden')}>

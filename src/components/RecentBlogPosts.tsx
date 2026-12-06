@@ -77,7 +77,7 @@ export function RecentBlogPosts({ className, posts }: RecentBlogPostsProps) {
 export function RecentBlogPostsSidebar() {
   return (
     <div className="hidden xl:block xl:w-56 xl:flex-none">
-      <div className="sticky top-[4.75rem]">
+      <div className="sticky top-[4rem]">
         <RecentBlogPosts />
       </div>
     </div>

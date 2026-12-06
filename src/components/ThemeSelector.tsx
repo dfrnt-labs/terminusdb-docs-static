@@ -62,25 +62,25 @@ export function ThemeSelector(
   }, [])
 
   if (!mounted) {
-    return <div className="h-6 w-6" />
+    return <div className="h-10 w-10" />
   }
 
   return (
     <Listbox as="div" value={theme} onChange={setTheme} {...props}>
       <Label className="sr-only">Theme</Label>
       <ListboxButton
-        className="flex h-6 w-6 dark:ring-white/5 cursor-pointer dark:ring-slate-400 hover:dark:ring-slate-400 items-center justify-center rounded-lg ring-1 shadow-md shadow-black/5 ring-black/5 dark:bg-slate-700 dark:ring-inset focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
         aria-label="Theme"
       >
         <LightIcon
           className={clsx(
-            'h-4 w-4 dark:hidden',
+            'h-5 w-5 dark:hidden',
             theme === 'system' ? 'fill-slate-400' : 'fill-sky-400',
           )}
         />
         <DarkIcon
           className={clsx(
-            'hidden h-4 w-4 dark:block',
+            'hidden h-5 w-5 dark:block',
             theme === 'system' ? 'fill-slate-400' : 'fill-sky-400',
           )}
         />
