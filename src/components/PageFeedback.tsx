@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 
+import { NewsletterSignup } from '@/components/NewsletterSignup'
+
 declare global {
   interface Window {
     plausible?: (eventName: string, options?: { props: Record<string, string> }) => void
@@ -104,6 +106,7 @@ export function PageFeedback() {
             Thank you for your feedback!
           </p>
         )}
+        <NewsletterSignup />
       </div>
     </div>
   )
