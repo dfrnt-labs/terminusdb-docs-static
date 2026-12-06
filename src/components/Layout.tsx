@@ -33,14 +33,14 @@ export function Header() {
         <div className="lg:hidden">
           <MobileNavigation />
         </div>
-        <div className="flex min-w-0 flex-col items-center justify-self-center lg:items-start lg:justify-self-start">
-          <ScrollLink href="/" aria-label="Home page" className="shrink-0">
-            <Logo className="h-6 w-auto sm:h-7 lg:h-8" />
+        <div className="flex shrink-0 flex-col items-center justify-self-center lg:justify-self-start">
+          <ScrollLink href="/" aria-label="Home page">
+            <Logo className="h-8 w-auto" />
           </ScrollLink>
           <ScrollLink
             href="/docs/start-here/"
             aria-current="page"
-            className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.28em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
+            className="-mt-1.5 self-end text-[8px] font-semibold uppercase leading-none tracking-[0.24em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
           >
             Documentation
           </ScrollLink>
