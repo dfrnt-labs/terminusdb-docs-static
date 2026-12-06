@@ -72,7 +72,7 @@ export function Header() {
           </div>
           {pageTitle && (
             <div className={`absolute inset-x-0 top-1/2 flex min-w-0 -translate-y-1/2 justify-center transition-opacity duration-200 lg:hidden ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-              <span className="max-w-36 truncate text-sm font-semibold text-slate-900 dark:text-white">{pageTitle}</span>
+              <span className="max-w-full truncate text-sm font-semibold text-slate-900 dark:text-white">{pageTitle}</span>
             </div>
           )}
         </div>
