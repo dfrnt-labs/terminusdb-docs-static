@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Bot, ChevronDown, ExternalLink, FileText, Sparkles } from 'lucide-react'
 
-function promptUrl(pathname: string, tool: 'chatgpt' | 'claude' | 'mistral') {
+function promptUrl(pathname: string, tool: 'chatgpt' | 'claude' | 'gemini' | 'mistral') {
   const pageUrl = `https://terminusdb.com${pathname}`
   const prompt = encodeURIComponent(
     `I'm looking at ${pageUrl}.\n\nWould you kindly explain, summarize the concept, and answer any questions I have about it?`,
   )
   if (tool === 'chatgpt') return `https://chatgpt.com/?q=${prompt}`
   if (tool === 'claude') return `https://claude.ai/new?q=${prompt}`
+  if (tool === 'gemini') return `https://gemini.google.com/app?q=${prompt}`
   return `https://chat.mistral.ai/chat?q=${prompt}`
 }
 
@@ -51,6 +52,7 @@ export function AiActionsMenu({
   const items = [
     ['ChatGPT', promptUrl(pathname, 'chatgpt')],
     ['Claude', promptUrl(pathname, 'claude')],
+    ['Gemini', promptUrl(pathname, 'gemini')],
     ['Mistral', promptUrl(pathname, 'mistral')],
   ] as const
 
@@ -73,7 +75,7 @@ export function AiActionsMenu({
           onKeyDown={toggleWithKeyboard}
           className={`group flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none ${open ? 'bg-slate-100 text-slate-950 dark:bg-slate-800 dark:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'}`}
         >
-          <Sparkles className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 transition-colors group-hover:text-sky-600 dark:group-hover:text-sky-400" aria-hidden="true" />
           <span className="flex-1 text-left">Ask AI about this page</span>
           <ChevronDown className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-hover:opacity-100 ${open ? '' : 'rotate-180'}`} aria-hidden="true" />
         </button>

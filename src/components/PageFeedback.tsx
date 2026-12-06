@@ -61,7 +61,7 @@ export function PageFeedback({ compact = false, showNewsletter = true }: { compa
   )
 
   return (
-    <section className={compact ? 'pt-1' : 'mt-6'} aria-label="Page feedback">
+    <section className={compact ? undefined : 'mt-6'} aria-label="Page feedback">
       <div className={compact ? 'flex items-center gap-1' : 'flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-3'}>
         {!compact && (
           <h2 className="text-sm font-medium text-slate-700 dark:text-slate-300">
