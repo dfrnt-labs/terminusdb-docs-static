@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { Hero } from '@/components/Hero'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, SiteFaq } from '@/components/site/marketing'
-import { buttonClass } from '@/components/Button'
 import { TrackedLink } from '@/components/TrackedLink'
 
 export const metadata: Metadata = {
@@ -68,6 +67,6 @@ export default function HomePage() {
     </SiteSection>
     <SiteSection><SectionHeading eyebrow="FAQ" title="Common questions" /><SiteFaq items={faq} /></SiteSection>
     <SiteSection id="community"><SectionHeading eyebrow="Community" title="Open source from the start"><p>Follow development, read the docs, and hear when 12.1 reaches final release.</p></SectionHeading><div className="mt-8 max-w-xl"><NewsletterSignup /></div></SiteSection>
-    <SiteSection dark><div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="font-display text-3xl font-medium">Build with history. Buy with clarity.</h2><p className="mt-2 text-slate-300">Start locally, or talk to the maintainers about enterprise deployment.</p></div><div className="flex gap-3"><TrackedLink id="btn-home-closing-quickstart" href="/docs/get-started/" className={buttonClass('outline-on-dark','md')}>Quickstart</TrackedLink><TrackedLink id="btn-home-closing-contact" href="/contact/?intent=enterprise&from=home-closing" className={buttonClass('primary','md')}>Talk to us</TrackedLink></div></div></SiteSection>
+    <SiteSection dark><div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="font-display text-3xl font-medium">Build with history. Buy with clarity.</h2><p className="mt-2 text-slate-300">Start locally, or talk to the maintainers about enterprise deployment.</p></div><div className="flex gap-3"><TrackedLink id="btn-home-closing-quickstart" href="/docs/get-started/" className="inline-flex items-center rounded-xl border border-white/35 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10">Quickstart</TrackedLink><TrackedLink id="btn-home-closing-contact" href="/contact/?intent=enterprise&from=home-closing" className="inline-flex items-center rounded-xl bg-sky-300 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-200">Talk to us</TrackedLink></div></div></SiteSection>
   </>
 }
