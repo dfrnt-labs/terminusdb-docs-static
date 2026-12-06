@@ -96,7 +96,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
   // ── Badge text ────────────────────────────────────────────────────────────
 
   function getBadge(tabId: TabId): string {
-    if (tabId === "bookmarks" && bookmarkCount > 0) return String(bookmarkCount)
+    if (tabId === "bookmarks") return String(bookmarkCount)
     if (tabId === "selection" && selectionCount > 0) return String(selectionCount)
     return ""
   }
