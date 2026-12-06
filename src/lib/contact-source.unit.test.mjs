@@ -9,6 +9,8 @@ import {
   CONTACT_SOURCES,
   contactIntentForSource,
   normalizeContactSource,
+  normalizeContactIntent,
+  CONTACT_INTENTS,
 } from './contact-source.ts'
 
 describe('normalizeContactSource', () => {
@@ -50,5 +52,14 @@ describe('contactIntentForSource', () => {
 
     assert.equal(intent.length, 255)
     assert.equal(intent, `${longBase}:header`.slice(0, 255))
+  })
+})
+
+describe('normalizeContactIntent', () => {
+  it('accepts whitelisted commercial intents only', () => {
+    for (const intent of CONTACT_INTENTS) assert.equal(normalizeContactIntent(intent), intent)
+    assert.equal(normalizeContactIntent('javascript:alert(1)'), undefined)
+    assert.equal(normalizeContactIntent('ENTERPRISE'), undefined)
+    assert.equal(normalizeContactIntent(''), undefined)
   })
 })

@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
 import { buttonClass } from '@/components/Button'
-import { Hero } from '@/components/Hero'
 import { Logo } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
 import { Navigation } from '@/components/Navigation'
@@ -16,6 +15,9 @@ import { TopicsButton } from '@/components/TopicsButton'
 import { TrackedLink } from '@/components/TrackedLink'
 import { ScrollLink } from './ScrollLink'
 import { Footer } from '@/components/Footer'
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { isDocsZonePath } from '@/lib/site-zone'
 import { SlotProvider } from '@/components/RunnableFence/SlotContext'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -95,14 +97,24 @@ export function Header() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   let pathname = usePathname()
-  let isHomePage = pathname === '/'
+  const docsZone = isDocsZonePath(pathname)
+
+  if (!docsZone) {
+    return (
+      <SlotProvider>
+        <div className="flex min-h-screen w-full flex-col bg-white dark:bg-slate-950">
+          <SiteHeader />
+          <div className="flex flex-auto flex-col">{children}</div>
+          <SiteFooter />
+        </div>
+      </SlotProvider>
+    )
+  }
 
   return (
     <SlotProvider>
       <div className="flex w-full flex-col">
         <Header />
-
-        {isHomePage && <Hero />}
 
         <div className="relative mx-auto flex w-full max-w-8xl flex-auto justify-center sm:px-2 lg:px-8 xl:px-12">
           <div className="hidden lg:relative lg:block lg:flex-none lg:min-h-[calc(100vh-4.75rem)]">

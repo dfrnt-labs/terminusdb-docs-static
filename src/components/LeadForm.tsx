@@ -28,7 +28,11 @@ import {
   ZOHO_HONEYPOT_NAME,
   type LeadMagnetCategory,
 } from '@/lib/contact-form-config'
-import { normalizeContactSource, type ContactSource } from '@/lib/contact-source'
+import {
+  normalizeContactIntent,
+  normalizeContactSource,
+  type ContactSource,
+} from '@/lib/contact-source'
 import {
   INITIAL_LEAD_GATE,
   leadGateReducer,
@@ -72,7 +76,8 @@ export function LeadForm({
   const view = leadGateView(gate)
   const [errors, setErrors] = useState<Errors>({})
   const [contactSource, setContactSource] = useState<ContactSource>()
-  const leadIntent = leadMagnetName(intent, contactSource)
+  const [queryIntent, setQueryIntent] = useState<string>()
+  const leadIntent = leadMagnetName(queryIntent ?? intent, contactSource)
   const captchaRef = useRef<HTMLDivElement>(null)
   const widgetRef = useRef<{ api: Grecaptcha; id: number; el: HTMLElement } | null>(null)
 
@@ -87,11 +92,9 @@ export function LeadForm({
   }
 
   useEffect(() => {
-    setContactSource(
-      normalizeContactSource(
-        new URLSearchParams(window.location.search).get('from'),
-      ),
-    )
+    const params = new URLSearchParams(window.location.search)
+    setContactSource(normalizeContactSource(params.get('from')))
+    setQueryIntent(normalizeContactIntent(params.get('intent')))
   }, [])
 
   // Withdrawing cookie consent elsewhere on the site also unticks the box.

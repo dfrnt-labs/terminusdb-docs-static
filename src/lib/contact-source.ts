@@ -7,6 +7,13 @@ export const CONTACT_SOURCES = [
   'cloud-inline',
   'cloud-bottom',
   'easter-egg',
+  'site-header',
+  'home-hero',
+  'home-closing',
+  'product-bottom',
+  'pricing-bottom',
+  'enterprise-bottom',
+  'vector-search-bottom',
 ] as const
 
 export type ContactSource = (typeof CONTACT_SOURCES)[number]
@@ -23,4 +30,21 @@ export function contactIntentForSource(
 ): string {
   const intent = source ? `${baseIntent}:${source}` : baseIntent
   return intent.slice(0, 255)
+}
+
+export const CONTACT_INTENTS = [
+  'enterprise',
+  'pricing',
+  'product',
+  'vector_search',
+  'azure_waitlist',
+  'cloud_early_access',
+] as const
+
+export type ContactIntent = (typeof CONTACT_INTENTS)[number]
+
+export function normalizeContactIntent(
+  value: string | null | undefined,
+): ContactIntent | undefined {
+  return CONTACT_INTENTS.find((intent) => intent === value)
 }
