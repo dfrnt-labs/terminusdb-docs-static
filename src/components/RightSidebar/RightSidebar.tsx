@@ -102,7 +102,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
   }
 
   return (
-    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6">
+    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-hidden xl:py-16 xl:pr-6">
       <div className="flex h-full w-60 flex-col">
         {/* Optional top content (e.g. RecentBlogPosts) */}
         {topContent && <div className="mb-6">{topContent}</div>}
@@ -112,7 +112,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           ref={tablistRef}
           role="tablist"
           aria-label="Sidebar sections"
-          className="flex h-8 items-center border-b border-slate-200 dark:border-slate-700"
+          className="flex h-8 flex-none items-center border-b border-slate-200 dark:border-slate-700"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id
@@ -152,7 +152,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           })}
         </div>
 
-        <div className="min-h-0 flex-1">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
 {/* Tab panels */}
         <div
           id={TABS[0].panelId}
@@ -184,7 +184,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           {activeTab === "selection" && <SelectionTab />}
         </div>
         </div>
-        {bottomContent && <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-700">{bottomContent}</div>}
+        {bottomContent && <div className="mt-6 flex-none border-t border-slate-200 pt-4 dark:border-slate-700">{bottomContent}</div>}
       </div>
     </div>
   )

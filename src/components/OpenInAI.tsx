@@ -4,10 +4,16 @@ import { usePathname } from 'next/navigation'
 
 export function OpenInAI({
   hasRawMarkdown = true,
+  layout = 'inline',
 }: {
   // False for pages whose page.md is not exported (drafts)
   hasRawMarkdown?: boolean
+  layout?: 'inline' | 'list'
 }) {
+  const list = layout === 'list'
+  const linkClass = list
+    ? 'group -mx-2 flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-900'
+    : 'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-900'
   const pathname = usePathname()
   
   // Get the full page URL
@@ -35,14 +41,14 @@ export function OpenInAI({
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-      <span>Open in</span>
+    <div className={list ? 'flex flex-col gap-0.5 text-sm text-slate-500 dark:text-slate-400' : 'flex flex-wrap items-center gap-x-1 gap-y-2 text-sm text-slate-500 dark:text-slate-400'}>
+      <span className={list ? 'px-2 text-xs font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500' : undefined}>Open in</span>
       <a
         href={getAIPromptUrl('chatgpt')}
         target="_blank"
         rel="noopener noreferrer"
         title="Open in ChatGPT"
-        className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 px-2.5 font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className={linkClass}
       >
         <svg
           className="h-3.5 w-3.5"
@@ -59,7 +65,7 @@ export function OpenInAI({
         target="_blank"
         rel="noopener noreferrer"
         title="Open in Claude"
-        className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 px-2.5 font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className={linkClass}
       >
         <svg
           className="h-3.5 w-3.5"
@@ -78,7 +84,7 @@ export function OpenInAI({
           target="_blank"
           rel="noopener noreferrer"
           title="View raw Markdown"
-          className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 px-2.5 font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+          className={linkClass}
         >
           <svg
             className="h-3.5 w-3.5"

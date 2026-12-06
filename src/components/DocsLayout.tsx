@@ -120,7 +120,15 @@ export function DocsLayout({
     <>
       <main className="max-w-2xl min-w-0 flex-auto px-4 py-16 lg:max-w-none lg:pr-0 lg:pl-8 xl:px-16">
         <article className="figure-reset">
-          <DocsHeader title={title} hasRawMarkdown={hasRawMarkdown} />
+          <DocsHeader
+            title={title}
+            hasRawMarkdown={hasRawMarkdown}
+            updatedDate={
+              pageDates.updated && pageDates.updated.slice(0, 10) !== pageDates.created?.slice(0, 10)
+                ? pageDates.updated
+                : null
+            }
+          />
           <Prose>
             {children}
             <FaqSection faq={faq} />
@@ -131,7 +139,7 @@ export function DocsLayout({
         <PageFooterMetadata
           tags={tags}
           createdDate={pageDates.created}
-          updatedDate={pageDates.updated}
+          updatedDate={null}
         />
         <div className="mt-12 flex flex-col gap-8 border-t border-slate-200 pt-8 xl:hidden dark:border-slate-800">
           <DocsActions hasRawMarkdown={hasRawMarkdown} />
