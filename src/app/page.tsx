@@ -1,0 +1,68 @@
+import type { Metadata } from 'next'
+
+import { Hero } from '@/components/Hero'
+import { NewsletterSignup } from '@/components/NewsletterSignup'
+import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, SiteFaq } from '@/components/site/marketing'
+import { buttonClass } from '@/components/Button'
+import { TrackedLink } from '@/components/TrackedLink'
+
+export const metadata: Metadata = {
+  title: 'TerminusDB — Knowledge Graph Database with Version Control',
+  description: 'Open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit.',
+  alternates: { canonical: '/' },
+}
+
+const faq: Array<[string, string]> = [
+  ['Is TerminusDB open source?','Yes. The database core is open source and can be self-hosted. Commercial work focuses on enterprise deployment, support and managed paths.'],
+  ['What is new in 12.1?','The 12.1.0-rc series improves explicit rebase conflict resolution, merge semantics, content-addressed documents, vectorlink indexing resilience, indexer scaling and large document-stream responsiveness.'],
+  ['Can graph and vector search be versioned together?','Yes. TerminusDB positions graph, documents and vector indexes inside the same commit-oriented model, so search state can follow branch history.'],
+  ['How do we buy enterprise support?','Use the contact form and describe the deployment, data model and operational constraints. The team can review fit without requiring a cloud migration.'],
+]
+
+export default function HomePage() {
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <Hero />
+    <SiteSection>
+      <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now harder to break">
+        <p>The 12.1.0-rc series makes collaborative graph writes more explicit and production work more resilient: rebase conflict policies, three-way merge behavior, content-addressed JSON, hardened vector indexing and document streams that do not starve ordinary reads.</p>
+      </SectionHeading>
+      <BentoGrid items={[
+        { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: 'https://github.com/terminusdb/terminusdb/releases', large: true },
+        { title: 'Branch, diff and merge', body: 'Git-like workflows apply to graph and document data, with visible history instead of destructive overwrite.', href: '/docs/use-the-collaboration-features/' },
+        { title: 'Graph, documents and vectors', body: 'Model relationships, store documents and index embeddings in one commit-oriented database.', href: '/product/', large: true },
+        { title: 'Hybrid search per commit', body: 'Vectorlink indexing follows branch state, with release-candidate hardening for retries, disconnects and startup delays.', href: '/docs/versioned-search/' },
+        { title: 'Time travel and audit', body: 'Read prior commits and explain how state emerged rather than reconstructing history from logs.', href: '/docs/time-travel-howto/' },
+        { title: 'Open source and self-hosted', body: 'Run locally or in production infrastructure you control, then involve the maintainers when operational risk justifies it.', href: '/pricing/' },
+      ]} />
+    </SiteSection>
+    <SiteSection dark>
+      <SectionHeading eyebrow="Use cases" title="Built for data whose history matters">
+        <p>Start with the problem, not the database feature list.</p>
+      </SectionHeading>
+      <BentoGrid items={[
+        { title:'AI agents and GraphRAG', body:'Ground agents in versioned entities, relationships and provenance instead of disconnected chunks.', href:'/docs/knowledge-graph-for-ai-agents/' },
+        { title:'Regulated reference data', body:'Track who changed controlled vocabularies and reference models, when, and through which branch.', href:'/docs/use-the-collaboration-features/' },
+        { title:'Digital Product Passport', body:'Version product identifiers, materials, relationships and evidence across a supply chain without pretending compliance is automatic.', href:'/contact/?intent=product&from=home-hero' },
+        { title:'Research and human history', body:'Preserve provenance and competing interpretations in a queryable knowledge graph.', href:'/docs/explore-a-real-dataset/' },
+      ]} />
+    </SiteSection>
+    <SiteSection>
+      <SectionHeading eyebrow="Deployment" title="Three ways to run it"><p>Choose the operating model before choosing a commercial path.</p></SectionHeading>
+      <DeploymentOptions />
+    </SiteSection>
+    <SiteSection id="quickstart">
+      <SectionHeading eyebrow="Quickstart" title="From zero to a versioned database in minutes"><p>Run TerminusDB locally, then branch, commit, diff and query real data.</p></SectionHeading>
+      <div className="mt-8 rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
+      <TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Open the full quickstart →</TrackedLink>
+    </SiteSection>
+    <SiteSection>
+      <SectionHeading eyebrow="Origin" title="Maintained by the team behind Seshat and Gettier"><p>TerminusDB grew out of serious research and operational knowledge-graph work. Gettier continues that maintainer tradition with a focus on decisions you can defend: traceable models, deterministic answers and governed record-to-report workflows.</p></SectionHeading>
+      <TrackedLink href="https://gettier.ai/?utm_source=terminusdb" className="mt-6 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn about Gettier →</TrackedLink>
+    </SiteSection>
+    <SiteSection><SectionHeading eyebrow="FAQ" title="Common questions" /><SiteFaq items={faq} /></SiteSection>
+    <SiteSection id="community"><SectionHeading eyebrow="Community" title="Open source from the start"><p>Follow development, read the docs, and hear when 12.1 reaches final release.</p></SectionHeading><div className="mt-8 max-w-xl"><NewsletterSignup /></div></SiteSection>
+    <SiteSection dark><div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="font-display text-3xl font-medium">Build with history. Buy with clarity.</h2><p className="mt-2 text-slate-300">Start locally, or talk to the maintainers about enterprise deployment.</p></div><div className="flex gap-3"><TrackedLink id="btn-home-closing-quickstart" href="/docs/get-started/" className={buttonClass('outline-on-dark','md')}>Quickstart</TrackedLink><TrackedLink id="btn-home-closing-contact" href="/contact/?intent=enterprise&from=home-closing" className={buttonClass('primary','md')}>Talk to us</TrackedLink></div></div></SiteSection>
+  </>
+}
