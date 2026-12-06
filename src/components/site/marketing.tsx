@@ -23,7 +23,7 @@ export function BentoGrid({ items }: { items: Array<{ title: string; body: strin
 
 export function DeploymentOptions() {
   const options = [
-    ['Open source self-host','Run the Apache-2.0 database on your own infrastructure. Start with Docker and keep full operational control.','Start the quickstart','/docs/get-started/'],
+    ['Open source self-host','Run the Apache-2.0 database on your own infrastructure. Start with Docker and keep full operational control, optionally with our support.','Start the quickstart','/docs/get-started/'],
     ['Enterprise self-managed','Keep deployment control while working with the maintainers on architecture, operations and adoption.','Talk about enterprise','/contact/?intent=enterprise&from=enterprise-bottom'],
     ['Managed and Azure path','Follow the managed-cloud and Azure Marketplace path as it opens, with docs for the current preview state.','Register interest','/contact/?intent=azure_waitlist&from=pricing-bottom'],
   ] as const
