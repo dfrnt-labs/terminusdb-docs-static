@@ -11,7 +11,7 @@ export default function EnterprisePage() {
   return <>
     <SiteSection className="border-t-0"><SectionHeading eyebrow="Enterprise" title="Versioned knowledge graphs for systems that must explain themselves"><p>Enterprise use cases need more than a graph query engine: controlled change, auditability, deployment discipline and a path to expert review.</p></SectionHeading></SiteSection>
     <SiteSection dark><SectionHeading eyebrow="Fit" title="Why enterprises evaluate TerminusDB"/><BentoGrid items={[
-      {title:'Immutable operational memory',body:'Commits preserve what changed and let teams inspect prior states instead of reconstructing history after the fact.',href:'/docs/time-travel-howto/'},
+      {title:'Immutable operational memory',body:'Commits preserve what changed and let teams inspect prior states instead of reconstructing history after the fact.',href:'/docs/audit-tutorial/'},
       {title:'Controlled collaboration',body:'Branching, diff, merge and rebase support review-oriented data workflows.',href:'/docs/change-request-workflows/'},
       {title:'Deployment control',body:'Run in containers, Kubernetes or your own production environment and keep operational ownership explicit.',href:'/docs/self-hosted-installation/'},
       {title:'Operational capabilities',body:'Enterprise documentation covers backup and restore, configuration, observability and specialized document formats.',href:'/docs/enterprise/'},
