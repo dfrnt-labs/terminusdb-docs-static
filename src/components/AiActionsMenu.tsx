@@ -46,11 +46,12 @@ export function AiActionsMenu({ hasRawMarkdown = true }: { hasRawMarkdown?: bool
     <div ref={rootRef} className="relative flex-none">
       <div className="flex h-8 overflow-hidden rounded-md border border-slate-200 bg-white text-sm font-medium text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
         <a
-          href={hasRawMarkdown ? markdownUrl : promptUrl(pathname, 'chatgpt')}
+          href={promptUrl(pathname, 'chatgpt')}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 px-2.5 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:hover:bg-slate-800 dark:hover:text-white"
-          title={hasRawMarkdown ? 'Open the raw Markdown for AI tools' : 'Open this page in ChatGPT'}
+          title="Chat with this article in ChatGPT"
+          aria-label="Chat with this article in ChatGPT"
         >
           <Bot className="h-3.5 w-3.5" aria-hidden="true" />
           AI
