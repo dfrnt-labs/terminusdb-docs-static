@@ -15,11 +15,13 @@ nextjs:
 media: []
 ---
 
-TerminusDB is actively maintained. [Gettier](https://gettier.ai) and the core maintainers look after the project, and have done so since 2025. We ship regular releases of the open-source community version, with new features, speed improvements, and security fixes.
+TerminusDB is actively maintained and in [excellent health according to the Linux Foundation's Open Source Health Check](https://insights.linuxfoundation.org/project/terminusdb-terminusdb). [Gettier](https://gettier.ai) acquired all relevant assets in TerminusDB as of October 2026.
+
+The core maintainers look after the project, and have done so since 2025. We ship regular releases of both the open-source community version and the enterprise version that provides additional enterprise features, performance improvements, and enterprise-grade security features to support our enterprise customers in regulated industries.
 
 ## Recent releases
 
-Here is what shipped most recently. The 12.1 release candidates come first, then the stable 12.0 series:
+Here is what shipped most recently, with the 12.1 version to be released soon. The 12.1 release candidates come first, then the stable 12.0 series:
 
 - [12.1.0-rc6](/docs/releases/12-1-changelog/#v12-1-0-rc6) (December 2026) — explicit rebase conflict resolution, content-addressed JSON improvements, vectorlink hardening, and faster large document streams.
 - [12.1.0-rc5](/docs/releases/12-1-changelog/#v12-1-0-rc5) (November 2026) — List and Array collections across rebase and squash merges, plus indexer and loader liveness fixes.
