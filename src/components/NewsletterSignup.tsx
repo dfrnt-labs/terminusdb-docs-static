@@ -25,10 +25,16 @@ import {
 } from '@/lib/newsletter-signup'
 import {
   ZOHO_FORM_ROOT_ID,
-  addZohoConversionFields,
   recordZohoOptinInteraction,
   setupZohoOptin,
+  submitZohoOptin,
+  waitForZohoIdentityChannel,
+  waitForZohoIdentitySignal,
   waitForZohoOptinData,
+  waitForZohoOptinImpression,
+  waitForZohoOptinResponse,
+  zohoOptinResponseAccepted,
+  zohoOptinResponseSpamRejected,
 } from '@/lib/newsletter-zoho'
 
 const ZOHO_OPTIN_ACTION = 'https://dfrn-zcmp.maillist-manage.eu/weboptin.zc'
@@ -68,6 +74,29 @@ const signupFieldAttributes = { changeitem: 'SIGNUP_FORM_FIELD' } as const
 const inputClass =
   'block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:focus:border-sky-400 dark:disabled:bg-slate-800/60 dark:disabled:text-slate-500'
 
+type SignupProgress = 'preparing' | 'recording' | 'submitting' | 'connecting'
+
+const progressLabels: Record<SignupProgress, string> = {
+  preparing: 'Preparing…',
+  recording: 'Recording visit…',
+  submitting: 'Submitting…',
+  connecting: 'Connecting…',
+}
+
+function withTimeout<T>(
+  promise: Promise<T>,
+  timeoutMs: number,
+  message: string,
+): Promise<T> {
+  let timeout: number | undefined
+  return Promise.race([
+    promise.finally(() => window.clearTimeout(timeout)),
+    new Promise<T>((_, reject) => {
+      timeout = window.setTimeout(() => reject(new Error(message)), timeoutMs)
+    }),
+  ])
+}
+
 type NewsletterSignupProps = {
   consentCheckboxId?: string
   joinButtonId?: string
@@ -79,18 +108,20 @@ export function NewsletterSignup({
 }: NewsletterSignupProps) {
   const pathname = usePathname()
   const reactId = useId()
-  const iframeName = `tdb-newsletter-target-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`
   const [state, setState] = useState<'loading' | 'form' | 'hidden' | 'thanks'>(
     'loading',
   )
   const [consented, setConsented] = useState(false)
   const [consentUnlocked, setConsentUnlocked] = useState(false)
   const [pending, setPending] = useState(false)
+  const [progress, setProgress] = useState<SignupProgress>()
   const [error, setError] = useState<string>()
   const pendingRef = useRef(false)
   const consentedHereRef = useRef(false)
   const trackingReadyRef = useRef(false)
   const trackingPromiseRef = useRef<Promise<void> | undefined>(undefined)
+  const formRef = useRef<HTMLFormElement>(null)
+  const formSeenAtRef = useRef(0)
 
   const ids = {
     email: `${reactId}-newsletter-email`,
@@ -109,6 +140,7 @@ export function NewsletterSignup({
     } catch {
       // Storage blocked: the row still works for this page view.
     }
+    formSeenAtRef.current = Date.now()
     setState(
       shouldShowNewsletterSignup(storedValue, search) ? 'form' : 'hidden',
     )
@@ -150,19 +182,100 @@ export function NewsletterSignup({
     setConsentUnlocked(checked)
   }
 
+  function finishSignup() {
+    if (!pendingRef.current) return
+    pendingRef.current = false
+    setPending(false)
+    setProgress(undefined)
+    try {
+      window.localStorage.setItem(NEWSLETTER_KEY, NEWSLETTER_SUBSCRIBED)
+    } catch {
+      // Storage blocked: the thanks state still shows for this page view.
+    }
+    trackEvent('newsletter_signup', {
+      page: pathname,
+      consented_here: consentedHereRef.current ? 'true' : 'false',
+    })
+    setState('thanks')
+  }
+
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+
+    function submitEnterKeypress(event: KeyboardEvent) {
+      if (event.key !== 'Enter') return
+      event.preventDefault()
+      event.stopPropagation()
+      form?.requestSubmit()
+    }
+
+    form.addEventListener('keypress', submitEnterKeypress, true)
+    return () => form.removeEventListener('keypress', submitEnterKeypress, true)
+  }, [state])
+
   async function submitZohoForm(
     form: HTMLFormElement,
     replayInteraction: boolean,
+    email: string,
   ) {
     try {
-      await prepareTracking()
-      await waitForZohoOptinData(form)
-      if (replayInteraction) recordZohoOptinInteraction()
-    } catch {
-      // Tracking is additive: the signup still posts when Zoho is blocked.
-    } finally {
-      addZohoConversionFields(form)
-      form.submit()
+      setProgress('preparing')
+      await withTimeout(
+        prepareTracking(),
+        8000,
+        'Zoho tracking initialisation timed out',
+      )
+      const trackingReady = await waitForZohoOptinData(form)
+      if (!trackingReady) throw new Error('Zoho view tracking did not complete')
+      if (replayInteraction) {
+        const loadedAt = form.querySelector('input[name="lf"]')
+        if (loadedAt instanceof HTMLInputElement && formSeenAtRef.current) {
+          loadedAt.value = String(formSeenAtRef.current)
+        }
+      }
+
+      setProgress('recording')
+      recordZohoOptinInteraction()
+      const impressionReady = await waitForZohoOptinImpression()
+      if (!impressionReady) {
+        throw new Error('Zoho interaction tracking did not complete')
+      }
+      const identityChannelReady = await waitForZohoIdentityChannel()
+      if (!identityChannelReady) {
+        throw new Error('Zoho identity channel did not initialise')
+      }
+
+      const responsePromise = waitForZohoOptinResponse()
+      const identityPromise = waitForZohoIdentitySignal(email)
+      setProgress('submitting')
+      submitZohoOptin()
+      const response = await responsePromise
+      if (!zohoOptinResponseAccepted(response)) {
+        throw new Error(
+          zohoOptinResponseSpamRejected(response)
+            ? 'Zoho spam protection rejected the signup'
+            : 'Zoho did not accept the signup',
+        )
+      }
+
+      setProgress('connecting')
+      const identityRecorded = await identityPromise
+      if (!identityRecorded) {
+        throw new Error('Zoho visitor identity was not connected')
+      }
+      finishSignup()
+    } catch (error) {
+      if (!pendingRef.current) return
+      console.error('Newsletter signup failed:', error)
+      pendingRef.current = false
+      setPending(false)
+      setProgress(undefined)
+      setError(
+        error instanceof Error && error.message.includes('spam protection')
+          ? 'Zoho spam protection rejected this signup. Please wait and try again.'
+          : 'We could not confirm the newsletter signup. Please try again.',
+      )
     }
   }
 
@@ -187,23 +300,8 @@ export function NewsletterSignup({
     consentedHereRef.current = consentGivenHere
     pendingRef.current = true
     setPending(true)
-    void submitZohoForm(form, !interactionAlreadyTracked)
-  }
-
-  function handleIframeLoad() {
-    if (!pendingRef.current) return
-    pendingRef.current = false
-    setPending(false)
-    try {
-      window.localStorage.setItem(NEWSLETTER_KEY, NEWSLETTER_SUBSCRIBED)
-    } catch {
-      // Storage blocked: the thanks state still shows for this page view.
-    }
-    trackEvent('newsletter_signup', {
-      page: pathname,
-      consented_here: consentedHereRef.current ? 'true' : 'false',
-    })
-    setState('thanks')
+    setProgress('preparing')
+    void submitZohoForm(form, !interactionAlreadyTracked, email)
   }
 
   const formEnabled = consented || consentUnlocked
@@ -223,7 +321,7 @@ export function NewsletterSignup({
           className="h-14 w-auto"
         />
         <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-          Thanks! Check your inbox to confirm.
+          Thanks! Check your inbox to confirm your subscription.
         </p>
       </div>
     )
@@ -245,7 +343,8 @@ export function NewsletterSignup({
               id="zcampaignOptinForm"
               action={ZOHO_OPTIN_ACTION}
               method="post"
-              target={iframeName}
+              target="_zcSignup"
+              ref={formRef}
               acceptCharset="UTF-8"
               noValidate
               onSubmit={handleSubmit}
@@ -267,17 +366,21 @@ export function NewsletterSignup({
                 id="zc_Url"
                 defaultValue="dfrn-zcmp.maillist-manage.eu"
               />
+              {/* Nonzero values suppress Zoho's transient spinner popup; they are not submitted. */}
               <input
                 type="hidden"
                 id="new_optin_response_in"
-                defaultValue="0"
+                defaultValue="1"
               />
               <input
                 type="hidden"
                 id="duplicate_optin_response_in"
-                defaultValue="0"
+                defaultValue="1"
               />
               <input type="hidden" id="viewFrom" defaultValue="URL_ACTION" />
+              <div id="Zc_SignupSuccess" className="sr-only" aria-hidden="true">
+                <span id="signupSuccessMsg">Thank you for Signing Up</span>
+              </div>
               <span id="dt_CONTACT_EMAIL" className="hidden">
                 1,true,6,Lead Email,2
               </span>
@@ -324,20 +427,18 @@ export function NewsletterSignup({
                 type="submit"
                 disabled={!formEnabled || pending}
                 className={clsx(
-                  'rounded-lg bg-sky-300 px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500',
+                  'inline-flex items-center justify-center gap-2 rounded-lg bg-sky-300 px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500',
                   'disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-700 dark:disabled:text-slate-500',
                 )}
               >
-                {pending ? 'Joining…' : 'Join'}
+                {pending && (
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-slate-900/25 border-t-slate-900"
+                  />
+                )}
+                {pending ? progressLabels[progress ?? 'preparing'] : 'Join'}
               </button>
-              <iframe
-                name={iframeName}
-                title="Newsletter signup result"
-                aria-hidden="true"
-                tabIndex={-1}
-                onLoad={handleIframeLoad}
-                className="hidden"
-              />
             </form>
           </div>
           {!consented && (
