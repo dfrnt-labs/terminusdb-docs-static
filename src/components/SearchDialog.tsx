@@ -635,10 +635,14 @@ function CloseOnNavigation({
 }) {
   let pathname = usePathname()
   let searchParams = useSearchParams()
+  let location = `${pathname}?${searchParams.toString()}`
+  let previousLocation = useRef<string>()
 
   useEffect(() => {
-    close(autocomplete)
-  }, [pathname, searchParams, close, autocomplete])
+    if (previousLocation.current === location) return
+    if (previousLocation.current !== undefined) close(autocomplete)
+    previousLocation.current = location
+  }, [location, close, autocomplete])
 
   return null
 }
