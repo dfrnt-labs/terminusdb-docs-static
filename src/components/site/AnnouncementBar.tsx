@@ -39,11 +39,12 @@ export function AnnouncementBar() {
 
   return (
     <div data-announcement-bar className={clsx('overflow-hidden bg-sky-100 text-sky-950 transition-all duration-200 ease-out dark:bg-sky-950 dark:text-sky-100', leaving || !visible ? 'max-h-0 -translate-y-full opacity-0' : 'max-h-12 translate-y-0 opacity-100')}>
-      <a href={announcement.href} onClick={handleClick} className="flex min-h-10 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 py-1.5 text-center text-sm font-medium hover:underline">
+      <a href={announcement.href} onClick={handleClick} className="flex h-10 items-center justify-center gap-2 px-3 text-center text-xs font-medium whitespace-nowrap hover:underline sm:gap-2.5 sm:text-sm">
         <span className="rounded-full bg-sky-200 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-sky-900 dark:bg-sky-900 dark:text-sky-100">{announcement.topic}</span>
-        <span>{announcement.message}</span>
-        <span aria-hidden="true" className="text-sky-500">•</span>
-        <span className="font-semibold">{announcement.cta} →</span>
+        <span className="hidden sm:inline">{announcement.message}</span>
+        <span className="sm:hidden">Release candidate</span>
+        <span aria-hidden="true" className="hidden text-sky-500 sm:inline">•</span>
+        <span className="shrink-0 font-semibold">{announcement.cta} →</span>
       </a>
     </div>
   )

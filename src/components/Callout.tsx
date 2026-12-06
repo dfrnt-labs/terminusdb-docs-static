@@ -36,17 +36,17 @@ export function Callout({
   let IconComponent = icons[type]
 
   return (
-    <div className={clsx('-mx-4 my-6 flex items-start rounded-none border-y border-slate-200/60 p-4 sm:mx-0 sm:my-8 sm:rounded-xl sm:border-none sm:p-6 overflow-hidden dark:border-slate-700/60', styles[type].container)}>
-      <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white/60 text-sky-700 dark:bg-slate-950/40 dark:text-sky-300"><IconComponent className="h-5 w-5" /></div>
-      <div className="ml-3 min-w-0 flex-auto sm:ml-4">
-        <p
-          className={clsx('not-prose font-display text-base leading-6 sm:text-xl sm:leading-7', styles[type].title)}
-        >
+    <div className={clsx('-mx-4 my-6 rounded-none border-y border-slate-200/60 p-4 sm:mx-0 sm:my-8 sm:rounded-xl sm:border-none sm:p-6 overflow-hidden dark:border-slate-700/60', styles[type].container)}>
+      <div className="flex items-center gap-2.5">
+        <div className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-white/60 text-sky-700 dark:bg-slate-950/40 dark:text-sky-300">
+          <IconComponent className="h-4.5 w-4.5" />
+        </div>
+        <p className={clsx('not-prose m-0 font-display text-base leading-6 sm:text-xl sm:leading-7', styles[type].title)}>
           {title}
         </p>
-        <div className={clsx('prose prose-sm mt-2 max-w-none', styles[type].body)}>
-          {children}
-        </div>
+      </div>
+      <div className={clsx('prose prose-sm mt-3 max-w-none', styles[type].body)}>
+        {children}
       </div>
     </div>
   )

@@ -188,7 +188,7 @@ export function Hero() {
                         <pre
                           className={clsx(
                             className,
-                            'flex overflow-x-auto pb-6',
+                            'flex overflow-x-auto pb-2',
                           )}
                           style={style}
                         >
@@ -209,7 +209,7 @@ export function Hero() {
                     </Highlight>
                   </div>
                   {activeTab === 'role' && (
-                    <p className="-mt-4 pr-4 pl-1 text-xs leading-4 text-slate-400">
+                    <p className="mt-2 border-t border-slate-300/5 pt-3 pr-4 pl-1 text-xs leading-4 text-slate-400">
                       Want your data in a graph? Switch to TerminusDB today.{' '}
                       <TrackedLink
                         href="/contact/?from=easter-egg"
