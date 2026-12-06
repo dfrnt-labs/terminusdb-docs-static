@@ -25,7 +25,7 @@ export default function HomePage() {
     <Hero />
     <SiteSection>
       <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now even harder to break">
-        <p>The 12.1.0-rc series introduces VectorLink 2.0 hybrid full-text and vector search, moves the web server foundation to Rust, improves write throughput when multiple elaboration workers are available, adds GraphQL subscriptions, a local MCP server, admin/data dashboards and JSON Schema rendering. Later candidates strengthen schema migration, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution, vector indexing resilience and large document-stream responsiveness.</p>
+        <p>The 12.1.0-rc series introduces VectorLink 2.0 hybrid full-text and vector search, moves the web server foundation to Rust, improves write throughput under parallel workloads, adds GraphQL subscriptions, a local MCP server, admin/data dashboards and JSON Schema rendering. Later candidates strengthen schema migration, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution, vector indexing resilience and large document-stream responsiveness.</p>
       </SectionHeading>
       <BentoGrid items={[
         { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: 'https://github.com/terminusdb/terminusdb/releases', large: true },
