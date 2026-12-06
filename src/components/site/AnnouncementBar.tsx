@@ -4,7 +4,7 @@ export const announcement = {
   enabled: true,
   message: 'TerminusDB 12.1 is in release candidate',
   cta: 'Follow the release',
-  href: '/releases/12.1/',
+  href: '/releases/12-1/',
 }
 
 export function AnnouncementBar() {

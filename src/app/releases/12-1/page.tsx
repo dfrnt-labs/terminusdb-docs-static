@@ -7,7 +7,7 @@ import { TrackedLink } from '@/components/TrackedLink'
 export const metadata: Metadata = {
   title: 'TerminusDB 12.1 Release',
   description: 'Follow the TerminusDB 12.1 release candidate: hybrid vector search, Rust server foundation, parallel-workload write improvements, subscriptions, MCP and release hardening.',
-  alternates: { canonical: '/releases/12.1/' },
+  alternates: { canonical: '/releases/12-1/' },
 }
 
 export default function Release121Page() {
