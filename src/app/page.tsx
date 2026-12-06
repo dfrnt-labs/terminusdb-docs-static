@@ -53,7 +53,12 @@ export default function HomePage() {
       <DeploymentOptions />
     </SiteSection>
     <SiteSection id="quickstart">
-      <SectionHeading eyebrow="Quickstart" title="From zero to a versioned database in minutes"><p>Run TerminusDB locally, then branch, commit, diff and query real data.</p></SectionHeading>
+      <SectionHeading eyebrow="Quickstart" title="From zero to a versioned database in minutes"><p>Run TerminusDB locally, then branch, commit, diff and query real data. You can begin with plain JSON and adopt stronger semantics as the model matures.</p></SectionHeading>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">{[
+        ['JSON documents, natively','Store JSON objects as documents in a knowledge graph. There is no object-mapping ceremony before the first write.'],
+        ['Raw JSON API for a fast start','Use the document API directly to create, read, update and query JSON while learning the database workflow.'],
+        ['Strong schema when you need it','Add types, cardinality, relationships and RDF-based knowledge-graph semantics when the model needs the full database strength.'],
+      ].map(([title,body]) => <div key={title} className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800 dark:bg-slate-900/60"><h3 className="font-semibold text-slate-950 dark:text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p></div>)}</div>
       <div className="mt-8 overflow-x-auto rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
       <TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Open the full quickstart →</TrackedLink>
     </SiteSection>
