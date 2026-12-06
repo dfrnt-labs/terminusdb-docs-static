@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import puppeteer from 'puppeteer'
 
 const logo = fs.readFileSync('src/images/TerminusDB-Logo.svg', 'utf8')
-const cowduck = fs.readFileSync('public/images/cowduck-mascot.png').toString('base64')
+const cowduck = fs.readFileSync('public/images/cowduck-traveler.png').toString('base64')
 const lexend = fs.readFileSync('src/fonts/lexend.woff2').toString('base64')
 
 function cardHtml({ headline, accent, subline }) { return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -30,8 +30,6 @@ p { color: #94a3b8; font-size: 26px; line-height: 1.45; margin-top: 26px; max-wi
 .duck-wrap { position: relative; margin-left: 48px; margin-right: 8px; align-self: center; flex: none; }
 .duck-glow { position: absolute; inset: -40px -30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(56,189,248,0.16), transparent); }
 .duck { position: relative; height: 452px; filter: drop-shadow(0 24px 48px rgba(2,6,23,0.65)); }
-.sign-cover { position: absolute; left: 11%; top: 70.6%; width: 78%; height: 8.6%; background: #fff; display: flex; align-items: center; justify-content: center; }
-.sign-cover svg { width: 78%; height: 82%; }
 </style></head><body>
 <div class="grid"></div>
 <div class="content">
@@ -40,16 +38,7 @@ p { color: #94a3b8; font-size: 26px; line-height: 1.45; margin-top: 26px; max-wi
     <h1>${headline} <span class="accent">${accent}</span></h1>
     <p>${subline}</p>
   </div>
-  <div class="duck-wrap"><div class="duck-glow"></div><img class="duck" src="data:image/png;base64,${cowduck}" alt=""><div class="sign-cover"><svg viewBox="0 0 100 36" fill="none" aria-hidden="true">
-<path d="M8 10 H52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M8 26 H24 C40 26 40 10 56 10 H92" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M62 10 C74 10 74 26 88 26" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
-<circle cx="8" cy="10" r="4.6" fill="#fff" stroke="#1e293b" stroke-width="3"/>
-<circle cx="30" cy="10" r="4.6" fill="#fff" stroke="#1e293b" stroke-width="3"/>
-<circle cx="8" cy="26" r="4.6" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
-<circle cx="52" cy="10" r="4.6" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="2"/>
-<circle cx="92" cy="10" r="4.6" fill="#fff" stroke="#1e293b" stroke-width="3"/>
-</svg></div></div>
+  <div class="duck-wrap"><div class="duck-glow"></div><img class="duck" src="data:image/png;base64,${cowduck}" alt=""></div>
 </div>
 <div class="url"><b>terminusdb.com</b> — open source, Apache-2.0</div>
 </body></html>`
@@ -92,3 +81,4 @@ for (const [file, content] of variants) {
   console.log(`Wrote public/images/${file} (2400x1260, retina 1200x630)`)
 }
 await browser.close()
+
