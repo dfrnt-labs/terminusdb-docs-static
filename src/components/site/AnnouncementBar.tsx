@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import clsx from 'clsx'
 
@@ -20,7 +20,13 @@ export function AnnouncementBar() {
   const router = useRouter()
   const [leaving, setLeaving] = useState(false)
 
-  if (!announcement.enabled || pathname !== '/') return null
+  const visible = pathname === '/'
+
+  useEffect(() => {
+    document.documentElement.dataset.announcement = visible ? 'show' : 'hide'
+  }, [visible])
+
+  if (!announcement.enabled) return null
 
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     event.preventDefault()
@@ -32,7 +38,7 @@ export function AnnouncementBar() {
   }
 
   return (
-    <div className={clsx('overflow-hidden bg-sky-100 text-sky-950 transition-all duration-200 ease-out dark:bg-sky-950 dark:text-sky-100', leaving ? 'max-h-0 -translate-y-full opacity-0' : 'max-h-12 translate-y-0 opacity-100')}>
+    <div data-announcement-bar className={clsx('overflow-hidden bg-sky-100 text-sky-950 transition-all duration-200 ease-out dark:bg-sky-950 dark:text-sky-100', leaving || !visible ? 'max-h-0 -translate-y-full opacity-0' : 'max-h-12 translate-y-0 opacity-100')}>
       <a href={announcement.href} onClick={handleClick} className="flex min-h-10 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 py-1.5 text-center text-sm font-medium hover:underline">
         <span className="rounded-full bg-sky-200 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-sky-900 dark:bg-sky-900 dark:text-sky-100">{announcement.topic}</span>
         <span>{announcement.message}</span>

@@ -88,6 +88,19 @@ export default function RootLayout({
             __html: `(function(){function reloadOnce(){var key='tdb-chunk-reload:'+location.pathname+location.search;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){return}location.reload()}function matches(error,message){var name=error&&error.name,text=message||(typeof error==='string'?error:error&&error.message)||'';return name==='ChunkLoadError'||text.indexOf('Loading chunk')!==-1||text.indexOf('Loading CSS chunk')!==-1||text.indexOf('Failed to fetch dynamically imported module')!==-1||text.indexOf('error loading dynamically imported module')!==-1||text.indexOf('Importing a module script failed')!==-1}window.addEventListener('error',function(event){var target=event.target,tag=target&&target.tagName,url=target&&(target.src||target.href);if((tag==='SCRIPT'||tag==='LINK')&&typeof url==='string'&&url.indexOf('/_next/static/')!==-1){reloadOnce();return}if(matches(event.error,event.message))reloadOnce()},true);window.addEventListener('unhandledrejection',function(event){if(matches(event.reason))reloadOnce()})})()`,
           }}
         />
+        {/* Events are part of the commercial home page. Static HTML cannot know
+            the final client route during prerendering, so hide the bar before
+            first paint everywhere else; client navigation can still animate it out. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.dataset.announcement=location.pathname==='/'?'show':'hide'`,
+          }}
+        />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `html[data-announcement=hide] [data-announcement-bar]{display:none!important}`,
+          }}
+        />
         {/* Reveals the SSR'd consent banner before hydration. Zoho verification
             needs an executable script; window.opener confines the consent exception
             to its popup. */}
