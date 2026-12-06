@@ -11,7 +11,7 @@ nextjs:
     description: An introduction to the hierarchy and system of graphs used by TerminusDB for collaboration and revision control.
     keywords: terminusdb, document database, documents, graphs explanation, json-ld
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graphs-explanation/
 media: []

@@ -6,7 +6,7 @@ nextjs:
     description: Complete reference for schema migration operations in TerminusDB — add fields, rename properties, change types, and re-key documents with worked examples.
     keywords: schema migration, terminusdb migration, database schema change, add field migration, rename property, change type, schema evolution, backward compatible
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/schema-migration-reference-guide/
 media: []

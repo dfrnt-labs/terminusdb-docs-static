@@ -9,7 +9,7 @@ nextjs:
     description: "A quick fact sheet of TerminusDB features: JSON documents in a typed graph, Git-like branch, diff and merge, WOQL and GraphQL. Links to every topic."
     keywords: terminusdb, terminusdb features, features overview, fact sheet, document database, graph database, immutable database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/at-a-glance
 ---

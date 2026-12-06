@@ -10,7 +10,7 @@ nextjs:
     keywords: terminusdb cloud, terminusdb hosting, managed terminusdb, enterprise support
     description: Learn about TerminusDB Cloud, the hosting options for TerminusDB — formerly known as DFRNT Hub and TerminusCMS.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/what-is-dfrnt/
 ---

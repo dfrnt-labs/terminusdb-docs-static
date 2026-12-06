@@ -10,7 +10,7 @@ nextjs:
     description: Datalog is a declarative logic language of facts and rules. Learn the syntax step by step, run recursive graph queries, and see how it compares to SQL.
     keywords: what is datalog, datalog query language, datalog vs sql, sql alternative, datalog tutorial
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/what-is-datalog/
 media: []

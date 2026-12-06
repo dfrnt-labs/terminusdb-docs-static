@@ -10,7 +10,7 @@ nextjs:
     description: Examples of WOQL pattern generation using substr(), sequence(), weekday(), date arithmetic, interval algebra, range operations, and other predicates that generate all possible solutions via backtracking.
     keywords: woql, query, datalog, cookbook, declarative logic, sequence, weekday, date, interval, range, pattern generation
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/pattern-generation-cookbook/
 media: []

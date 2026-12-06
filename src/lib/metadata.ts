@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 
-const DEFAULT_OG_IMAGE = 'https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png'
+const DEFAULT_OG_IMAGE = 'https://terminusdb.com/images/og-terminusdb-docs.jpg'
 const SITE_URL = 'https://terminusdb.com'
 const SITE_NAME = 'TerminusDB'
 

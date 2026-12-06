@@ -9,7 +9,7 @@ nextjs:
     keywords: terminusdb, terminusdb documentation, git for data, knowledge graph database, version control database, immutable database, datalog engine, branch merge data, terminusdb quickstart
     description: TerminusDB is an open-source knowledge graph database with built-in version control. Branch, diff, and merge your data like code. Start in 10 minutes with Docker.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/start-here/
 media: []

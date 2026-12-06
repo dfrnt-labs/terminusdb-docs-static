@@ -10,7 +10,7 @@ nextjs:
     description: Examples of WOQL query patterns with datatypes using the WOQL datalog type_of() in three different ways
     keywords: woql, query, datalog, cookbook, declarative logic
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/cookbook-woql-type-of-datatype/
 media: []

@@ -6,7 +6,7 @@ nextjs:
     description: A reference guide to get you up and running with TerminusDB & TerminusDB  using GraphQL and Apollo Client
     keywords: terminusdb, client, connect, connection, graphql, javascript, terminusdb graphql, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/connect-with-apollo-client/
 media: []

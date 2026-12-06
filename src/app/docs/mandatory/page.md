@@ -6,7 +6,7 @@ nextjs:
     description: How mandatory properties work in the document user interface.
     keywords: terminusdb, data model, document, document type, javascript, mandatory properties in the document ui, schema, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/mandatory/
 media: []

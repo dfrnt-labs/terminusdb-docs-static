@@ -11,7 +11,7 @@ nextjs:
     keywords: allen interval algebra iso8601 half-open inclusive duration dateRange dateTimeInterval temporal reasoning woql
     description: Guide to Allen's Interval Algebra in WOQL — covering the xdd:dateTimeInterval type, typecasting between inclusive and half-open intervals, all 13 Allen relations, interval classification, and converting between reporting durations and temporal intervals.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-interval-algebra/
 media: []

@@ -9,7 +9,7 @@ nextjs:
     keywords: terminusdb maintainers, is terminusdb maintained, terminusdb gettier, terminusdb open source, terminusdb releases
     description: TerminusDB is actively maintained by Gettier and the core maintainers. See recent releases, the open-source license, and how Gettier uses TerminusDB for financial reporting.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/about-gettier/
 media: []

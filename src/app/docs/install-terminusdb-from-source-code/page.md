@@ -12,7 +12,7 @@ nextjs:
     description: Everything you need to install TerminusDB from source code.
     keywords: terminusdb, getting started, install, install terminusdb from source code, setup
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/install-terminusdb-from-source-code/
 media: []

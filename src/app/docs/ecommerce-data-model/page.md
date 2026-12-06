@@ -11,7 +11,7 @@ nextjs:
     description: A starter ecommerce data model for products, variants, categories, brands, services and assortments. Build it step by step with curl and JSON, then change it safely on a branch.
     keywords: ecommerce data model, product data model, data modeling best practices, product catalog schema, ecommerce schema
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/ecommerce-data-model/
 media: []

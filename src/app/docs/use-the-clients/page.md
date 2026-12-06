@@ -9,7 +9,7 @@ nextjs:
     keywords: terminusdb, clients, javascript, python
     description: How to guides to use the JavaScrip and Python Clients with TerminusDB
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/use-the-clients/
 media: []

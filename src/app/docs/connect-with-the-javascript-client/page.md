@@ -6,7 +6,7 @@ nextjs:
     description: Connect to TerminusDB from TypeScript. Branch, edit, diff, and merge documents using the terminusdb npm client.
     keywords: terminusdb, branch, client, connect, connection, diff, document, javascript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/connect-with-the-javascript-client/
 tags:

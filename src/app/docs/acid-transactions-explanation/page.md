@@ -12,7 +12,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/acid-transactions-explanation
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 ---
 
 TerminusDB is a fully **ACID-compliant** immutable database — every write is an atomic commit, schema validation ensures consistency, snapshot isolation prevents dirty reads, and the append-only delta layer guarantees durability. This page explains how each ACID property works in TerminusDB.

@@ -10,7 +10,7 @@ nextjs:
     description: A practical guide to WOQL's data types, variable binding, solutions, typecasting, dicts, lists, group_by, CSV and JSON conversion, and how backtracking drives result generation.
     keywords: woql data types variables solutions backtracking typecasting dict list group_by csv json member read_document
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-data-handling/
 media: []

@@ -10,7 +10,7 @@ nextjs:
     description: Clone an ecommerce database, query orders across customers, branch to update an order status, and see the structural diff — in 15 minutes.
     keywords: terminusdb tutorial, ecommerce database, graph database orders, branch diff merge, git for data business example
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/explore-ecommerce-dataset/
 media: []

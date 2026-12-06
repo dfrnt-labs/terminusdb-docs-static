@@ -6,7 +6,7 @@ nextjs:
     description: How to use the TerminusDB Document UI SDK
     keywords: terminusdb, document, document database, documents, javascript, json-ld, terminusdb javascript client, typescript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/document-ui-sdk/
 media: []

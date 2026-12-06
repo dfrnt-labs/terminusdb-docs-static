@@ -6,7 +6,7 @@ nextjs:
     keywords: terminusdb document model, json document database, knowledge graph database, subdocuments, document references, schema-enforced json, knowledge graph documents
     description: TerminusDB stores graph documents in a schema-enforced triple store. Documents have typed relationships, subdocuments for nested data, and shared documents for reuse — combining document-store convenience with graph traversal power.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/documents-explanation/
 media:

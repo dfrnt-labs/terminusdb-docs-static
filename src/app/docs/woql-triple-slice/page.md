@@ -10,7 +10,7 @@ nextjs:
     keywords: woql range query triple_slice quad_slice dateTime integer string performance
     description: How to use triple_slice and quad_slice for fast range queries on typed values in TerminusDB, with automatic type inference from the schema
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-triple-slice/
 media: []

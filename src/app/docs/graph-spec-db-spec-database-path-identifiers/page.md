@@ -11,7 +11,7 @@ nextjs:
     description: Reference guide for GRAPH_SPEC, DB_SPEC, and path identifiers used in TerminusDB CLI, REST API, and client libraries to address databases, branches, commits, and graphs
     keywords: terminusdb, api, branch, commit, database path identifiers reference, document database, documents, graph traversal
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graph-spec-db-spec-database-path-identifiers/
 media: []

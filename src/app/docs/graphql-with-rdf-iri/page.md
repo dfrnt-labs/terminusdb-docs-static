@@ -10,7 +10,7 @@ nextjs:
     keywords: GraphQL, RDF, URI, IRI, semantic web
     description: Using GraphQL with RDF and URI/IRI fields with TerminusDB
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graphql-with-rdf-iri/
 media: []

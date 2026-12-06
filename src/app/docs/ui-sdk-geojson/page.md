@@ -6,7 +6,7 @@ nextjs:
     description: Understand how <FrameViewer/> can load geoJSON to display geographic data structures in Create, Edit or View Mode
     keywords: knowledge graph, GeoJSON, GIS, TerminusDB
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/ui-sdk-geojson/
 media: []

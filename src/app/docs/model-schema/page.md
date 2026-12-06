@@ -11,7 +11,7 @@ nextjs:
     description: Bit sized how to guides to help you model and build schema for TerminusDB projects.
     keywords: terminusdb, dashboard, data model, terminusdb cloud, document type, model schema, schema, terminusdb cms
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/model-schema/
 media: []

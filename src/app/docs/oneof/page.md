@@ -6,7 +6,7 @@ nextjs:
     keywords: oneof, one of, mutually disjoint properties
     description: An example of how one of properties work in the document UI
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/oneof/
 media: []

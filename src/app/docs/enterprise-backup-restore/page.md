@@ -13,7 +13,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/enterprise-backup-restore/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 ---
 
 {% callout type="note" %}

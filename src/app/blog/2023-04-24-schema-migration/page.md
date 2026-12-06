@@ -11,7 +11,7 @@ nextjs:
     openGraph:
       type: article
       publishedTime: "2023-04-24T00:00:00Z"
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb.jpg
 media: []
 ---
 

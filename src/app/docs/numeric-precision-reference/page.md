@@ -6,7 +6,7 @@ nextjs:
     description: Understanding xsd:decimal, xsd:double, xsd:float arithmetic operations and precision handling in TerminusDB
     keywords: TerminusDB, xsd:decimal, xsd:double, xsd:float, numeric precision, arithmetic, IEEE 754
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/numeric-precision-reference/
 media: []

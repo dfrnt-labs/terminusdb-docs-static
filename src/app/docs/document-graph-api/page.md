@@ -12,7 +12,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/document-graph-api/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 media: []
 ---
 

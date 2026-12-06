@@ -9,7 +9,7 @@ nextjs:
     description: A neutral comparison of TerminusDB and MongoDB. A MongoDB alternative for graph workloads — data model, schema, version control, querying, and when to choose each.
     keywords: terminusdb vs mongodb, document database comparison, mongodb alternative, mongodb alternative graph, multi-hop traversal, json database version control, schema enforcement, knowledge graph database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/terminusdb-vs-mongodb/
 media: []

@@ -11,7 +11,7 @@ nextjs:
     description: Quick introduction to the HTTP Documents API and how to use common ways to interact with it using various clients as a quick reference guide
     keywords: terminusdb, api, document, document database, documents, http, json-ld, use the http documents api
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/http-documents-api/
 media: []

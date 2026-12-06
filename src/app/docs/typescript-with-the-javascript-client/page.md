@@ -6,7 +6,7 @@ nextjs:
     description: Use generics, typed WOQL variables, and shared typedefs with the TerminusDB JavaScript client in TypeScript.
     keywords: terminusdb, typescript, javascript client, generics, typedef, woql
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/typescript-with-the-javascript-client/
 tags:

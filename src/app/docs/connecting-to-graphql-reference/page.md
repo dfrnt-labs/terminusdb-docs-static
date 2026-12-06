@@ -10,7 +10,7 @@ nextjs:
     description: A reference guide detailing connecting to GraphQL with  TerminusDB.
     keywords: terminusdb, api, client, connect, connecting to graphql reference guide, connection, graphql, query
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/connecting-to-graphql-reference/
 media:

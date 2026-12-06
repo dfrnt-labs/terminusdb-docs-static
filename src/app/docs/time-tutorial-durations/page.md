@@ -11,7 +11,7 @@ nextjs:
     keywords: woql duration iso8601 month arithmetic eom end-of-month sequence date_duration day_before day_after weekday iso_week month_end range_min range_max playground
     description: Hands-on tutorial using the WOQL Playground to learn duration arithmetic, EOM preservation, sequence generation, weekday extraction, and month boundary predicates.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-tutorial-durations/
 media: []

@@ -10,7 +10,7 @@ nextjs:
     description: Clone, query, branch, and diff a Star Wars database in 15 minutes. Learn TerminusDB's git-for-data workflow on real data.
     keywords: terminusdb tutorial, clone database, star wars dataset, branch diff merge, git for data example
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/explore-a-real-dataset/
 media: []

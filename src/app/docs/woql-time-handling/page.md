@@ -10,7 +10,7 @@ nextjs:
     keywords: datalog, iso8601, prolog, date, time, datetime, duration, sequence, range, comparison, financial reporting, xbrl, interval, allen, as-of, eom, half-open, inclusive, interval_relation_typed, range_min, range_max
     description: Complete guide to WOQL date, time, duration, and interval handling — ISO 8601 types, comparators, sequences, Allen's Interval Algebra, and financial EOM rules.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-time-handling/
 media: []

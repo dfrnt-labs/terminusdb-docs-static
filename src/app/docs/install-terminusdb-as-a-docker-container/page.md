@@ -12,7 +12,7 @@ nextjs:
     description: Get TerminusDB running locally in under 2 minutes with Docker Compose.
     keywords: terminusdb, docker, getting started, install, docker compose, quick start, setup
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/install-terminusdb-as-a-docker-container/
 media: []

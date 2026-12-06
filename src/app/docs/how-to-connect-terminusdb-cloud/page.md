@@ -10,7 +10,7 @@ nextjs:
     description: How to connect with TerminusDB using an API key
     keywords: terminusdb, api, client, connect, connect to terminusdb, connection
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/how-to-connect-terminusdb-cloud/
 media:

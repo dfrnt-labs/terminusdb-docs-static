@@ -10,7 +10,7 @@ nextjs:
     description: A GraphQL query reference guide explaining the workings of GraphQL queries with TerminusDB
     keywords: terminusdb, api, find, graphql, graphql query reference guide, query, search, terminusdb graphql
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graphql-query-reference/
 media: []

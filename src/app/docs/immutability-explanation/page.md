@@ -10,7 +10,7 @@ nextjs:
     description: "Immutable database explained: what it is, how it keeps every change without overwriting data, what you get from it — audit, time travel, branches — and how it compares to logs and history tables."
     keywords: immutable database, immutable databases, immutable db, append-only database, immutable storage, database audit trail, layers, json-ld
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/immutability-explanation/
 media: []

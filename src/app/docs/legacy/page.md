@@ -9,7 +9,7 @@ nextjs:
     description: TerminusX, TerminusCMS and DFRNT Hub are retired. Find the current TerminusDB docs that replace the old TerminusCMS and dashboard pages.
     keywords: terminuscms, terminusx, dfrnt hub, terminusdb cms, legacy, decommissioned, terminusdb cloud
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/legacy/
 media: []

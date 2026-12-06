@@ -11,7 +11,7 @@ nextjs:
     keywords: woql interval allen algebra xdd dateTimeInterval half-open inclusive meets before during overlaps contains starts finishes equals playground
     description: Hands-on tutorial using the WOQL Playground to learn interval construction, deconstruction, and Allen's 13 temporal relations for verifying how periods relate to each other.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/time-tutorial-intervals/
 media: []

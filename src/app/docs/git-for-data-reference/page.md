@@ -10,7 +10,7 @@ nextjs:
     description: Complete reference for Git-for-Data operations in TerminusDB — push, pull, fetch, clone, rebase, and remote management with HTTP API, TypeScript, and Python examples.
     keywords: git for data, terminusdb push, terminusdb pull, terminusdb fetch, terminusdb clone, data replication, database sync, remote database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/git-for-data-reference/
 media: []

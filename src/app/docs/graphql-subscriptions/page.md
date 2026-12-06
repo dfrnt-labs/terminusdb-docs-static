@@ -10,7 +10,7 @@ nextjs:
     description: Reference for GraphQL subscriptions over SSE Server-Sent Events in TerminusDB, including the connected event extension, next and complete events, error handling, and finite operations over SSE.
     keywords: graphql, subscriptions, sse, server-sent events, realtime, streaming, terminusdb, graphql-sse protocol
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/graphql-subscriptions/
 media: []

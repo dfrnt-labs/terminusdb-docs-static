@@ -6,7 +6,7 @@ nextjs:
     description: How to render properties as markdown in the document UI
     keywords: terminusdb, data model, document, document type, javascript, render as markdown @metadata, schema, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/render-as/
 media: []

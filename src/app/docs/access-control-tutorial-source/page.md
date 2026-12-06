@@ -6,7 +6,7 @@ nextjs:
     description: Complete source code walkthrough for the TerminusDB JavaScript access control tutorial.
     keywords: access control, RBAC, JavaScript, tutorial, source code
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/access-control-tutorial-source/
 media: []

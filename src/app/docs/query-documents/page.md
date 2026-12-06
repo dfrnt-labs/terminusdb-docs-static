@@ -6,7 +6,7 @@ nextjs:
     description: A guide to show how to perform basic document queries using the JavaScript Client.
     keywords: terminusdb, document, document database, documents, find, javascript, json-ld, query
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/query-documents/
 media: []

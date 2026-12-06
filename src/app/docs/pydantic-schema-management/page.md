@@ -11,7 +11,7 @@ nextjs:
     description: Declare TerminusDB schemas as pydantic models, commit them to the database, regenerate them with tdbpy sync, and keep schema and code in lockstep with tdbpy check.
     keywords: terminusdb, pydantic, python client, schema management, TerminusModel, schema evolution, tdbpy
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/pydantic-schema-management/
 media: []

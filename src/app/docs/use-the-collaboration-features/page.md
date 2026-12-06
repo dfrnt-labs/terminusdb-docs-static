@@ -10,7 +10,7 @@ nextjs:
     description: How to guides for using TerminusDB collaboration features using the clients and dashboard.
     keywords: terminusdb, dashboard, terminusdb cloud, terminusdb cms, use the collaboration features
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/use-the-collaboration-features/
 media: []

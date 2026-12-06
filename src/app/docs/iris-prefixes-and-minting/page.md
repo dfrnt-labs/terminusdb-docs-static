@@ -11,7 +11,7 @@ nextjs:
     description: How TerminusDB treats IRIs as identity, context prefixes as presentation, and why migrations expand, operate, and contract rather than reasoning in compressed space
     keywords: IRI, URI, prefix, @base, @schema, minting, schema migration, RDF
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/iris-prefixes-and-minting/
 media: []

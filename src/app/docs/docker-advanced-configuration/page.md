@@ -11,7 +11,7 @@ nextjs:
     description: Production deployment, environment configuration, CLI access, and migration options for TerminusDB Docker containers.
     keywords: terminusdb, docker, production, deployment, environment variables, cli, migration, terminusdb-bootstrap, nginx, https
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/docker-advanced-configuration/
 media: []

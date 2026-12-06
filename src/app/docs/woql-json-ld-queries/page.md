@@ -11,7 +11,7 @@ nextjs:
     description: How to run raw WOQL JSON-LD queries with the JavaScript client, enabling access to new server features before client library support
     keywords: WOQL, JSON-LD, AST, raw queries, client, JavaScript
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-json-ld-queries/
 media: []

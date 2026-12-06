@@ -10,7 +10,7 @@ nextjs:
     description: Step-by-step guide to database branching in TerminusDB — create, list, switch, diff, merge, and delete branches with HTTP API, TypeScript, and Python examples.
     keywords: branch database, create branch terminusdb, database branching, git branch for data, terminusdb branch, data branching, version control database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/branch-howto/
 media: []

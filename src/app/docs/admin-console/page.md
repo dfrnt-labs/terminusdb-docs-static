@@ -10,7 +10,7 @@ nextjs:
     description: Step-by-step guide to managing teams, users, branches, grants, and data products using the TerminusDB Admin Console (TDB Admin) that ships with TerminusDB Community v12.0.6+.
     keywords: terminusdb admin console, tdb admin, manage teams, manage users, grants permissions, data products, branch management, terminusdb gui
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/admin-console/
 media:

@@ -6,7 +6,7 @@ nextjs:
     description: Examples of how array fields are rendered and managed in the TerminusDB Document UI SDK.
     keywords: terminusdb, array fields in the document ui, data model, document, document type, javascript, schema, terminusdb javascript client
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/array/
 tags:

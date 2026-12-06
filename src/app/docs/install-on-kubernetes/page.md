@@ -12,7 +12,7 @@ nextjs:
     description: Install TerminusDB on a Kubernetes cluster
     keywords: terminusdb, getting started, install, install on kubernetes, kubernetes, setup
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/install-on-kubernetes/
 media: []

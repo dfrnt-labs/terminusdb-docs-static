@@ -8,7 +8,7 @@ nextjs:
     openGraph:
       title: Git-like version control for JSON data — TerminusDB
       description: Git-like version control for JSON documents. Structural diff, patch, branching, and full commit history with automatic content deduplication.
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/version-controlled-json/
 tags:

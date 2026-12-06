@@ -6,7 +6,7 @@ nextjs:
     description: The ListDocumentsComponent element allows you to visualize the documents inside the TDBReactTable and query the documents using the advanced search component
     keywords: terminusdb, document, document database, documents, javascript, json-ld, listdocumentscomponent, query
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/list-documents-component/
 media: []

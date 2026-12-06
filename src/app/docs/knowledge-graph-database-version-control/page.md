@@ -12,7 +12,7 @@ nextjs:
     description: How to version control a knowledge graph in TerminusDB with git-like commits, branches, merges, rollback, diff and patch, and time travel.
     keywords: terminusdb, knowledge graph database, git for data, git-like version control, version-controlled database, commit and rollback, RDF triples, branching database, time travel database, diff and patch, data provenance, immutable database, knowledge graph version control
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/knowledge-graph-database-version-control/
 media: []

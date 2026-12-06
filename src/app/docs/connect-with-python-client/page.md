@@ -11,7 +11,7 @@ nextjs:
     description: Connect to TerminusDB from Python. Branch, edit, diff, and merge documents using the terminusdb-client Python library.
     keywords: terminusdb, branch, client, connect, connection, diff, document, document database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/connect-with-python-client/
 ---

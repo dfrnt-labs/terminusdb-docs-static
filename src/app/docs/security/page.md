@@ -9,7 +9,7 @@ nextjs:
     description: How to report a TerminusDB security issue, how customers get early access to advisories and patches, and when fixes reach the open source release.
     keywords: terminusdb security, security policy, vulnerability reporting, coordinated release, security advisory, cve
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/security/
 ---

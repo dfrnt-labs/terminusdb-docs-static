@@ -6,7 +6,7 @@ nextjs:
     description: Execute WOQL queries against your TerminusDB database using the HTTP API, TypeScript client, or Python client.
     keywords: terminusdb, woql, query, datalog, javascript client, python client, http api, search, find, triple
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/run-woql-query/
 media: []

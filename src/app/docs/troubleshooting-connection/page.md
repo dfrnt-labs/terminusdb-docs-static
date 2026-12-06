@@ -10,7 +10,7 @@ nextjs:
     description: Diagnose and fix connection failures when connecting to TerminusDB, including Docker networking issues, wrong ports, browser fetch errors, and timeouts.
     keywords: terminusdb, client, connect, connection, connection failures — terminusdb troubleshooting, debug, docker, error
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/troubleshooting-connection/
 media: []

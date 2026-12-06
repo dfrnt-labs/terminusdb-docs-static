@@ -11,7 +11,7 @@ nextjs:
     description: Complete reference for TerminusDB's role-based access control system. Manage users, roles, capabilities, and database permissions via the HTTP API.
     keywords: terminusdb access control, terminusdb rbac, terminusdb user permissions, access control, RBAC, roles, capabilities, permissions, users, authorization
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/access-control/
 ---

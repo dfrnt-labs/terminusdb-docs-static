@@ -11,7 +11,7 @@ nextjs:
     keywords: woql duration month arithmetic eom end-of-month financial reporting date_duration date_add date_subtract
     description: Complete reference for TerminusDB's end-of-month (EOM) preservation rules — the financial convention for month-based duration arithmetic that keeps month-end dates on month-end boundaries.
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-eom-rules/
 media: []

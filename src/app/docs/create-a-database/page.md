@@ -6,7 +6,7 @@ nextjs:
     description: Create a new TerminusDB database using the HTTP API, TypeScript client, or Python client.
     keywords: terminusdb, create database, javascript client, python client, http api, document database, new database
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/create-a-database/
 media: []

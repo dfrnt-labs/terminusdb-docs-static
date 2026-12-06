@@ -14,7 +14,7 @@ nextjs:
     alternates:
       canonical: https://terminusdb.com/docs/enterprise-document-formats/
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 ---
 
 The Enterprise document endpoint supports four serialization formats for the same underlying data. You choose the format per request — the storage layer is format-independent.

@@ -10,7 +10,7 @@ nextjs:
     description: This page details how change request workflows function in TerminusDB to enable safe collaboration
     keywords: terminusdb, change request workflows - terminusdb tour
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/change-request-workflows/
 media:

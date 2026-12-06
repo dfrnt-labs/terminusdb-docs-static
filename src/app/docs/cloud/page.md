@@ -10,7 +10,7 @@ nextjs:
     description: Hosting options for TerminusDB — Azure Marketplace (coming autumn 2026), self-hosted Docker and Kubernetes, and early-access managed TerminusDB Cloud from the team at Gettier.
     keywords: terminusdb cloud, terminusdb hosting, azure marketplace, managed terminusdb, early access
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/cloud/
 ---

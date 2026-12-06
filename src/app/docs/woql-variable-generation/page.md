@@ -10,7 +10,7 @@ nextjs:
     description: Complete guide to the four variable generation methods in the TerminusDB JavaScript client - vars, vars_unique, Vars, and VarsUnique - with practical examples and use cases
     keywords: terminusdb, datalog, javascript, query language, terminusdb query, woql, woql variable generation guide (javascript)
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/woql-variable-generation/
 media: []

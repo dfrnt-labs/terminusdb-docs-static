@@ -6,7 +6,7 @@ nextjs:
     description: Define and add a schema to your TerminusDB database using the HTTP API, TypeScript client, or Python client.
     keywords: terminusdb, schema, add schema, class, document type, data model, javascript client, python client, http api
     openGraph:
-      images: https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png
+      images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/add-a-schema/
 media: []
