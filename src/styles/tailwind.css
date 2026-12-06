@@ -114,8 +114,8 @@ html[data-consent-visible] #consent-banner {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-button {
@@ -130,7 +130,7 @@ html[data-consent-visible] #consent-banner {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   background: rgb(148 163 184 / 0.55);
   background-clip: padding-box;
 }
