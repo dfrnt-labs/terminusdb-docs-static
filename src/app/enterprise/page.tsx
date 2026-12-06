@@ -4,8 +4,8 @@ import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, LeadPanel, S
 export const metadata: Metadata = { title: 'TerminusDB Enterprise', description: 'Deploy TerminusDB for enterprise knowledge graphs with version control, auditability, deployment review and maintainer support.', alternates: { canonical: '/enterprise/' } }
 const faq: Array<[string,string]> = [
   ['Can TerminusDB stay in our infrastructure?','Yes. Enterprise conversations can center on self-managed deployment where your team keeps infrastructure control.'],
-  ['Do you claim SLA, SSO or compliance certifications here?','No. This site does not claim them without approved evidence. Operational requirements should be raised directly in the enterprise conversation.'],
   ['What makes it enterprise relevant?','Auditability, immutable history, controlled collaboration, deployment flexibility, backup and observability documentation, and direct access to maintainers.'],
+  ['How do we validate fit?','Start with a deployment review covering the data model, operational constraints, integration path and required enterprise capabilities.'],
 ]
 export default function EnterprisePage() {
   return <>
