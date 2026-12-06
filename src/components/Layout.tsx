@@ -10,6 +10,7 @@ import { ThemeSelector } from '@/components/ThemeSelector'
 import { TrackedLink } from '@/components/TrackedLink'
 import { ScrollLink } from './ScrollLink'
 import { Footer } from '@/components/Footer'
+import { AnnouncementBar } from '@/components/site/AnnouncementBar'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { isDocsZonePath } from '@/lib/site-zone'
@@ -101,6 +102,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return (
       <SlotProvider>
         <div className="flex min-h-screen w-full flex-col bg-white dark:bg-slate-950">
+          <AnnouncementBar />
           <SiteHeader />
           <div className="flex flex-auto flex-col">{children}</div>
           <SiteFooter />
@@ -112,6 +114,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SlotProvider>
       <div className="flex w-full flex-col">
+        <AnnouncementBar />
         <Header />
 
         <div className="relative mx-auto flex w-full max-w-8xl flex-auto justify-center sm:px-2 lg:px-8 xl:px-12">

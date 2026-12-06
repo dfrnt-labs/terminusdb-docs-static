@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-export function PageFeedback() {
+export function PageFeedback({ compact = false, showNewsletter = true }: { compact?: boolean; showNewsletter?: boolean }) {
   const pathname = usePathname()
   const [feedback, setFeedback] = useState<'positive' | 'negative' | null>(null)
 
@@ -38,8 +38,8 @@ export function PageFeedback() {
   }
 
   return (
-    <div className="mt-8 border-t border-slate-200 pt-8 dark:border-slate-800">
-      <div className="flex flex-col items-center gap-4">
+    <div className={compact ? "mt-4 border-t border-slate-200 pt-4 dark:border-slate-800" : "mt-8 border-t border-slate-200 pt-8 dark:border-slate-800"}>
+      <div className={compact ? "flex flex-col items-start gap-3" : "flex flex-col items-center gap-4"}>
         <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
           Was this helpful?
         </h3>
@@ -106,7 +106,7 @@ export function PageFeedback() {
             Thank you for your feedback!
           </p>
         )}
-        <NewsletterSignup />
+        {showNewsletter && <NewsletterSignup />}
       </div>
     </div>
   )

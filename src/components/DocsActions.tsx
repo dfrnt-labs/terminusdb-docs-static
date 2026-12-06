@@ -11,7 +11,7 @@ export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRaw
         <GitHubEditButton />
         <GitHubIssueButton />
       </div>
-      <PageFeedback />
+      <PageFeedback compact={compact} showNewsletter={!compact} />
     </div>
   )
 }

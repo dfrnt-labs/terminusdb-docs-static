@@ -41,7 +41,7 @@ export function DocsHeader({
         <div className="flex items-center gap-3 flex-shrink-0 pt-1">
           <BookmarkButton />
           <ConnectionIndicator />
-          <OpenInAI hasRawMarkdown={hasRawMarkdown} />
+          <div className="xl:hidden"><OpenInAI hasRawMarkdown={hasRawMarkdown} /></div>
         </div>
       </div>
     </header>

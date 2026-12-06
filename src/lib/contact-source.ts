@@ -14,6 +14,7 @@ export const CONTACT_SOURCES = [
   'pricing-bottom',
   'enterprise-bottom',
   'vector-search-bottom',
+  'release-12-1',
 ] as const
 
 export type ContactSource = (typeof CONTACT_SOURCES)[number]
@@ -37,6 +38,7 @@ export const CONTACT_INTENTS = [
   'pricing',
   'product',
   'vector_search',
+  'release_12_1',
   'azure_waitlist',
   'cloud_early_access',
 ] as const

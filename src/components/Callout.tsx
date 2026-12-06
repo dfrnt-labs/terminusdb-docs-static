@@ -36,7 +36,7 @@ export function Callout({
   let IconComponent = icons[type]
 
   return (
-    <div className={clsx('my-6 flex items-start rounded-xl p-4 sm:my-8 sm:p-6 overflow-hidden', styles[type].container)}>
+    <div className={clsx('-mx-4 my-6 flex items-start rounded-none border-y p-4 sm:mx-0 sm:my-8 sm:rounded-xl sm:border-none sm:p-6 overflow-hidden', styles[type].container)}>
       <IconComponent className="mt-0.5 h-5 w-5 flex-none sm:h-6 sm:w-6" />
       <div className="ml-3 min-w-0 flex-auto sm:ml-4">
         <p

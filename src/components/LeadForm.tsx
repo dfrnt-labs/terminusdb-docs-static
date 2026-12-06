@@ -258,7 +258,7 @@ export function LeadForm({
       noValidate
       onSubmit={handleSubmit}
       className={clsx(
-        'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-800/60',
+        '-mx-4 rounded-none border-y border-slate-200 bg-white p-5 shadow-sm sm:-mx-6 sm:p-6 md:mx-0 md:rounded-2xl md:border dark:border-slate-700 dark:bg-slate-800/60',
         className,
       )}
     >

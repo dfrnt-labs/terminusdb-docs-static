@@ -331,11 +331,11 @@ export function NewsletterSignup({
     <div
       id={ZOHO_FORM_ROOT_ID}
       data-type="signupform"
-      className="mt-6 w-full border-t border-slate-200 pt-6"
+      className="@container mt-6 w-full border-t border-slate-200 pt-6"
     >
       <div id="customForm">
         <div {...signupBodyAttributes}>
-          <div className="flex flex-col items-center justify-center gap-3 lg:flex-row lg:flex-wrap">
+          <div className="flex flex-col items-center justify-center gap-3 @2xl:flex-row @2xl:flex-wrap">
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
               Get TerminusDB release and security news
             </p>
@@ -348,7 +348,7 @@ export function NewsletterSignup({
               acceptCharset="UTF-8"
               noValidate
               onSubmit={handleSubmit}
-              className="flex w-full max-w-xl flex-col gap-2 sm:flex-row lg:w-auto lg:max-w-none"
+              className="flex w-full max-w-xl flex-col gap-2 @md:flex-row @2xl:w-auto @2xl:max-w-none"
             >
               {Object.entries(hiddenFields).map(([name, value]) => (
                 <input
@@ -387,7 +387,7 @@ export function NewsletterSignup({
               <span id="dt_LASTNAME" className="hidden">
                 1,false,1,Last Name,2
               </span>
-              <div className="min-w-0 flex-1 lg:w-56 lg:flex-none">
+              <div className="min-w-0 flex-1 @2xl:w-56 @2xl:flex-none">
                 <label htmlFor={ids.email} className="sr-only">
                   Email
                 </label>
@@ -406,7 +406,7 @@ export function NewsletterSignup({
                   className={inputClass}
                 />
               </div>
-              <div className="min-w-0 flex-1 lg:w-40 lg:flex-none">
+              <div className="min-w-0 flex-1 @2xl:w-40 @2xl:flex-none">
                 <label htmlFor={ids.name} className="sr-only">
                   Name
                 </label>

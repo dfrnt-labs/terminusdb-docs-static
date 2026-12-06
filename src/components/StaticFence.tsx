@@ -61,10 +61,11 @@ export function StaticFence({
 
   return (
     <div className="relative">
-      <div className="group relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div className="group relative -mx-4 rounded-none border-y border-slate-200 dark:border-slate-700 overflow-hidden sm:mx-0 sm:rounded-lg sm:border">
         <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
             {label}
+            <span aria-hidden="true" title="Scroll horizontally" className="text-sm normal-case text-slate-400 sm:hidden">↔</span>
           </span>
           <FenceChrome code={code} languageLabel={displayLabel} copyEvent={copyEvent} />
         </div>
