@@ -442,7 +442,7 @@ export function Fence({
               theme={themes.vsDark}
             >
               {({ className, style, tokens, getTokenProps }) => (
-                <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 max-h-72 overflow-x-auto overflow-y-auto overscroll-contain`} style={style}>
+                <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 overflow-x-auto overflow-y-visible overscroll-none sm:max-h-72 sm:overflow-y-auto`} style={style}>
                   <code>
                     {tokens.map((line, lineIndex) => (
                       <Fragment key={lineIndex}>

@@ -14,6 +14,7 @@ export function ExecutorShell({
   header,
   actions,
   state,
+  flushMobile = false,
   className,
   children,
 }: {
@@ -25,12 +26,14 @@ export function ExecutorShell({
   actions?: React.ReactNode
   /** Run state — drives the status dot in the header */
   state?: RunnableState
+  /** Inline documentation examples use the viewport width on mobile */
+  flushMobile?: boolean
   /** Extra classes on the card root (e.g. min-h-0 flex-1 inside flex layouts) */
   className?: string
   children: React.ReactNode
 }) {
   return (
-    <div className={`group relative flex flex-col rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden ${className ?? ""}`}>
+    <div className={`group relative flex flex-col overflow-hidden ${flushMobile ? "-mx-4 rounded-none border-y border-slate-200 sm:mx-0 sm:rounded-lg sm:border dark:border-slate-700" : "rounded-lg border border-slate-200 dark:border-slate-700"} ${className ?? ""}`}>
       <div className="flex shrink-0 items-center justify-between gap-4 px-3 py-1.5 bg-slate-100 dark:bg-slate-800">
         <div className="flex items-center gap-4 min-w-0">
           {header ?? (

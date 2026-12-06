@@ -696,6 +696,7 @@ function RunnableFenceInner({
       {/* Code block with tabs and run button */}
       <div className={`transition-opacity duration-200 ${isRunning ? "opacity-70" : "opacity-100"}`}>
         <ExecutorShell
+          flushMobile
           state={state}
           header={hasTabs ? (
             <TabBar activeTab={activeTab} onTabChange={setActiveTab} instanceId={instanceId} />
@@ -727,7 +728,7 @@ function RunnableFenceInner({
                 theme={themes.vsDark}
               >
                 {({ className, style, tokens, getTokenProps }) => (
-                  <pre className={`${className} !m-0 !rounded-none !bg-slate-900 max-h-64 overflow-y-auto`} style={style}>
+                  <pre className={`${className} !m-0 !rounded-none !bg-slate-900 overflow-x-auto overflow-y-visible overscroll-none sm:max-h-72 sm:overflow-y-auto`} style={style}>
                     <code>
                       {tokens.map((line, lineIndex) => (
                         <Fragment key={lineIndex}>

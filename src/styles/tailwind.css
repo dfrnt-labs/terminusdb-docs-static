@@ -139,3 +139,12 @@ html[data-consent-visible] #consent-banner {
   background: rgb(71 85 105 / 0.8);
   background-clip: padding-box;
 }
+
+@media (max-width: 639px) {
+  .docs-table-accessory-mobile th:nth-child(3),
+  .docs-table-accessory-mobile td:nth-child(3),
+  .docs-table-accessory-mobile th:nth-child(4),
+  .docs-table-accessory-mobile td:nth-child(4) {
+    display: none;
+  }
+}

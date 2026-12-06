@@ -77,11 +77,11 @@ export function Navigation({
           
           return (
             <li key={section.title}>
-              <h2 className="font-display font-medium">
+              <h2>
                 <button
                   type="button"
                   className={clsx(
-                    "cursor-pointer flex w-full items-center justify-between py-2 px-2 rounded transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none",
+                    "flex h-10 w-full cursor-pointer items-center justify-between rounded-lg px-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none",
                     isActive
                       ? "text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/20"
                       : "text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50"
@@ -90,9 +90,7 @@ export function Navigation({
                   onClick={() => toggleMainSection(section.title)}
                 >
                   <span>{section.title}</span>
-                  <span className="text-sm text-slate-500 dark:text-slate-400">
-                    {isOpen ? '−' : '+'}
-                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className={isOpen ? 'h-4 w-4 rotate-180 text-slate-400 transition-transform' : 'h-4 w-4 text-slate-400 transition-transform'}><path fill="currentColor" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" /></svg>
                 </button>
               </h2>
               {isOpen && (
@@ -176,7 +174,7 @@ function SubNavigationMap({
   return (
     <ul
       role="list"
-      className="mt-2 space-y-2 border-l-2 border-slate-100 lg:mt-4 lg:space-y-4 lg:border-slate-200 dark:border-slate-800"
+      className="mt-1 space-y-1 border-l border-slate-200 dark:border-slate-800"
     >
       {links.map((link) => {
         const key = link.href ?? link.title
@@ -191,10 +189,10 @@ function SubNavigationMap({
                 onClick={onLinkClick}
                 rel={link.href.startsWith('/docs/topics') ? 'nofollow' : undefined}
                 className={clsx(
-                  'block w-full pl-3.5 before:pointer-events-none before:absolute before:top-1/2 before:-left-1 before:h-1.5 before:w-1.5 before:-translate-y-1/2 before:rounded-full',
+                  'flex min-h-9 w-full items-center py-1.5 pl-3.5 text-sm leading-5 before:pointer-events-none before:absolute before:top-1/2 before:-left-0.5 before:h-1 before:w-1 before:-translate-y-1/2 before:rounded-full',
                   
                   isActive
-                    ? 'font-semibold dark:text-sky-300 text-sky-700 before:bg-sky-500'
+                    ? 'font-medium text-sky-700 before:bg-sky-500 dark:text-sky-300'
                     : 'text-slate-500 before:hidden before:bg-slate-300 hover:text-slate-600 hover:before:block dark:text-slate-400 dark:before:bg-slate-700 dark:hover:text-slate-300',
                 )}
               >
@@ -203,11 +201,11 @@ function SubNavigationMap({
             )}
             {link.links && (
               <>
-                <h3 className="font-display font-medium">
+                <h3>
                 <button
                   type="button"
                   className={clsx(
-                    'ml-3.5 flex cursor-pointer items-center rounded text-slate-900 transition-all hover:bg-slate-50 dark:text-white dark:hover:bg-slate-800/50 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none',
+                    'ml-3.5 flex min-h-9 w-[calc(100%-0.875rem)] cursor-pointer items-center justify-between rounded-md py-1.5 pr-1 text-sm text-slate-900 transition-all hover:bg-slate-50 dark:text-white dark:hover:bg-slate-800/50 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none',
                     indicatorStyle === 'border' && [
                       'border-l-2',
                       isOpen
@@ -227,11 +225,11 @@ function SubNavigationMap({
                     toggleSection(key, e);
                   }}
                 >
-                    <span className={clsx(isOpen ? "text-sky-700 dark:text-sky-300 font-bold" : "text-slate-900 dark:text-white")}>{link.title}</span>
+                    <span className={clsx(isOpen ? "font-medium text-sky-700 dark:text-sky-300" : "text-slate-900 dark:text-white")}>{link.title}</span>
                     {/* Indicator based on selected style */}
                     {indicatorStyle === 'plusMinus' && (
-                      <span className="ml-2 h-5 w-5 rounded-sm text-sm font-medium text-sky-600 transition-colors dark:text-sky-400">
-                        {isOpen ? '−' : '+'}
+                      <span className="ml-2 flex h-5 w-5 items-center justify-center rounded-sm text-xs font-medium text-slate-400 transition-colors dark:text-slate-500">
+                        {isOpen ? '⌃' : '⌄'}
                       </span>
                     )}
 
