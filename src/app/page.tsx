@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const faq: Array<[string, string]> = [
   ['Is TerminusDB open source?','Yes. The database core is open source and can be self-hosted. Commercial work focuses on enterprise deployment, support and managed paths.'],
-  ['What is new in 12.1?','The 12.1.0-rc series improves explicit rebase conflict resolution, merge semantics, content-addressed documents, vectorlink indexing resilience, indexer scaling and large document-stream responsiveness.'],
+  ['What is new in 12.1?','The 12.1.0-rc series introduces hybrid full-text/vector search, a Rust web-server foundation, multi-worker write improvements, GraphQL subscriptions, MCP, admin/data dashboards and JSON Schema rendering, then hardens raw JSON reads, atomic commits, migration, rebase/merge behavior, indexing and document streaming.'],
   ['Can graph and vector search be versioned together?','Yes. TerminusDB positions graph, documents and vector indexes inside the same commit-oriented model, so search state can follow branch history.'],
   ['How do we buy enterprise support?','Use the contact form and describe the deployment, data model and operational constraints. The team can review fit without requiring a cloud migration.'],
 ]
@@ -26,7 +26,7 @@ export default function HomePage() {
     <Hero />
     <SiteSection>
       <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now harder to break">
-        <p>The 12.1.0-rc series makes collaborative graph writes more explicit and production work more resilient: rebase conflict policies, three-way merge behavior, content-addressed JSON, hardened vector indexing and document streams that do not starve ordinary reads.</p>
+        <p>The 12.1.0-rc series introduces VectorLink 2.0 hybrid full-text and vector search, moves the web server foundation to Rust, improves write throughput when multiple elaboration workers are available, adds GraphQL subscriptions, a local MCP server, admin/data dashboards and JSON Schema rendering. Later candidates strengthen schema migration, raw JSON reads, atomic commit readiness, explicit rebase conflict resolution, vector indexing resilience and large document-stream responsiveness.</p>
       </SectionHeading>
       <BentoGrid items={[
         { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: 'https://github.com/terminusdb/terminusdb/releases', large: true },
