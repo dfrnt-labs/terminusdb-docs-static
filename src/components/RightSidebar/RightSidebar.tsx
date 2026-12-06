@@ -184,7 +184,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
           {activeTab === "selection" && <SelectionTab />}
         </div>
         </div>
-        {bottomContent && <div className="-mx-6 flex-none border-t border-slate-200 bg-slate-50/70 px-6 pt-3 pb-5 dark:border-slate-800 dark:bg-slate-950/30">{bottomContent}</div>}
+        {bottomContent && <div className="-mx-6 flex-none border-t border-slate-200 px-6 pt-3 pb-5 dark:border-slate-800">{bottomContent}</div>}
       </div>
     </div>
   )
