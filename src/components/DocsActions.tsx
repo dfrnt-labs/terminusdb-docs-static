@@ -1,6 +1,5 @@
 import { GitHubEditButton } from '@/components/GitHubEditButton'
 import { GitHubIssueButton } from '@/components/GitHubIssueButton'
-import { OpenInAI } from '@/components/OpenInAI'
 import { AiActionsMenu } from '@/components/AiActionsMenu'
 import { PageFeedback } from '@/components/PageFeedback'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
@@ -21,10 +20,13 @@ export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRaw
 
   return (
     <footer className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <OpenInAI hasRawMarkdown={hasRawMarkdown} />
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Was this helpful?</span>
           <PageFeedback compact showNewsletter={false} />
+        </div>
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <AiActionsMenu hasRawMarkdown={hasRawMarkdown} />
           <GitHubEditButton />
           <GitHubIssueButton />
         </div>

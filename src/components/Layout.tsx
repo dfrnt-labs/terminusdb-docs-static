@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 import { Logo } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
@@ -14,6 +15,7 @@ import { AnnouncementBar } from '@/components/site/AnnouncementBar'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { isDocsZonePath } from '@/lib/site-zone'
+import { navigation } from '@/lib/navigation'
 import { SlotProvider } from '@/components/RunnableFence/SlotContext'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -27,6 +29,27 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export function Header() {
   const pathname = usePathname()
   const hideContactCta = /^\/contact(?:\/thanks)?\/?$/.test(pathname)
+  const [scrolled, setScrolled] = useState(false)
+  const [headingTitle, setHeadingTitle] = useState<string>()
+  const navigationTitle = navigation
+    .flatMap((section) => section.links)
+    .find((link) => link.href === pathname)?.title
+  const pageTitle = navigationTitle ?? headingTitle
+
+  useEffect(() => {
+    setHeadingTitle(undefined)
+    const frame = requestAnimationFrame(() => {
+      setHeadingTitle(document.querySelector('main h1')?.textContent ?? undefined)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 160)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
@@ -34,17 +57,24 @@ export function Header() {
         <div className="lg:hidden">
           <MobileNavigation />
         </div>
-        <div className="flex shrink-0 flex-col items-center justify-self-center lg:justify-self-start">
-          <ScrollLink href="/" aria-label="Home page">
-            <Logo className="h-8 w-auto" />
-          </ScrollLink>
-          <ScrollLink
-            href="/docs/start-here/"
-            aria-current="page"
-            className="-mt-1.5 self-end text-[8px] font-semibold uppercase leading-none tracking-[0.24em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
-          >
-            Documentation
-          </ScrollLink>
+        <div className="relative flex h-10 min-w-0 shrink-0 flex-col items-center justify-self-center lg:justify-self-start">
+          <div className={`flex flex-col items-center transition-opacity duration-200 ${scrolled && pageTitle ? 'opacity-0 lg:opacity-100' : 'opacity-100'}`}>
+            <ScrollLink href="/" aria-label="Home page">
+              <Logo className="h-8 w-auto" />
+            </ScrollLink>
+            <ScrollLink
+              href="/docs/start-here/"
+              aria-current="page"
+              className="-mt-1.5 self-end text-[8px] font-semibold uppercase leading-none tracking-[0.24em] text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
+            >
+              Documentation
+            </ScrollLink>
+          </div>
+          {pageTitle && (
+            <div className={`absolute inset-x-0 top-1/2 flex min-w-0 -translate-y-1/2 justify-center transition-opacity duration-200 lg:hidden ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+              <span className="max-w-36 truncate text-sm font-semibold text-slate-900 dark:text-white">{pageTitle}</span>
+            </div>
+          )}
         </div>
         <nav className="ml-4 hidden items-center gap-5 lg:flex" aria-label="Documentation sections">
           {[
@@ -67,6 +97,11 @@ export function Header() {
             )
           })}
         </nav>
+        {pageTitle && (
+          <span className={`hidden max-w-64 truncate border-l border-slate-200 pl-5 text-sm font-medium text-slate-500 transition-opacity duration-200 lg:block dark:border-slate-700 dark:text-slate-400 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
+            {pageTitle}
+          </span>
+        )}
         <div className="flex items-center justify-self-end gap-2 sm:gap-3 lg:ml-auto">
           {!hideContactCta && (
             <TrackedLink
