@@ -6,7 +6,7 @@ import { ScrollLink } from '@/components/ScrollLink'
 import { TrackedLink } from '@/components/TrackedLink'
 
 export function SiteSection({ id, dark, children, className }: { id?: string; dark?: boolean; children: ReactNode; className?: string }) {
-  return <section id={id} className={clsx('border-t border-slate-200 dark:border-slate-800', dark ? 'bg-slate-950 text-white' : 'bg-white dark:bg-slate-950', className)}><div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">{children}</div></section>
+  return <section id={id} className={clsx('border-t border-slate-200 dark:border-slate-800', dark ? 'bg-slate-950 text-white' : 'bg-white dark:bg-slate-950', className)}><div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">{children}</div></section>
 }
 
 export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
@@ -14,9 +14,9 @@ export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string;
 }
 
 export function BentoGrid({ items }: { items: Array<{ title: string; body: string; href?: string; cta?: string; large?: boolean }> }) {
-  return <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map((item) => {
+  return <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map((item) => {
     const inner = <><h3 className="font-display text-xl font-medium text-slate-950 dark:text-white">{item.title}</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.body}</p>{item.href && <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 dark:text-sky-300">{item.cta ?? 'Learn more'} {item.href.startsWith('http') ? <span aria-label="external link" title="External link">↗</span> : <span aria-hidden="true">→</span>}</span>}</>;
-    const cls = clsx('rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/5 dark:border-slate-800 dark:bg-slate-900/70', item.large && 'sm:col-span-2 lg:row-span-2');
+    const cls = clsx('rounded-2xl border border-slate-200 bg-slate-50 p-5 transition sm:p-6 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/5 dark:border-slate-800 dark:bg-slate-900/70', item.large && 'sm:col-span-2 lg:row-span-2');
     return item.href ? <ScrollLink key={item.title} href={item.href} className={cls}>{inner}</ScrollLink> : <div key={item.title} className={cls}>{inner}</div>
   })}</div>
 }
@@ -27,7 +27,7 @@ export function DeploymentOptions() {
     ['Enterprise self-managed','Keep deployment control while working with the maintainers on architecture, operations and adoption.','Talk about enterprise','/contact/?intent=enterprise&from=enterprise-bottom'],
     ['Managed and Azure path','Follow the managed-cloud and Azure Marketplace path as it opens, with docs for the current preview state.','Register interest','/contact/?intent=azure_waitlist&from=pricing-bottom'],
   ] as const
-  return <div className="mt-10 grid gap-4 lg:grid-cols-3">{options.map(([title, body, cta, href]) => <div key={title} className="rounded-2xl border border-slate-200 p-6 dark:border-slate-800 dark:bg-slate-900/60"><h3 className="font-display text-xl font-medium text-slate-950 dark:text-white">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p><TrackedLink href={href} className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">{cta} →</TrackedLink></div>)}</div>
+  return <div className="mt-8 grid gap-4 lg:grid-cols-3">{options.map(([title, body, cta, href]) => <div key={title} className="rounded-2xl border border-slate-200 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/60"><h3 className="font-display text-xl font-medium text-slate-950 dark:text-white">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p><TrackedLink href={href} className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">{cta} →</TrackedLink></div>)}</div>
 }
 
 export function LeadPanel({ intent, title = 'Talk to the TerminusDB team', children }: { intent: string; title?: string; children?: ReactNode }) {

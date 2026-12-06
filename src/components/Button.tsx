@@ -17,7 +17,7 @@ const variantStyles = {
 const sizeStyles = {
   sm: 'py-2 px-4 text-sm',
   md: 'py-3 px-6 text-base',
-  lg: 'py-4 px-8 text-lg',
+  lg: 'whitespace-nowrap py-3 px-5 text-base sm:py-4 sm:px-8 sm:text-lg',
 }
 
 export type ButtonVariant = keyof typeof variantStyles
