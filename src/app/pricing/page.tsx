@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import { siteMetadata } from '@/lib/site-metadata'
 import { SiteSection, SectionHeading, DeploymentOptions, LeadPanel, SiteFaq } from '@/components/site/marketing'
 
-export const metadata: Metadata = { title: 'TerminusDB Pricing', description: 'Choose open-source self-hosting, enterprise self-managed support, or the managed and Azure path for TerminusDB.', alternates: { canonical: '/pricing/' } }
+export const metadata: Metadata = siteMetadata({ title: 'TerminusDB pricing — open source, enterprise and cloud options', description: 'Choose open-source self-hosting, enterprise self-managed support, or the managed and Azure path for TerminusDB.', path: '/pricing/' })
 const faq: Array<[string,string]> = [
   ['Is self-hosting free?','Yes. The open-source database can be self-hosted under its open-source license. Operational responsibility stays with your team.'],
   ['Is there a fixed enterprise price?','Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required. The first step is a technical conversation.'],
@@ -9,7 +10,7 @@ const faq: Array<[string,string]> = [
 ]
 export default function PricingPage() {
   return <>
-    <SiteSection className="border-t-0"><SectionHeading eyebrow="Pricing" title="Start open source. Pay when operational risk justifies it."><p>TerminusDB does not force every team into a managed service. Choose the operating model first, then decide whether maintainer support or a managed path is the rational purchase.</p></SectionHeading></SiteSection>
+    <SiteSection className="border-t-0"><SectionHeading as="h1" eyebrow="Pricing" title="Start open source. Pay when operational risk justifies it."><p>TerminusDB does not force every team into a managed service. Choose the operating model first, then decide whether maintainer support or a managed path is the rational purchase.</p></SectionHeading></SiteSection>
     <SiteSection><SectionHeading eyebrow="Options" title="Three ways to run TerminusDB"/><DeploymentOptions /></SiteSection>
     <SiteSection><SectionHeading eyebrow="Buying logic" title="When each path fits"/><div className="mt-8 grid gap-4 md:grid-cols-3">{[
       ['Self-host','Best when your team can operate the database, upgrades, backups and incident response independently.'],

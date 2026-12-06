@@ -4,16 +4,18 @@ import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { SiteSection, SectionHeading, BentoGrid, LeadPanel } from '@/components/site/marketing'
 import { TrackedLink } from '@/components/TrackedLink'
 
-export const metadata: Metadata = {
-  title: 'TerminusDB 12.1 Release',
+import { siteMetadata } from '@/lib/site-metadata'
+
+export const metadata: Metadata = siteMetadata({
+  title: 'TerminusDB 12.1 release — hybrid vector search and parallel writes',
   description: 'Follow the TerminusDB 12.1 release candidate: hybrid vector search, Rust server foundation, parallel-workload write improvements, subscriptions, MCP and release hardening.',
-  alternates: { canonical: '/releases/12-1/' },
-}
+  path: '/releases/12-1/',
+})
 
 export default function Release121Page() {
   return <>
     <SiteSection className="border-t-0">
-      <SectionHeading eyebrow="Release candidate" title="TerminusDB 12.1">
+      <SectionHeading as="h1" eyebrow="Release candidate" title="TerminusDB 12.1">
         <p>12.1 is the vector-search release. It also moves the web-server foundation to Rust, improves writes under parallel workloads, and adds subscriptions, MCP, dashboards and JSON Schema rendering.</p>
         <p className="mt-3">The release candidate is not yet generally available. Subscribe below to hear when the final release lands and when important release-candidate changes ship.</p>
       </SectionHeading>

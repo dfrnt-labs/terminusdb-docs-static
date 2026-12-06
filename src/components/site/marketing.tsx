@@ -9,8 +9,8 @@ export function SiteSection({ id, dark, children, className }: { id?: string; da
   return <section id={id} className={clsx('border-t border-slate-200 dark:border-slate-800', dark ? 'bg-slate-950 text-white' : 'bg-white dark:bg-slate-950', className)}><div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">{children}</div></section>
 }
 
-export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
-  return <div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">{eyebrow}</p><h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl dark:text-white">{title}</h2>{children && <div className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">{children}</div>}</div>
+export function SectionHeading({ eyebrow, title, as: Heading = 'h2', children }: { eyebrow?: string; title: string; as?: 'h1' | 'h2'; children?: ReactNode }) {
+  return <div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">{eyebrow}</p><Heading className="mt-2 font-display text-3xl font-medium tracking-tight text-slate-950 sm:text-4xl dark:text-white">{title}</Heading>{children && <div className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">{children}</div>}</div>
 }
 
 export function BentoGrid({ items }: { items: Array<{ title: string; body: string; href?: string; cta?: string; large?: boolean }> }) {

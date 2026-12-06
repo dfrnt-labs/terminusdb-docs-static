@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import { siteMetadata } from '@/lib/site-metadata'
 import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, LeadPanel, SiteFaq } from '@/components/site/marketing'
 
-export const metadata: Metadata = { title: 'TerminusDB Enterprise', description: 'Deploy TerminusDB for enterprise knowledge graphs with version control, auditability, deployment review and maintainer support.', alternates: { canonical: '/enterprise/' } }
+export const metadata: Metadata = siteMetadata({ title: 'Enterprise support and deployment — TerminusDB', description: 'Deploy TerminusDB for enterprise knowledge graphs with version control, auditability, deployment review and maintainer support.', path: '/enterprise/' })
 const faq: Array<[string,string]> = [
   ['Can TerminusDB stay in our infrastructure?','Yes. Enterprise conversations can center on self-managed deployment where your team keeps infrastructure control.'],
   ['What makes it enterprise relevant?','Auditability, immutable history, controlled collaboration, deployment flexibility, backup and observability documentation, and direct access to maintainers.'],
@@ -9,7 +10,7 @@ const faq: Array<[string,string]> = [
 ]
 export default function EnterprisePage() {
   return <>
-    <SiteSection className="border-t-0"><SectionHeading eyebrow="Enterprise" title="Versioned knowledge graphs for systems that must explain themselves"><p>Enterprise use cases need more than a graph query engine: controlled change, auditability, deployment discipline and a path to expert review.</p></SectionHeading></SiteSection>
+    <SiteSection className="border-t-0"><SectionHeading as="h1" eyebrow="Enterprise" title="Versioned knowledge graphs for systems that must explain themselves"><p>Enterprise use cases need more than a graph query engine: controlled change, auditability, deployment discipline and a path to expert review.</p></SectionHeading></SiteSection>
     <SiteSection dark><SectionHeading eyebrow="Fit" title="Why enterprises evaluate TerminusDB"/><BentoGrid items={[
       {title:'Immutable operational memory',body:'Commits preserve what changed and let teams inspect prior states instead of reconstructing history after the fact.',href:'/docs/audit-tutorial/'},
       {title:'Controlled collaboration',body:'Branching, diff, merge and rebase support review-oriented data workflows.',href:'/docs/change-request-workflows/'},

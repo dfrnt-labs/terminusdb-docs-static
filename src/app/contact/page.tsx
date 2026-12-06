@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
 
+import { siteMetadata } from '@/lib/site-metadata'
 import { LeadForm } from '@/components/LeadForm'
 import { DEFAULT_CONTACT_INTENT } from '@/lib/contact-form-config'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = siteMetadata({
   title: 'Contact — TerminusDB',
-  description:
-    'Talk to the TerminusDB team about graph and vector databases, enterprise support, and your project.',
-  alternates: {
-    canonical: '/contact/',
-  },
-}
+  description: 'Talk to the TerminusDB team about graph and vector databases, enterprise support, and your project.',
+  path: '/contact/',
+})
 
 export default function ContactPage() {
   return (

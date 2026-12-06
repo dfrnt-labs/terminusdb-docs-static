@@ -35,25 +35,26 @@ export const metadata: Metadata = {
   description:
     'TerminusDB is a Semantic Document Graph Database; model-based, in-memory and distributed RDF+JSON knowledge graph database with git-for-data collaboration',
   metadataBase: new URL('https://terminusdb.com'),
-  // Default share image. Next.js uses these only when a page sets no
-  // openGraph / twitter block of its own in its frontmatter.
+  // Default share card. Pages without their own openGraph images inherit
+  // this one; regenerate it with scripts/generate-og-image.mjs.
   openGraph: {
     siteName: 'TerminusDB',
-    type: 'article',
+    type: 'website',
     locale: 'en_US',
     images: [
       {
-        url: 'https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png',
+        url: 'https://terminusdb.com/images/og-terminusdb.jpg',
         width: 1200,
         height: 630,
-        alt: 'TerminusDB - Git-for-Data Graph Database',
+        type: 'image/jpeg',
+        alt: 'TerminusDB — the knowledge graph database with version control',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     images: [
-      'https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png',
+      'https://terminusdb.com/images/og-terminusdb.jpg',
     ],
   },
 }

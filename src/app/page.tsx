@@ -5,12 +5,13 @@ import { Hero } from '@/components/Hero'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, SiteFaq } from '@/components/site/marketing'
 import { TrackedLink } from '@/components/TrackedLink'
+import { siteMetadata } from '@/lib/site-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = siteMetadata({
   title: 'TerminusDB — Knowledge Graph Database with Version Control',
   description: 'Open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit.',
-  alternates: { canonical: '/' },
-}
+  path: '/',
+})
 
 const faqSchema: Array<[string, string]> = [
   ['Is TerminusDB open source?','Yes. The database core is open source and can be self-hosted. Commercial work focuses on enterprise deployment, support and managed paths.'],
@@ -24,7 +25,10 @@ const faq: Array<[string, ReactNode]> = [
 ]
 
 export default function HomePage() {
-  const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqSchema.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqSchema.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'TerminusDB', url: 'https://terminusdb.com/' },
+  ]
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <Hero />
