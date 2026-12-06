@@ -44,17 +44,17 @@ The full lists are in the [12.1 changelog](/docs/releases/12-1-changelog/) and [
 
 TerminusDB is open source under the Apache 2.0 license. The community version keeps getting releases and security patches. You can run it yourself for free with [Docker](/docs/install-terminusdb-as-a-docker-container/).
 
-For production, managed hosting and TerminusDB Enterprise are available through [TerminusDB Cloud](/docs/cloud/) and [Azure](/docs/deploy-on-azure/).
+For production, managed hosting and TerminusDB Enterprise, they are available through [TerminusDB Cloud](/docs/cloud/) and on [Azure](/docs/deploy-on-azure/).
 
 ## How Gettier uses TerminusDB
 
-Gettier builds a platform for finance teams, from record to report, where every number is traced to its source. TerminusDB is the open-source foundation under it.
+Gettier builds a business data modelling and reporting platform for finance, operations and other teams that need accurate data from record to report. Where numbers matter, and where they need to be traceable back to its source. The scalable enterprise version of TerminusDB is the foundation for our platform.
 
 Financial reporting needs the same things TerminusDB is built for:
 
-- **Every change is tracked.** You can see who changed a value, when, and in which commit.
-- **Data is checked before it counts.** The schema checks every document when it is written.
-- **History is kept.** You can go back to any earlier commit and compare it with today.
+- **Every change is tracked.** You can see who changed a value, when, and in which commit. And collaborate using branches and pull requests.
+- **Data is checked before it counts.** The business model (schema) checks every document before it is committed.
+- **History is kept.** You can go back to any earlier commit or point in time and compare your position of the enterprise with today.
 
 Learn more about [Gettier](https://gettier.ai) and try today.
 
