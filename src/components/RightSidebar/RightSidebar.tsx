@@ -102,7 +102,7 @@ export function RightSidebar({ tableOfContents, topContent, bottomContent }: Rig
   }
 
   return (
-    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-hidden xl:py-16 xl:pr-6">
+    <div className="hidden xl:sticky xl:top-[4rem] xl:-mr-6 xl:block xl:h-[calc(100vh-4rem)] xl:flex-none xl:overflow-hidden xl:border-l xl:border-slate-200 xl:py-16 xl:pr-6 xl:pl-6 dark:xl:border-slate-800">
       <div className="flex h-full w-60 flex-col">
         {/* Optional top content (e.g. RecentBlogPosts) */}
         {topContent && <div className="mb-6">{topContent}</div>}

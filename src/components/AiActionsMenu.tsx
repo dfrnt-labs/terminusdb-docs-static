@@ -51,7 +51,7 @@ export function AiActionsMenu({
   ] as const
 
   return (
-    <div ref={rootRef} className="relative flex-none">
+    <div ref={rootRef} className="relative inline-flex flex-none">
       <div className="flex h-8 overflow-hidden rounded-md border border-slate-200 bg-white text-sm font-medium text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
         <a
           href={promptUrl(pathname, 'chatgpt')}
