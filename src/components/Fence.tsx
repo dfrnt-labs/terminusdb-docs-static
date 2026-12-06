@@ -2,6 +2,7 @@
 
 import { Fragment, useState, useEffect, useCallback, useRef, useId } from "react"
 import { Highlight, themes, Prism } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCodeClass } from "@/components/CodeLines"
 // @ts-ignore - refractor doesn't have TypeScript definitions
 import bashLang from "refractor/lang/bash"
 import { TabBar } from "./RunnableFence/TabBar"
@@ -432,7 +433,7 @@ export function Fence({
           aria-labelledby={hasTabs ? `tab-${activeTab}-${instanceId}` : undefined}
         >
           {hasTabs && activeTab === "http" ? (
-            <div className="bg-slate-900">
+            <div className="bg-slate-950">
               <HttpView parsed={parsedCurl!} />
             </div>
           ) : (
@@ -442,18 +443,9 @@ export function Fence({
               theme={themes.vsDark}
             >
               {({ className, style, tokens, getTokenProps }) => (
-                <pre className={`${className} !m-0 !rounded-none !bg-slate-900 !text-xs !py-3 !px-4 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
-                  <code>
-                    {tokens.map((line, lineIndex) => (
-                      <Fragment key={lineIndex}>
-                        {line
-                          .filter((token) => !token.empty)
-                          .map((token, tokenIndex) => (
-                            <span key={tokenIndex} {...getTokenProps({ token })} />
-                          ))}
-                        {lineIndex < tokens.length - 1 && "\n"}
-                      </Fragment>
-                    ))}
+                <pre className={`${className} !m-0 !rounded-none !bg-slate-950 !text-xs overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
+                  <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
                   </code>
                 </pre>
               )}

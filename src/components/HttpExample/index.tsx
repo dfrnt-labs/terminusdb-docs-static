@@ -462,7 +462,7 @@ export function HttpExample({
               />
             )}
             {activeTab === "http" && (
-              <div className="bg-slate-900">
+              <div className="bg-slate-950">
                 <HttpView
                   method={method}
                   path={resolvedPath}

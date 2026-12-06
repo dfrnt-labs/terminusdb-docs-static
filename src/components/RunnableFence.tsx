@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect, useId, Fragment } from "react"
 import { Highlight, themes } from "prism-react-renderer"
+import { NumberedCodeLines, numberedCodeClass } from "@/components/CodeLines"
 import { Fence } from "./Fence"
 import { RunButton } from "./RunnableFence/RunButton"
 import { ExecutorShell } from "./RunnableFence/ExecutorShell"
@@ -728,24 +729,15 @@ function RunnableFenceInner({
                 theme={themes.vsDark}
               >
                 {({ className, style, tokens, getTokenProps }) => (
-                  <pre className={`${className} !m-0 !rounded-none !bg-slate-900 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
-                    <code>
-                      {tokens.map((line, lineIndex) => (
-                        <Fragment key={lineIndex}>
-                          {line
-                            .filter((token) => !token.empty)
-                            .map((token, tokenIndex) => (
-                              <span key={tokenIndex} {...getTokenProps({ token })} />
-                            ))}
-                          {lineIndex < tokens.length - 1 && "\n"}
-                        </Fragment>
-                      ))}
-                    </code>
+                  <pre className={`${className} !m-0 !rounded-none !bg-slate-950 overflow-x-auto overflow-y-visible sm:max-h-72 sm:overflow-y-auto`} style={style}>
+                    <code className={numberedCodeClass}>
+                    <NumberedCodeLines tokens={tokens} getTokenProps={getTokenProps} />
+                  </code>
                   </pre>
                 )}
               </Highlight>
             ) : (
-              <div className="bg-slate-900">
+              <div className="bg-slate-950">
                 <HttpView parsed={parsedCurl!} authHeader={authHeader} />
               </div>
             )}
