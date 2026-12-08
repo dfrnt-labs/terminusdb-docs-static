@@ -45,3 +45,33 @@ jobs:
           skip_api_build: true
           output_location: ''
           deployment_environment: ''
+
+      # Purge Cloudflare after each deploy. Old HTML can point to JS chunks
+      # that the new deploy removed, which shows "Application error".
+      # Needs repo secrets CLOUDFLARE_API_TOKEN (Zone > Cache Purge) and
+      # CLOUDFLARE_ZONE_ID (terminusdb.com). Skips with a warning if unset.
+      - name: Purge Cloudflare cache
+        if: success()
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ZONE" ]; then
+            echo "::warning::Cloudflare secrets not set, skipping cache purge"
+            exit 0
+          fi
+          purge() {
+            curl -sS -X POST \
+              "https://api.cloudflare.com/client/v4/zones/$CF_ZONE/purge_cache" \
+              -H "Authorization: Bearer $CF_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data "$1"
+          }
+          res=$(purge '{"hosts":["terminusdb.com","www.terminusdb.com"]}')
+          echo "$res"
+          if ! echo "$res" | grep -q '"success":true'; then
+            echo "Purge by host failed, purging everything"
+            res=$(purge '{"purge_everything":true}')
+            echo "$res"
+            echo "$res" | grep -q '"success":true' || exit 1
+          fi
