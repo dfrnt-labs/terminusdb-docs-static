@@ -9,7 +9,7 @@ import { siteMetadata } from '@/lib/site-metadata'
 
 export const metadata: Metadata = siteMetadata({
   title: 'TerminusDB — Knowledge Graph Database with Version Control',
-  description: 'Open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit.',
+  description: 'TerminusDB is the open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit.',
   path: '/',
 })
 
