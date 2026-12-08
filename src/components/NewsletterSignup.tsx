@@ -306,7 +306,18 @@ export function NewsletterSignup({
 
   const formEnabled = consented || consentUnlocked
 
-  if (state === 'loading' || state === 'hidden') return null
+  if (state === 'loading') return null
+
+  if (state === 'hidden') {
+    return (
+      <div className="mt-6 w-full border-t border-slate-200 pt-6 text-center">
+        <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+          It looks like you have already signed up — thank you! Release and
+          security news will land in your inbox.
+        </p>
+      </div>
+    )
+  }
 
   if (state === 'thanks') {
     return (
