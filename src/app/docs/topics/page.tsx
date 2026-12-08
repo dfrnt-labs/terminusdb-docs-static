@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 }
 
 export default function TopicsPage() {
-  redirect("/docs/topics/graph")
+  redirect("/docs/topics/list")
 }
