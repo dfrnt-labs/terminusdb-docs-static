@@ -13,7 +13,7 @@ nextjs:
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
-      canonical: https://medium.com/the-semantic-data-practitioner/build-advanced-collaborative-taxonomies-using-hypergraphs-f752403887db
+      canonical: https://terminusdb.com/docs/cookbook-taxonomy-inheritance/
 media: []
 ---
 
