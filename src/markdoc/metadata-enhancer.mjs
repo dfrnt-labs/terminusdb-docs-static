@@ -14,11 +14,34 @@ function getDefaultImage() {
   }
 }
 
-function enhanceOpenGraph(metadata, title, description, canonical) {
+function normalizeOgImages(images) {
+  const list = Array.isArray(images) ? images : [images]
+  return list.filter(Boolean).map((entry) =>
+    typeof entry === 'string'
+      ? { ...getDefaultImage(), url: entry }
+      : { ...getDefaultImage(), ...entry },
+  )
+}
+
+function enhanceOpenGraph(metadata, title, description, canonical, frontmatter) {
   if (metadata.openGraph) {
-    return false
+    // Partial blocks still need normalization: bare-string images carry no
+    // dimensions or alt text, and LinkedIn reads author/publish date only
+    // from the article-specific properties.
+    metadata.openGraph.images = normalizeOgImages(
+      metadata.openGraph.images || [DEFAULT_OG_IMAGE],
+    )
+    metadata.openGraph.url = metadata.openGraph.url || canonical
+    metadata.openGraph.siteName = metadata.openGraph.siteName || SITE_NAME
+    if ((metadata.openGraph.type || 'article') === 'article') {
+      metadata.openGraph.authors =
+        metadata.openGraph.authors || [frontmatter.author || `${SITE_NAME} team`]
+      const publishedTime = metadata.openGraph.publishedTime || frontmatter.date
+      if (publishedTime) metadata.openGraph.publishedTime = publishedTime
+    }
+    return true
   }
-  
+
   metadata.openGraph = {
     title,
     description,
@@ -27,6 +50,8 @@ function enhanceOpenGraph(metadata, title, description, canonical) {
     images: [getDefaultImage()],
     locale: 'en_US',
     type: 'article',
+    authors: [frontmatter.author || `${SITE_NAME} team`],
+    ...(frontmatter.date ? { publishedTime: frontmatter.date } : {}),
   }
   return true
 }
@@ -41,6 +66,7 @@ function enhanceTwitterCard(metadata, title, description) {
     title,
     description,
     images: [DEFAULT_OG_IMAGE],
+    site: '@terminusdb',
   }
   return true
 }
@@ -81,7 +107,7 @@ function enhanceFrontmatter(content, filePath) {
   const description = metadata.description || 'TerminusDB is the Semantic Document Graph Database; a model-based, in-memory, and distributed RDF and JSON graph database with git-for-data collaboration'
   const canonical = metadata.alternates?.canonical || SITE_URL
 
-  const ogModified = enhanceOpenGraph(metadata, title, description, canonical)
+  const ogModified = enhanceOpenGraph(metadata, title, description, canonical, frontmatter)
   const twitterModified = enhanceTwitterCard(metadata, title, description)
 
   if (!ogModified && !twitterModified && !robotsModified) {
