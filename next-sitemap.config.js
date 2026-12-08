@@ -59,6 +59,25 @@ function loadDraftSlugs() {
 const draftSlugs = loadDraftSlugs()
 
 /**
+ * Collect redirect sources from next.config.mjs. A URL that redirects
+ * should not be in the sitemap; only its destination should.
+ */
+function loadRedirectSlugs() {
+  const slugs = new Set()
+  try {
+    const cfg = fs.readFileSync(path.join(__dirname, 'next.config.mjs'), 'utf8')
+    for (const m of cfg.matchAll(/source:\s*'([^']+)'/g)) {
+      slugs.add(m[1].replace(/^\/+|\/+$/g, ''))
+    }
+  } catch {
+    // No next.config.mjs — nothing to exclude.
+  }
+  return slugs
+}
+
+const redirectSlugs = loadRedirectSlugs()
+
+/**
  * Convert a sitemap absolute URL to a route slug compatible with the
  * gitDates index. Examples:
  *   https://terminusdb.com/                  → ""
@@ -155,11 +174,16 @@ module.exports = {
 
     // Defensive: also skip topics paths in case the exclude glob misses
     // trailing-slash variants.
-    if (slug === 'contact/thanks') {
+    if (slug === 'contact/thanks' || slug === '404') {
       return null
     }
 
     if (slug === 'docs/topics' || slug.startsWith('docs/topics/')) {
+      return null
+    }
+
+    // Redirect sources never appear in the sitemap.
+    if (redirectSlugs.has(slug)) {
       return null
     }
 

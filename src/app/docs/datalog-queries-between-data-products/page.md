@@ -10,7 +10,7 @@ nextjs:
     description: Learn how to use datalog with knowledge graphs in data products to encode data in a way that resembles the real world, and easily query and manipulate it.
     keywords: terminusdb, datalog, queries between data products, query, terminusdb query, woql
     alternates:
-      canonical: https://medium.com/the-semantic-data-practitioner/datalog-with-knowledge-graphs-as-data-products-in-terminusdb-3239c800bb98
+      canonical: https://terminusdb.com/docs/datalog-queries-between-data-products/
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 media: []
