@@ -1,15 +1,5 @@
 [
   {
-    "title": "Intervals That Remember How You Spelled Them",
-    "href": "/blog/2026-11-05-intervals-and-durations",
-    "date": "2026-11-05"
-  },
-  {
-    "title": "Live Commit Streams: Watching the Graph Change in Real Time",
-    "href": "/blog/2026-01-20-live-commit-streams",
-    "date": "2026-07-09"
-  },
-  {
     "title": "TerminusDB 12: Precision, JSON Freedom, and a New Chapter",
     "href": "/blog/2025-12-08-terminusdb-12-release",
     "date": "2025-12-08"
@@ -33,5 +23,15 @@
     "title": "Syntax Directed Query: Using TypeScript with GraphQL and TerminusDB",
     "href": "/blog/syntax-directed-query-using-typescript-with-graphql-and-terminusdb",
     "date": "2023-10-27"
+  },
+  {
+    "title": "Type-tagging strings in Rust",
+    "href": "/blog/type-tagging-strings-in-rust",
+    "date": "2023-10-27"
+  },
+  {
+    "title": "Knowledge Graph Management for the Masses",
+    "href": "/blog/knowledge-graph-management",
+    "date": "2023-07-24"
   }
 ]

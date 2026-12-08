@@ -2,7 +2,6 @@ import { GitHubEditButton } from '@/components/GitHubEditButton'
 import { GitHubIssueButton } from '@/components/GitHubIssueButton'
 import { AiActionsMenu } from '@/components/AiActionsMenu'
 import { PageFeedback } from '@/components/PageFeedback'
-import { NewsletterSignup } from '@/components/NewsletterSignup'
 
 export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRawMarkdown?: boolean; compact?: boolean }) {
   if (compact) {
@@ -34,7 +33,6 @@ export function DocsActions({ hasRawMarkdown = true, compact = false }: { hasRaw
           <GitHubIssueButton />
         </div>
       </div>
-      <NewsletterSignup />
     </footer>
   )
 }

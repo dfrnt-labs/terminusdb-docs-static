@@ -12,6 +12,7 @@ import { RecentBlogPosts } from '@/components/RecentBlogPosts'
 import { RightSidebar } from '@/components/RightSidebar'
 import { SimilarDocs } from '@/components/SimilarDocs'
 import { DocsActions } from '@/components/DocsActions'
+import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { TableCellCopy } from '@/components/TableCellCopy'
 import {
   FAQ_HEADING,
@@ -144,6 +145,7 @@ export function DocsLayout({
         <div className="mt-12 flex flex-col gap-8 border-t border-slate-200 pt-8 xl:hidden dark:border-slate-800">
           <DocsActions hasRawMarkdown={hasRawMarkdown} />
         </div>
+        <NewsletterSignup />
         <PrevNextLinks />
         <SimilarDocs />
       </main>
