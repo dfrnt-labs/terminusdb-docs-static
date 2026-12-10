@@ -15,6 +15,7 @@ import {
   loadSalesIq,
   parseConsent,
   setConsent,
+  trackConsentEvent,
 } from "./consent.ts"
 
 describe("parseConsent", () => {
@@ -34,6 +35,27 @@ describe("parseConsent", () => {
     assert.equal(parseConsent("[]"), null)
     assert.equal(parseConsent(JSON.stringify({ analytics: "yes", v: CONSENT_VERSION, at: "x" })), null)
     assert.equal(parseConsent(JSON.stringify({ analytics: true, v: 0, at: "x" })), null)
+  })
+})
+
+describe("trackConsentEvent", () => {
+  it("sends consent decisions as non-interactive Plausible events", () => {
+    const calls = []
+    globalThis.window = {
+      plausible: (...args) => calls.push(args),
+    }
+
+    try {
+      trackConsentEvent("consent_given")
+      trackConsentEvent("consent_declined")
+
+      assert.deepEqual(calls, [
+        ["consent_given", { interactive: false }],
+        ["consent_declined", { interactive: false }],
+      ])
+    } finally {
+      delete globalThis.window
+    }
   })
 })
 

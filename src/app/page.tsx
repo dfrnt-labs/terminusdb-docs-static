@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { buttonClass } from '@/components/Button'
 import { Hero } from '@/components/Hero'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, SiteFaq } from '@/components/site/marketing'
@@ -41,7 +42,7 @@ export default function HomePage() {
         { title: 'Explicit rebase conflict resolution', body: 'Choose error, ours, theirs or merge behavior, including per-document selections through the API and CLI.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc6', cta: 'Read the mirrored release notes', large: true },
         { title: 'Branch, diff and merge', body: 'Git-like workflows apply to graph and document data, with visible history instead of destructive overwrite.', href: '/docs/graph-database-with-git-like-version-control/' },
         { title: 'Graph, documents and vectors', body: 'Model relationships, store documents and index embeddings in one commit-oriented database.', href: '/product/', large: true },
-        { title: 'Hybrid search per commit', body: 'Vectorlink indexing follows branch state, with release-candidate hardening for retries, disconnects and startup delays.', href: '/docs/versioned-search-history/' },
+        { title: 'Hybrid search per commit', body: 'Vectorlink indexing follows branch state, with release-candidate hardening for retries, disconnects and startup delays.', href: '/vector-search/', cta: 'Explore vector search', secondaryHref: '/docs/versioned-search-history/', secondaryCta: 'Read versioned search history' },
         { title: 'Time travel and audit', body: 'Read prior commits and explain how state emerged rather than reconstructing history from logs.', href: '/docs/graph-database-with-time-travel-queries/' },
         { title: 'Open source and self-hosted', body: 'Run locally or in production infrastructure you control, then involve the maintainers when operational risk justifies it.', href: '/pricing/' },
       ]} />
@@ -53,7 +54,7 @@ export default function HomePage() {
       <BentoGrid items={[
         { title:'AI agents and GraphRAG', body:'Ground agents in versioned entities, relationships and provenance instead of disconnected chunks.', href:'/docs/knowledge-graph-for-ai-agents/' },
         { title:'Regulated reference data', body:'Track who changed controlled vocabularies and reference models, when, and through which branch.', href:'/docs/ontology-versioning/' },
-        { title:'Digital Product Passport', body:'Version product identifiers, materials, relationships and evidence across a supply chain without pretending compliance is automatic.', href:'/contact/?intent=product&from=home-hero' },
+        { title:'Digital Product Passport', body:'Version product identifiers, materials, relationships and evidence across a supply chain without pretending compliance is automatic.', href:'/contact/?intent=product&from=home-usecase-dpp', event:'contact_cta', eventProps:{ placement:'home-usecase-dpp', intent:'product' } },
         { title:'Research and human history', body:'Preserve provenance and competing interpretations in a queryable knowledge graph.', href:'/blog/human-history-knowledge-graph/' },
       ]} />
     </SiteSection>
@@ -69,14 +70,14 @@ export default function HomePage() {
         ['Strong schema when you need it','Add types, cardinality, relationships and RDF-based knowledge-graph semantics when the model needs the full database strength.'],
       ].map(([title,body]) => <div key={title} className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800 dark:bg-slate-900/60"><h3 className="font-semibold text-slate-950 dark:text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p></div>)}</div>
       <div className="mt-8 overflow-x-auto rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
-      <TrackedLink id="btn-home-quickstart-docs" href="/docs/quickstart-example/" className="mt-5 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Open the full quickstart →</TrackedLink>
+      <div className="mt-5 flex flex-col gap-2 text-sm"><TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="inline-block font-semibold text-sky-600 dark:text-sky-300">Open the quickstart →</TrackedLink><TrackedLink href="/docs/quickstart-example/" className="inline-block text-slate-600 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300">Open the longer example →</TrackedLink></div>
     </SiteSection>
     <SiteSection>
       <SectionHeading eyebrow="Origin" title="Maintained by the Gettier team, built together with the team behind Seshat."><p>TerminusDB grew out of serious research and operational knowledge-graph work. Gettier continues that maintainer tradition with a focus on decisions you can defend: traceable models, deterministic answers and governed record-to-report workflows.</p></SectionHeading>
       <TrackedLink href="https://gettier.ai/?utm_source=terminusdb" className="mt-6 inline-block text-sm font-semibold text-sky-600 dark:text-sky-300">Learn about Gettier</TrackedLink>
     </SiteSection>
     <SiteSection><SectionHeading eyebrow="FAQ" title="Common questions" /><SiteFaq items={faq} /></SiteSection>
-    <SiteSection id="community"><SectionHeading eyebrow="Community" title="Open source from the start"><p>Follow development, read the docs, and hear when 12.1 reaches final release.</p></SectionHeading><div className="mt-8 max-w-xl"><NewsletterSignup /></div></SiteSection>
+    <SiteSection id="community"><SectionHeading eyebrow="Community" title="Open source from the start"><p>Follow development, read the docs, and hear when 12.1 reaches final release.</p></SectionHeading><div className="mt-8 flex max-w-4xl flex-col gap-5 sm:flex-row sm:items-start"><TrackedLink id="btn-home-opensource-star-github" href="https://github.com/terminusdb/terminusdb" className={buttonClass('secondary-outline', 'sm', 'inline-flex items-center justify-center')}>Star on GitHub</TrackedLink><div className="w-full max-w-xl flex-1"><NewsletterSignup /></div></div></SiteSection>
     <SiteSection dark><div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="font-display text-3xl font-medium">Build with history. Buy with clarity.</h2><p className="mt-2 text-slate-300">Start locally, or talk to the maintainers about enterprise deployment.</p></div><div className="flex gap-3"><TrackedLink id="btn-home-closing-quickstart" href="/docs/get-started/" className="inline-flex items-center rounded-xl border border-white/35 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10">Quickstart</TrackedLink><TrackedLink id="btn-home-closing-contact" href="/contact/?intent=enterprise&from=home-closing" className="inline-flex items-center rounded-xl bg-sky-300 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-200">Talk to us</TrackedLink></div></div></SiteSection>
   </>
 }

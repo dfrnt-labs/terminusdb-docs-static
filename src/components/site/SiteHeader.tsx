@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
+import { Github } from 'lucide-react'
 
 import { Logo } from '@/components/Logo'
 import { ScrollLink } from '@/components/ScrollLink'
@@ -34,6 +35,9 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-3">
           <Search />
           <ThemeSelector className="relative z-10 hidden sm:block" />
+          <TrackedLink id="btn-sitewide-header-github" href="https://github.com/terminusdb/terminusdb" aria-label="TerminusDB on GitHub" className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300">
+            <Github aria-hidden="true" className="h-5 w-5" />
+          </TrackedLink>
           <TrackedLink href="/contact/?intent=enterprise&from=site-header" event="contact_cta" eventProps={{ placement: 'site-header', intent: 'enterprise' }} className="hidden h-10 items-center whitespace-nowrap rounded-lg bg-sky-300 px-4 text-sm font-semibold text-slate-900 transition hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500 sm:inline-flex">Talk to us</TrackedLink>
           <button type="button" aria-expanded={open} aria-controls="site-mobile-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 md:hidden dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" className="h-5 w-5 stroke-current">

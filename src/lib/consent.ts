@@ -69,11 +69,17 @@ export function setConsent(analytics: boolean): Consent {
   return consent
 }
 
+/** Sends a consent decision without counting it as engagement in Plausible. */
+export function trackConsentEvent(name: 'consent_given' | 'consent_declined') {
+  if (typeof window === 'undefined') return
+  const plausible = (window as unknown as Record<string, unknown>).plausible
+  if (typeof plausible === 'function') plausible(name, { interactive: false })
+}
+
 /** Accepts analytics consent and starts the consent-gated analytics. */
 export function acceptAnalyticsConsent(): Consent {
   const consent = setConsent(true)
-  const plausible = (window as unknown as Record<string, unknown>).plausible
-  if (typeof plausible === 'function') plausible('consent_given')
+  trackConsentEvent('consent_given')
   loadConsentScripts()
   return consent
 }

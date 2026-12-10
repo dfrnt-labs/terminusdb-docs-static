@@ -8,10 +8,19 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
 
-import { trackEvent } from './analytics.ts'
+import { eventForHref, trackEvent } from './analytics.ts'
 
 afterEach(() => {
   delete globalThis.window
+})
+
+describe('eventForHref', () => {
+  it('maps TerminusDB GitHub links to github_click', () => {
+    assert.equal(
+      eventForHref('https://github.com/terminusdb/terminusdb'),
+      'github_click',
+    )
+  })
 })
 
 describe('trackEvent', () => {

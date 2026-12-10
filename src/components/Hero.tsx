@@ -85,6 +85,7 @@ export function Hero() {
               </p>
               <div className="mt-8 flex gap-4 md:justify-center lg:justify-start">
                 <Button
+                  id="btn-home-hero-get-started"
                   href="#quickstart"
                   variant="primary-inverted"
                   size="lg"
@@ -92,7 +93,8 @@ export function Hero() {
                   Get started
                 </Button>
                 <TrackedLink
-                  href="/contact/?from=hero"
+                  id="btn-home-hero-talk-to-us"
+                  href="/contact/?from=hero&intent=enterprise"
                   event="contact_cta"
                   eventProps={{ placement: 'hero', intent: 'enterprise' }}
                   className={buttonClass('outline-on-dark', 'lg', 'inline-flex items-center')}
