@@ -22,6 +22,7 @@ const footerLinks = {
     { title: 'Documents & Schema', href: '/docs/documents-explanation' },
     { title: 'Version Control', href: '/docs/use-the-collaboration-features' },
     { title: 'Datalog & WOQL', href: '/docs/woql-explanation' },
+    { title: 'Vector Search', href: '/vector-search/' },
   ],
   reference: [
     { title: 'JavaScript API', href: '/docs/javascript/' },
@@ -173,12 +174,13 @@ export function Footer() {
 
             {/* Social & External Links */}
             <div className="flex items-center gap-6">
-              <a
+              <TrackedLink
+                id="btn-sitewide-footer-github"
                 href="https://github.com/terminusdb/terminusdb"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                aria-label="GitHub"
+                aria-label="TerminusDB on GitHub"
               >
                 <svg
                   className="h-6 w-6"
@@ -192,7 +194,7 @@ export function Footer() {
                     clipRule="evenodd"
                   />
                 </svg>
-              </a>
+              </TrackedLink>
               <TrackedLink
                 href="https://discord.gg/GZ5gaCmBHc"
                 target="_blank"

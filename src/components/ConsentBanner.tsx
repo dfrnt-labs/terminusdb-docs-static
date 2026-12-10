@@ -11,6 +11,7 @@ import {
   loadConsentScripts,
   openConsentSettings,
   setConsent,
+  trackConsentEvent,
 } from '@/lib/consent'
 
 const PRIVACY_URL = 'https://gettier.ai/privacy'
@@ -71,8 +72,7 @@ export function ConsentBanner() {
       acceptAnalyticsConsent()
     } else {
       setConsent(false)
-      const plausible = (window as unknown as Record<string, unknown>).plausible
-      if (typeof plausible === 'function') plausible('consent_declined')
+      trackConsentEvent('consent_declined')
     }
     setOpen(false)
     returnFocusRef.current?.focus()
