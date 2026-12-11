@@ -9,7 +9,7 @@ title: Install on Kubernetes
 nextjs:
   metadata:
     title: Install on Kubernetes
-    description: Install TerminusDB on a Kubernetes cluster
+    description: "Deploy TerminusDB on Kubernetes with kubectl: a minimal deployment with persistent storage and a service, for minikube or any cluster."
     keywords: terminusdb, getting started, install, install on kubernetes, kubernetes, setup
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg

@@ -6,9 +6,9 @@ tags:
 title: Immutable Database Explained
 nextjs:
   metadata:
-    title: "Immutable Database: What It Is and How It Works"
-    description: "Immutable database explained: what it is, how it keeps every change without overwriting data, what you get from it — audit, time travel, branches — and how it compares to logs and history tables."
-    keywords: immutable database, immutable databases, immutable db, append-only database, immutable storage, database audit trail, layers, json-ld
+    title: "Immutable Database: How It Works and When to Use It"
+    description: "An immutable database never overwrites data. It keeps every change for audit and time travel. How it works, vs logs and history tables, with an example."
+    keywords: immutable database, immutable databases, immutable db, immutable data, append-only database, immutable storage, database audit trail, layers, json-ld
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
