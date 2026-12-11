@@ -31,7 +31,7 @@ export default function Release121Page() {
         { title: 'Rust server foundation', body: 'The new foundation improves concurrency and enables the live-query work behind subscriptions.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc1', cta: 'Read rc1 notes' },
         { title: 'GraphQL subscriptions', body: 'Server-sent events let applications follow document changes without polling.', href: '/docs/graphql-subscriptions/', cta: 'Read the subscriptions guide' },
         { title: 'Local MCP server', body: 'Agents can inspect and operate a local TerminusDB through the Model Context Protocol.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc1', cta: 'Read the MCP notes' },
-        { title: 'Admin and data dashboards', body: 'New `/app/admin` and `/app/data` surfaces make local operation and indexing visible.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc1', cta: 'Read the dashboard notes' },
+        { title: 'Built-in dashboard is back', body: 'A new `/dashboard`, plus `/app/admin` for the Admin Console and `/app/data` for indexing, data processing and the data modeller. On by default.', href: '/docs/releases/12-1-changelog/#v12-1-0-rc1', cta: 'Read the dashboard notes' },
         { title: 'Release hardening', body: 'Later candidates strengthen migration, raw JSON reads, atomic commit readiness, rebase conflicts, indexing and document streams.', href: '/docs/releases/12-1-changelog/', cta: 'Read the full changelog', large: true },
       ]} />
     </SiteSection>
