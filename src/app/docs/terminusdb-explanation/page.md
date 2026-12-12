@@ -56,7 +56,7 @@ You interact with TerminusDB through:
 - **GraphQL** — standard GraphQL queries auto-generated from your schema
 - **Client libraries** — official TypeScript/JavaScript and Python clients, plus community-contributed Rust and Elixir clients
 
-## How TerminusDB compares to alternatives
+## TerminusDB vs PostgreSQL, MongoDB, Neo4j, Git and RDF stores
 
 ### vs PostgreSQL
 
@@ -74,6 +74,8 @@ Both store JSON documents. TerminusDB adds:
 - **Reasoning and inference** — WOQL supports Datalog-style reasoning: rules and constraints can be applied across the graph, and the query engine can infer new facts from existing data. This enables knowledge graph applications, ontology-based classification, and constraint checking that go beyond document retrieval.
 
 MongoDB offers horizontal sharding, a larger ecosystem, more flexible (schemaless) operation, and operational tooling at scale. Choose TerminusDB when schema rigour, audit trails, data lineage, and collaboration workflows matter more than raw horizontal scale. The [Enterprise Edition](/docs/enterprise) adds further performance and compliance capabilities.
+
+For the full comparison, see [TerminusDB vs MongoDB](/docs/terminusdb-vs-mongodb/).
 
 ### vs Git / Git LFS
 
@@ -93,6 +95,8 @@ Both are graph databases. The key differences:
 - **Audit trail** — TerminusDB's commit log provides a tamper-evident audit trail by construction. Neo4j requires external tooling for change tracking.
 
 Choose TerminusDB when you need versioned graph data, audit trails, schema rigour, or HTTP-native integration. Choose Neo4j when you need a mature property graph ecosystem, advanced graph algorithms (GDS library), or Cypher's expressive pattern matching.
+
+For the full comparison, see [TerminusDB vs Neo4j](/docs/terminusdb-vs-neo4j/).
 
 ### vs Traditional RDF Triple Stores
 
