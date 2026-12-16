@@ -23,8 +23,8 @@ media:
 
 This page documents the TerminusDB Cloud cloud dashboard — the web interface for managing teams, projects, schemas, and data. Use it to model schemas visually, curate content, and administer access without writing code.
 
-{% callout type="warning" title="Built-in Dashboard Discontinued" %}
-As of TerminusDB v11.2, the built-in dashboard component has been discontinued. This page documents the cloud dashboard interface. For information about the discontinued built-in dashboard, see the [Dashboard Status page](/docs/dashboard/).
+{% callout type="note" title="Looking for the built-in dashboard?" %}
+This page documents the TerminusDB Cloud dashboard. TerminusDB 12.1 also ships a built-in dashboard again, on by default: `/dashboard`, the Admin Console at `/app/admin`, and indexing, data processing and the data modeller at `/app/data`. See [TerminusDB Built-in Dashboard](/docs/dashboard/).
 {% /callout %}
 
 ## Overview

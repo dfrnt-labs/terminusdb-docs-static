@@ -1090,7 +1090,7 @@ export const navigation: Navigation[] = [
             href: '/docs/writing-plugins',
           },
           {
-            title: 'Dashboard Component',
+            title: 'Built-in Dashboard',
             href: '/docs/dashboard',
           },
         ],

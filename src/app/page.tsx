@@ -35,7 +35,7 @@ export default function HomePage() {
     <Hero />
     <SiteSection>
       <SectionHeading eyebrow="TerminusDB 12.1 RC" title="Versioned operational knowledge, now even harder to break">
-        <p>12.1 is a platform release: hybrid vector search arrives, parallel workloads writing to the same data product get up to a 20× performance boost, and the web-server foundation moves to Rust.</p><p className="mt-3">The release candidate also adds new functionality such as GraphQL subscriptions, pub/sub capabilities, a local MCP server, new admin/data and modeller dashboards, and adds endpoints to render schema as JSON Schema.</p>
+        <p>12.1 is a platform release: hybrid vector search arrives, parallel workloads writing to the same data product get up to a 20× performance boost, and the web-server foundation moves to Rust.</p><p className="mt-3">The release candidate also adds new functionality such as GraphQL subscriptions, pub/sub capabilities, a local MCP server, new admin and data dashboards with a built-in data modeller, and adds endpoints to render schema as JSON Schema.</p>
         <p className="mt-3">On the correctness side, we’re making schema migration fully supported, raw verbatim JSON (without IDs by default), ACID properties verification (committed Alice/Jepsen tests), explicit rebase conflict resolution and more responsive document streams, support for dates and duration in Planck timescale resolution (10^-44 seconds) from the start to end of the universe with high resolution ISO 8601 support.</p>
       </SectionHeading>
       <BentoGrid items={[

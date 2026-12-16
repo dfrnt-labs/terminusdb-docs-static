@@ -7,7 +7,7 @@ title: How to Use the Admin Console
 nextjs:
   metadata:
     title: How to Use the Admin Console — TerminusDB Administration Guide
-    description: Step-by-step guide to managing teams, users, branches, grants, and data products using the TerminusDB Admin Console (TDB Admin) that ships with TerminusDB Community v12.0.6+.
+    description: Step-by-step guide to managing teams, users, branches, grants, and data products using the TerminusDB Admin Console (TDB Admin) at /app/admin, built into TerminusDB 12.1.
     keywords: terminusdb admin console, tdb admin, manage teams, manage users, grants permissions, data products, branch management, terminusdb gui
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
@@ -33,14 +33,14 @@ By the end of this guide, you will know how to sign in to the Admin Console and 
 The Admin Console (TDB Admin) is a web-based administration interface bundled with TerminusDB Community Edition. It provides a graphical way to manage your TerminusDB instance: organise users into teams, control access with role-based grants, create and manage data products (databases), and work with branches.
 
 {% callout type="warning" title="Prerequisites" %}
-- **TerminusDB Community v12.0.6 or later** — the Admin Console ships by default with this version. If you are running an earlier version, [upgrade your installation](/docs/install-terminusdb-as-a-docker-container/).
-- The Admin Console is available at your TerminusDB host on the `/dashboard/` path (e.g. `http://localhost:6363/dashboard/`).
+- **TerminusDB 12.1 or later** — the Admin Console ships with the server and is on by default. If you are running an earlier version, [upgrade your installation](/docs/install-terminusdb-as-a-docker-container/).
+- The Admin Console is available at your TerminusDB host on the `/app/admin` path (e.g. `http://localhost:6363/app/admin`). The new dashboard is at `/dashboard`. See [TerminusDB Built-in Dashboard](/docs/dashboard/).
 - You need the `admin` username and the password you set when starting TerminusDB.
 {% /callout %}
 
 ## Sign in
 
-1. Open your browser and navigate to the Admin Console URL — by default, `http://localhost:6363/dashboard/`.
+1. Open your browser and navigate to the Admin Console URL — by default, `http://localhost:6363/app/admin`.
 2. Enter your **Username** (typically `admin` for the initial setup).
 3. Enter your **Password** (the password configured when you started TerminusDB).
 4. Click **Sign in**.
