@@ -3,59 +3,66 @@ tags:
   - explanation
   - documents
   - beginner
-title: ACID Transactions Explanation
+title: ACID Transactions Explained
 nextjs:
   metadata:
-    title: ACID Transactions Explanation
-    description: "An explanation about ACID Transactions and how TerminusDB ensures ACID compliance, Atomicity, Consistency, Isolation, and Durability"
-    keywords: ACID transactions, immutable database, knowledge graph, database, RDF, consistency, atomic commits
+    title: "ACID Transactions Explained: Atomicity, Consistency, Isolation, Durability"
+    description: "What are ACID transactions? Learn what atomicity, consistency, isolation and durability mean, with simple examples, and why ACID matters in a graph database."
+    keywords: ACID transactions, what is ACID, ACID transaction, atomicity, consistency, isolation, durability, graph database, atomic commits
     alternates:
       canonical: https://terminusdb.com/docs/acid-transactions-explanation
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
 ---
 
-TerminusDB is a fully **ACID-compliant** immutable database — every write is an atomic commit, schema validation ensures consistency, snapshot isolation prevents dirty reads, and the append-only delta layer guarantees durability. This page explains how each ACID property works in TerminusDB.
+ACID transactions are database transactions that have four properties: [Atomicity](#atomicity), [Consistency](#consistency), [Isolation](#isolation) and [Durability](#durability). Together, these properties make sure that a change is saved completely or not at all, that data follows its rules, that users do not see each other's half-done work, and that saved data stays saved.
 
-## What is ACID?
+Many applications need these properties. This page explains each property with a short example. It then looks at why ACID matters in a graph database.
 
-ACID ([Atomicity](#atomicity), [Consistency](#consistency), [Isolation](#isolation), [Durability](#durability)) are properties of database transactions that are generally considered desirable for many applications.
+## Atomicity
 
-### Atomicity
+Atomicity is an all-or-nothing approach to database transactions. If a transaction starts but does not complete, then all changes made by that transaction are undone. Any affected data stays unchanged. The database returns to the state it was in before the transaction started. This way, the database is not left in an inconsistent or partially changed state.
 
-Atomicity is an all-or-nothing approach to database transactions. If a transaction starts but does not complete, then all data manipulation or modification operations carried out by that transaction are undone, and any affected data or objects remain unchanged. The database is returned to the state it was in before the transaction started. Atomicity, or atomic transactions, guarantee the consistency and integrity of data and objects, ensuring the database is not left in an inconsistent or partially changed state.
+**Example:** You move 100 from account A to account B. The transaction takes 100 from A and adds 100 to B. If the second step fails, the first step is undone too. The money does not disappear.
 
-#### Atomicity and immutability
+## Consistency
 
-TerminusDB combines atomicity with [immutability](/docs/immutability-explanation/) to provide atomic transactions.
+Consistency means that a transaction takes the database from one valid state to another valid state. The data must follow the rules that the database defines, such as a schema or constraints. If a transaction breaks a rule, the database does not complete it. Consistency can have multiple forms and can be interpreted in different ways.
 
-### Consistency
+**Example:** A schema says that every product must have a price. A transaction tries to add a product without a price. The database rejects the transaction, so no product without a price is stored.
 
-Consistency has multiple forms and can be interpreted in different ways. TerminusDB implements two forms of consistency - full and partial consistency.
+## Isolation
 
-#### Full consistency
+The isolation property gives a user the impression of being the sole user of a database. Transactions that run at the same time do not see each other's unfinished changes, and they do not conflict in unexpected ways.
 
-Where a schema exists for a TerminusDB database, a transaction will not be completed unless all schema conditions are satisfied. The consistency of the schema is maintained under all conditions.
+**Example:** One user updates a customer record. At the same time, another user reads the same record. The reader sees the record either before or after the update, but never a half-updated version.
 
-#### Partial consistency
+## Durability
 
-When rebasing, transactions that complete under certain **read-conditions** can be _replayed_ by reordering their commits. Schema consistency is maintained but not under all conditions.
+Durability means that when a transaction is complete, its changes stay saved. A crash, a power cut or a restart after the commit does not remove them.
 
-### Isolation
+**Example:** You save an order and the database confirms the commit. One second later, the server loses power. When the server starts again, the order is still there.
 
-The isolation property gives a user the impression of being the sole user of a database. The user experiences no currency or conflicts with other users of the database.
+## ACID in a graph database
 
-#### Read isolation
+In a graph database, one change often touches many things at once. For example, adding a person can mean adding one node, several properties and many edges to other nodes. If only part of that change is saved, the graph can have edges that point to nothing, or nodes that are missing links they should have.
 
-TerminusDB uses inherent database [immutability](/docs/immutability-explanation/) to ensure each read query exists at a given layer providing each user with an isolated snapshot of the database.
+ACID helps here:
 
-#### Write isolation
+- **Atomicity** makes sure that all the nodes and edges of one change are saved together, or none of them are.
+- **Consistency** makes sure that the linked data still follows the schema after the change.
+- **Isolation** makes sure that a reader who walks across many linked nodes sees one stable version of the graph, not a mix of old and new data.
+- **Durability** makes sure that a saved change to the graph stays saved.
 
-Similar to read isolation, completing write transactions ensures isolation with optimistic concurrency, simply restarting any transactions failing mid-run.
+These points matter more as more users, applications or agents write to the same graph at the same time.
 
-### Durability
+## How TerminusDB handles ACID
 
-TerminusDB is durable. Transactions failing mid-run do not corrupt data. Data is protected from external sources of potential corruption such as operating system bugs. In the unlikely event of a partial commit, previous layers remain unchanged and recoverable. Backups are significantly simplified, requiring copy storage only to ensure a safely recoverable state.
+TerminusDB is an immutable database. Every write is an atomic commit, and it combines atomicity with [immutability](/docs/immutability-explanation/). Where a schema exists, a transaction will not complete unless all schema conditions are satisfied. When rebasing, transactions that complete under certain read-conditions can be replayed by reordering their commits; schema consistency is maintained, but not under all conditions.
+
+Each read query exists at a given layer, so each user gets an isolated snapshot of the database. Write transactions use optimistic concurrency, and transactions that fail mid-run are restarted. Data is stored in append-only layers, so a failed transaction does not corrupt data, and previous layers remain unchanged and recoverable. Backups only need a copy of storage to get a safely recoverable state.
+
+For a hands-on walkthrough, see the [graph database with ACID transactions](/docs/open-source-graph-database-with-acid-transactions/) page.
 
 ## Further Reading
 
