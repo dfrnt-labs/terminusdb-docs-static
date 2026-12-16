@@ -7,7 +7,7 @@ tags:
 title: What is a Knowledge Graph Database?
 nextjs:
   metadata:
-    title: What is a Knowledge Graph Database? Open Source, Version Controlled
+    title: What is a Knowledge Graph Database? Definition and Examples
     description: What is a knowledge graph database? A plain answer, how it differs from a graph database, and how TerminusDB adds a schema, ACID and version control.
     keywords: what is a knowledge graph database, knowledge graph vs graph database, open source knowledge graph database, knowledge graph database, NoSQL graph database, RDF database, closed world assumption, open world assumption, immutable database, ACID transactions, triple store, knowledge graph database, subdocument, shared document, cascading delete, schema-enforced graph, JSON-LD database, terminusdb
     openGraph:
@@ -26,11 +26,9 @@ faq:
     answer: A relational database splits a record over tables and joins them back together at query time. A knowledge graph database stores the links themselves, so you follow relationships directly instead of writing joins.
 ---
 
-A **knowledge graph database** stores facts as a connected graph of entities and relationships, and uses a schema to keep those facts consistent. The graph holds the data; the schema holds the meaning. TerminusDB is an open source knowledge graph database that adds ACID transactions and git-like version control, so you can branch, diff and roll back a graph.
+A **knowledge graph database** stores facts as a connected graph of entities and relationships, and uses a schema to keep those facts consistent. The graph holds the data; the schema holds the meaning.
 
 This page explains the idea in general, and how TerminusDB does it.
-
-TerminusDB is an **open source knowledge graph database**: a NoSQL graph database that stores JSON and JSON-LD documents as [RDF triples](/docs/graphs-explanation/), enforces a schema over those triples, and gives every change an [immutable](/docs/immutability-explanation/), [ACID-transactional](/docs/acid-transactions-explanation/) history. It is designed for the case that traditional triple stores and traditional databases each leave open — storing **complex, consistent, version-controlled information records** at graph scale.
 
 This page introduces the foundations: what a knowledge graph database is, how the closed world assumption changes how data behaves, and how the TerminusDB class system — including `@subdocument` and `@shared` — lets you model rich documents on top of a triple-level store without losing referential integrity. You partition your data into data products (databases) in the data mesh processing style.
 
@@ -189,6 +187,8 @@ Putting the pieces together, TerminusDB is an **open source, immutable, ACID-tra
 - The class system, with `@subdocument` and `@shared`, lets complex records exist as first-class citizens.
 - Every change is a [**versioned commit**](/docs/knowledge-graph-database-version-control/) you can branch, merge, diff, audit, and roll back.
 - The history is [**immutable**](/docs/immutability-and-concurrency/), which is what makes lock-free concurrency and time-travel queries possible at the same time.
+
+TerminusDB is designed for the case that traditional triple stores and traditional databases each leave open — storing **complex, consistent, version-controlled information records** at graph scale.
 
 ## Where to go next
 
