@@ -8,7 +8,7 @@ title: A Graph Database with Time Travel Queries
 nextjs:
   metadata:
     title: Graph Database with Time Travel Queries — TerminusDB
-    description: TerminusDB keeps every write as an immutable commit, so you can query your graph as it was at any commit or branch. No backups or log replay.
+    description: TerminusDB keeps every write as an immutable commit. Run temporal graph queries on your graph as it was at any commit or branch, with no log replay.
     keywords: graph database with time travel queries, time travel queries, time travel database, point-in-time query, query historical data, temporal graph database, graph database history, immutable database, versioned graph database, terminusdb
     openGraph:
       images: https://assets.terminusdb.com/docs/terminusdb-knowledge-graph-database-og.png
@@ -56,6 +56,15 @@ Some common reasons to query the past:
 - **Reports you can repeat.** Run a report against a fixed commit, so the numbers do not move.
 - **Machine learning.** Train or test on the exact data snapshot you used before.
 - **Safe restore.** Read an old version of a document and write it back as a new commit.
+
+## Temporal graph queries: two kinds of time
+
+"Temporal" can mean two different things. TerminusDB handles them in two ways.
+
+- **What the database said at a point (transaction time).** Each commit records the state of the whole graph, with an author and a timestamp. To [query historical data](/docs/time-travel-howto/), you read the graph at a commit, as in the example above. Each change is its own commit, and the commit holds only the triples it added and removed. So a graph that changes often still keeps a full history that you can query.
+- **When a relationship was true in the real world (valid time).** Commit history does not record this. You model it in your data, for example with a property of type `xdd:dateTimeInterval`, or with start and end `xsd:dateTime` properties. Then you compare periods in WOQL with `interval_relation_typed`, which uses [Allen's interval algebra](/docs/woql-interval-algebra/). The [intervals tutorial](/docs/time-tutorial-intervals/) shows the steps.
+
+You can use both in one database: commits for what changed and when, interval properties for when facts were true.
 
 ## How it compares
 
