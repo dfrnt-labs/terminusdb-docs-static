@@ -4,7 +4,7 @@ date: 2023-06-01
 nextjs:
   metadata:
     title: "Building a Vector Database to Make Use of Vector Embeddings"
-    description: "An article describing how we built a vector database to make use of vector embeddings for semantic indexing & entity resolution using OpenAI."
+    description: "How we built a vector database to make use of vector embeddings for semantic indexing & entity resolution using OpenAI, with a minimal Python example."
     keywords: vector database, open source vector database, vector embeddings, Rust, HNSW, semantic indexing, entity resolution, VectorLink
     alternates:
       canonical: https://terminusdb.com/blog/vector-database-and-vector-embeddings/
@@ -68,6 +68,39 @@ to. This allows us to put indexing into our CI workflows.
 
 A versioned open source vector database doesn't exist in the wild. So
 we wrote one!
+
+## Vector database in Python: a minimal example
+
+**In short:** a vector database stores embeddings (lists of numbers) for your documents. To search, it turns the query into an embedding too, and returns the stored vectors that are most similar to it, its nearest neighbours.
+
+You can see the core idea in a few lines of Python with only numpy. This example stores four small vectors, scores them with cosine similarity, and returns the top k:
+
+```python
+import numpy as np
+
+# A tiny "vector database": one row per document embedding
+docs = ["cat", "dog", "car", "truck"]
+vectors = np.array([
+    [0.9, 0.1, 0.0],
+    [0.8, 0.2, 0.1],
+    [0.1, 0.9, 0.3],
+    [0.0, 0.8, 0.5],
+])
+
+def search(query, k=2):
+    # Cosine similarity: normalise, then take the dot product
+    db = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+    q = np.asarray(query) / np.linalg.norm(query)
+    scores = db @ q
+    top = np.argsort(scores)[::-1][:k]  # highest similarity first
+    return [(docs[i], round(float(scores[i]), 3)) for i in top]
+
+print(search([1.0, 0.0, 0.0]))  # -> nearest: cat, dog
+```
+
+Real embeddings have hundreds or thousands of dimensions, and a real vector database uses an index (such as HNSW, described below) so that it does not compare the query with every vector. But the result is the same kind of answer: the k most similar documents.
+
+To do this over your TerminusDB data, you can use VectorLink, the semantic indexer for TerminusDB. See [Set up VectorLink](/docs/set-up-vectorlink/) to configure it.
 
 ## Writing a vector database
 
