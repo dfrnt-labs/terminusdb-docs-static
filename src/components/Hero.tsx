@@ -79,8 +79,15 @@ export function Hero() {
                 Knowledge Graph Database with Version Control
               </h1>
               <p className="mt-3 text-xl tracking-tight sm:text-2xl text-slate-400">
-                TerminusDB is the open-source knowledge graph database with
-                git-like version control for graphs and vectors. Branch, merge,
+                TerminusDB is the open-source knowledge graph database with{' '}
+                <TrackedLink
+                  id="link-home-hero-version-control"
+                  href="/docs/knowledge-graph-database-version-control/"
+                  className="text-slate-300 underline decoration-sky-400/50 underline-offset-4 hover:text-sky-300 hover:decoration-sky-300"
+                >
+                  git-like version control
+                </TrackedLink>{' '}
+                for graphs and vectors. Branch, merge,
                 diff and hybrid search any commit.
               </p>
               <div className="mt-8 flex gap-4 md:justify-center lg:justify-start">
