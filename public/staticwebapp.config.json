@@ -310,6 +310,46 @@
       "statusCode": 301
     },
     {
+      "route": "/products",
+      "redirect": "/product/",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/terminusdb",
+      "redirect": "/product/",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/terminusx",
+      "redirect": "/product/",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/schema-as-a-service",
+      "redirect": "/product/",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/jsondiff",
+      "redirect": "/docs/json-diff-and-patch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/why-terminus",
+      "redirect": "/product/",
+      "statusCode": 301
+    },
+    {
+      "route": "/aboutus",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/community",
+      "redirect": "/#community",
+      "statusCode": 301
+    },
+    {
       "route": "/hub",
       "redirect": "/docs/cloud/",
       "statusCode": 301
