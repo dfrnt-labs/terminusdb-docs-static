@@ -99,6 +99,15 @@ const nextConfig = {
       // Old and outside links that 404 (dead-end audit)
       { source: '/docs/product-tour/', destination: '/docs/at-a-glance/', permanent: true },
       { source: '/about/', destination: '/#community', permanent: true },
+      // Old product-site URLs, still linked from Wikipedia and other sites
+      { source: '/products/', destination: '/product/', permanent: true },
+      { source: '/products/terminusdb/', destination: '/product/', permanent: true },
+      { source: '/products/terminusx/', destination: '/product/', permanent: true },
+      { source: '/products/schema-as-a-service/', destination: '/product/', permanent: true },
+      { source: '/products/jsondiff/', destination: '/docs/json-diff-and-patch/', permanent: true },
+      { source: '/why-terminus/', destination: '/product/', permanent: true },
+      { source: '/aboutus/', destination: '/company/', permanent: true },
+      { source: '/community/', destination: '/#community', permanent: true },
       { source: '/hub/', destination: '/docs/cloud/', permanent: true },
       { source: '/cloud/', destination: '/docs/cloud/', permanent: true },
       { source: '/faq/', destination: '/docs/start-here/', permanent: true },
