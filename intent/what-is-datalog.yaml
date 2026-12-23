@@ -185,10 +185,10 @@ blocks:
     language: javascript
     line: 290
     type: fenced
-    action: "Display Level 5 recursive path query: path('ceo_jane', '(manages>)+', 'v:Employee') — arbitrary-depth traversal with + (one or more hops)"
+    action: "Display Level 5 recursive path query: path('Employee/Jane_Doe_CEO', '(manages>)+', 'v:Employee') — arbitrary-depth traversal with + (one or more hops)"
     expected_outcome:
       type: skip
-      value: "Shows: path('ceo_jane', '(manages>)+', 'v:Employee') — finds everyone in reporting chain under Jane at any depth. + means one or more hops."
+      value: "Shows: path('Employee/Jane_Doe_CEO', '(manages>)+', 'v:Employee') — finds everyone in reporting chain under Jane at any depth. + means one or more hops."
       tolerance: null
     depends_on: null
     skip_reason: display_only
@@ -197,10 +197,10 @@ blocks:
     language: javascript
     line: 300
     type: fenced
-    action: "Display Level 6 path capture: path('ceo_jane', '(manages>)+', 'v:Employee', 'v:Chain') — fourth parameter captures traversed edges"
+    action: "Display Level 6 path capture: path('Employee/Jane_Doe_CEO', '(manages>)+', 'v:Employee', 'v:Chain') — fourth parameter captures traversed edges"
     expected_outcome:
       type: skip
-      value: "Shows: path('ceo_jane', '(manages>)+', 'v:Employee', 'v:Chain') — fourth param v:Chain captures the sequence of edges traversed."
+      value: "Shows: path('Employee/Jane_Doe_CEO', '(manages>)+', 'v:Employee', 'v:Chain') — fourth param v:Chain captures the sequence of edges traversed."
       tolerance: null
     depends_on: null
     skip_reason: display_only
