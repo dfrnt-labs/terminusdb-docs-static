@@ -414,17 +414,17 @@ This finds all "skip-level" reporting relationships — people who manage someon
 For arbitrary-depth traversal, use the [`path` predicate](/docs/path-queries-in-woql/):
 
 ```javascript
-path("ceo_jane", "(manages>)+", "v:Employee")
+path("Employee/Jane_Doe_CEO", "(manages>)+", "v:Employee")
 ```
 
-This finds everyone in the reporting chain under Jane, at any depth. The `+` means "one or more hops."
+This finds everyone in the reporting chain under Jane, at any depth. `Employee/Jane_Doe_CEO` is the document ID of Jane, an `Employee` document. The `+` means "one or more hops."
 
 ### Level 6: Capture the Path
 
 Add a fourth parameter to capture which edges were traversed:
 
 ```javascript
-path("ceo_jane", "(manages>)+", "v:Employee", "v:Chain")
+path("Employee/Jane_Doe_CEO", "(manages>)+", "v:Employee", "v:Chain")
 ```
 
 Now `v:Chain` contains the sequence of management relationships, enabling analysis like "what's the longest reporting chain?"
