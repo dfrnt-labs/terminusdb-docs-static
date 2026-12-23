@@ -9,8 +9,8 @@ title: How to Version JSON Data in an Application Database
 nextjs:
   metadata:
     title: How to Version JSON Data in an Application Database — TerminusDB
-    description: Version JSON documents with Git-style commits, branches, diffs and full history. Step-by-step guide with runnable curl and TypeScript examples against TerminusDB.
-    keywords: version json data, json versioning, json version control, document versioning, database history, data versioning, git for data, versioned database, json diff, immutable database, audit trail, terminusdb
+    description: Version JSON documents with Git-style commits, branches, diffs and full history, and stream each change as an event. Runnable curl and TypeScript examples.
+    keywords: version json data, json versioning, json version control, document versioning, database history, data versioning, git for data, versioned database, json diff, json change events, immutable database, audit trail, terminusdb
     openGraph:
       images: https://assets.terminusdb.com/docs/terminusdb-knowledge-graph-database-og.png
     alternates:
@@ -150,6 +150,41 @@ Delete the demo database — including its history — when you are done.
 {"@type":"api:DbDeleteResponse","api:status":"api:success"}
 {% /http-expected %}
 
+## Publish JSON changes as events
+
+In short: every write is a commit, so each commit can be one event. From TerminusDB 12.1, a GraphQL subscription pushes each commit to your application as it happens. To catch up on commits that you missed, read the commit log and diff each commit with its parent.
+
+### Stream commits with a GraphQL subscription
+
+A [GraphQL subscription](/docs/graphql-subscriptions/) is a long-lived HTTP request. The server sends one Server-Sent Event (SSE) for each matching change. Subscription fields come from your schema, one set per document class. If your documents have a class such as `Product`, the `_ChangeSet` subscription sends one event per commit, with all changes of that commit in it:
+
+```bash
+curl -N -u admin:root \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{"query": "subscription { _ChangeSet { Product_added { _id name } Product_changed { _id name price } Product_deleted { _id } _CommitMetadata { _id _datetime } } }"}' \
+  http://localhost:6363/api/graphql/admin/MyDatabase
+```
+
+Each `next` event contains the added, changed and deleted documents and the commit identifier. A deleted document comes back with the fields it had before the commit. Send each event to your queue or message bus, and save the commit identifier. To get one event per document, use `Product_added`, `Product_updated` or `Product_deleted` instead, with an optional `filter`.
+
+### Catch up from the commit log
+
+A subscription only sends commits while it is connected. When your worker starts, or reconnects, publish the commits it missed first:
+
+1. Keep the identifier of the last commit that you published.
+2. Read the newest commits with `GET /api/log/admin/MyDatabase?count=10`. Stop at the commit that you already published.
+3. For each new commit, oldest first, compare it with its parent commit. The log entry has both: `identifier`, and `parent` as `ValidCommit/<id>`.
+
+   ```json
+   {"before_data_version": "commit:<parent id>", "after_data_version": "commit:<commit id>"}
+   ```
+
+   Send this body to `POST /api/diff/admin/MyDatabase`. The result is the field-level change, as in step 6.
+4. Publish the diff together with the author, message and timestamp of the commit. Then save the commit identifier.
+
+This also works for documents without a schema, and on versions before 12.1. If your application makes the write itself, it can also publish at once: each write returns the new commit in the `TerminusDB-Data-Version` response header. A consumer can apply the same diff to another database with the patch endpoint, see [Diff & Patch Operations](/docs/diff-and-patch-operations/).
+
 ## What you get for free
 
 Versioning JSON in TerminusDB brings properties that hand-rolled approaches rarely reach: provenance on every commit (author, message, timestamp — a built-in audit trail), time-travel reads at any commit identifier, three-way merges via `POST /api/apply` that report conflicts instead of silently overwriting, content-addressed deduplication that keeps long histories compact, and clone/push/pull between instances. The full model is covered in [A Graph Database with Git-like Version Control](/docs/graph-database-with-git-like-version-control/).
@@ -159,5 +194,6 @@ Versioning JSON in TerminusDB brings properties that hand-rolled approaches rare
 - [Git-like Version Control for JSON](/docs/version-controlled-json/) — the concept tutorial, including schemaless storage in more depth
 - [How to Branch Your Database](/docs/branch-howto/) — branch, merge and delete with curl, TypeScript and Python
 - [Diff & Patch Operations](/docs/diff-and-patch-operations/) — the diff and patch endpoints in detail
+- [GraphQL Subscriptions Reference](/docs/graphql-subscriptions/) — stream document changes over SSE, per document or per commit
 - [Time Travel How-To](/docs/time-travel-howto/) — query the database at any historical commit
 - [Version Control Operations Reference](/docs/version-control-operations/) — the full HTTP API surface
