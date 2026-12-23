@@ -22,8 +22,10 @@ A factual comparison of TerminusDB and MongoDB for developers evaluating documen
 
 TerminusDB is the open-source knowledge graph database with git-like version control for graphs and vectors. Branch, merge, diff and hybrid search any commit. If your MongoDB data is full of links between documents, TerminusDB is a MongoDB alternative for graph workloads.
 
+In short: TerminusDB keeps a JSON document model, links the documents as a graph, and follows those links over many hops in one query. You can do the traversal in WOQL or in GraphQL.
+
 - **Documents link to each other.** In TerminusDB, a link from one JSON document to another is a typed link that the database checks. The documents form a document graph, and TerminusDB follows links without JOINs.
-- **Multi-hop traversal is native.** TerminusDB uses WOQL path queries to follow links over many hops. For example, `path("ceo_jane", "(manages>)+", "v:Employee")` finds everyone in a reporting chain, at any depth. See [path queries in WOQL](/docs/path-queries-in-woql/) and the [path query reference](/docs/path-query-reference-guide/).
+- **Multi-hop traversal is native.** TerminusDB uses WOQL path queries to follow links over many hops. For example, `path("Employee/Jane_Doe_CEO", "(manages>)+", "v:Employee")` finds everyone in a reporting chain, at any depth. GraphQL has path queries too: `_path_to_People(path:"(film,<film){1,2}")` follows the `film` link out and back, one or two times. See [path queries in WOQL](/docs/path-queries-in-woql/), [path queries in GraphQL](/docs/path-queries-in-graphql/) and the [path query reference](/docs/path-query-reference-guide/).
 - **The data model can be flexible.** TerminusDB lets you use a schema for the parts that need structure. For the parts that do not, the `sys:JSON` type and `raw_json` let you store arbitrary JSON, and WOQL can still search it. See the [schema reference](/docs/schema-reference-guide/).
 
 MongoDB also has a way to do this: `$graphLookup` is an aggregation stage for recursive lookups. The sections below compare it with WOQL. To learn more about the graph model, read [What is a knowledge graph database?](/docs/knowledge-graph-database/).
@@ -209,7 +211,7 @@ WOQL.and(
 )
 ```
 
-For multi-hop relationships, WOQL's `path()` operator handles recursive traversal natively — no special syntax or pipeline stages.
+For multi-hop relationships, WOQL's `path()` operator handles recursive traversal natively — no special syntax or pipeline stages. See [path queries in WOQL](/docs/path-queries-in-woql/) and [path queries in GraphQL](/docs/path-queries-in-graphql/).
 
 ---
 
