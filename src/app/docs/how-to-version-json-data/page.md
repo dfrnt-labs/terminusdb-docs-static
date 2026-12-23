@@ -9,7 +9,7 @@ title: How to Version JSON Data in an Application Database
 nextjs:
   metadata:
     title: How to Version JSON Data in an Application Database — TerminusDB
-    description: Version JSON documents with Git-style commits, branches, diffs and full history. Step-by-step guide with runnable curl and TypeScript examples against TerminusDB.
+    description: Version JSON documents with Git-style commits, branches, diffs and full history, and publish each change as an event. Runnable curl and TypeScript examples.
     keywords: version json data, json versioning, json version control, document versioning, database history, data versioning, git for data, versioned database, json diff, immutable database, audit trail, terminusdb
     openGraph:
       images: https://assets.terminusdb.com/docs/terminusdb-knowledge-graph-database-og.png
@@ -149,6 +149,25 @@ Delete the demo database — including its history — when you are done.
 {% http-expected %}
 {"@type":"api:DbDeleteResponse","api:status":"api:success"}
 {% /http-expected %}
+
+## Publish JSON changes as events
+
+In short: every write is a commit, so each commit can be one event. Read the new commits from the log, get the change of each commit as a structural diff, and send it to your queue or message bus.
+
+A small worker can do this:
+
+1. Keep the identifier of the last commit that you published.
+2. Read the newest commits with `GET /api/log/admin/MyDatabase?count=10`. Stop at the commit that you already published.
+3. For each new commit, oldest first, compare it with its parent commit. The log entry has both: `identifier`, and `parent` as `ValidCommit/<id>`.
+
+   ```json
+   {"before_data_version": "commit:<parent id>", "after_data_version": "commit:<commit id>"}
+   ```
+
+   Send this body to `POST /api/diff/admin/MyDatabase`. The result is the field-level change, as in step 6.
+4. Publish the diff together with the author, message and timestamp of the commit. Then save the commit identifier.
+
+If your application makes the write itself, it can publish at once: each write returns the new commit in the `TerminusDB-Data-Version` response header. A consumer can apply the same diff to another database with the patch endpoint, see [Diff & Patch Operations](/docs/diff-and-patch-operations/).
 
 ## What you get for free
 
