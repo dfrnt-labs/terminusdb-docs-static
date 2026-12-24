@@ -4,7 +4,7 @@ date: 2022-11-09
 nextjs:
   metadata:
     title: "The Solution to The Object Relational Impedance Mismatch"
-    description: "Have you run into an Object Relational Impedance Mismatch? Our CTO Gavin wrote this blog talking about his experiences overcoming it."
+    description: "What the object-relational impedance mismatch is, and which databases avoid it: object, document and document-graph databases that store objects as-is."
     keywords: object relational impedance mismatch, ORM, relational database, document graph, data modeling
     alternates:
       canonical: https://terminusdb.com/blog/object-relational-impedance-mismatch/
@@ -16,6 +16,18 @@ media: []
 ---
 
 > Author: Gavin Mendel-Gleason
+
+## Which databases avoid the impedance mismatch?
+
+**In short:** the impedance mismatch is the gap between how code holds data (objects with nested values and references to other objects) and how a relational database holds data (flat rows in tables). An ORM maps between the two, and that mapping layer is where much of the work and many of the bugs go. Databases that store data in the same shape as your objects avoid most of this gap. Examples are object databases (such as ObjectDB or db4o), document databases that store JSON objects as-is, and document-graph databases with a schema, such as [TerminusDB](/docs/terminusdb-explanation/).
+
+What to look for:
+
+* **Objects stored in their code shape.** You read and write a whole object, with its nested parts, in one step.
+* **A typed schema.** The database checks each object against its class, so bad data does not get in.
+* **References between objects.** One object can point to another by its ID, and you can follow these links in queries.
+* **No ORM mapping layer.** You do not need to write or keep a separate mapping from classes to tables.
+* **Versioning, if you need it.** Some databases also keep a history of each change, so you can see what changed and when.
 
 Object Relational Mappings (ORMs) are really pervasive infrastructure
 in the modern tech stack. They were already something of a thing when
