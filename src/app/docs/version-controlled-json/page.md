@@ -3,7 +3,7 @@ title: Git-like version control for JSON data
 nextjs:
   metadata:
     title: Git-like version control for JSON data — diff, patch, and branching for JSON documents
-    description: TerminusDB gives JSON documents Git-like version control — structural diff, patch, branches, and full commit history. Store schemaless JSON with automatic deduplication. Tutorial with curl examples.
+    description: Git-like version control for JSON in TerminusDB. A change tracking API with structured diffs, patch, branches and full commit history. Curl tutorial.
     keywords: json diff and patch, git-for-data, git-like version control, branches, version control, json store, document versioning, terminusdb, branching, historical diff, patch, data versioning, schemaless, deduplication, content-addressed storage, json version control, raw json, upsert, document history, json database, immutable data, audit trail, change tracking
     openGraph:
       title: Git-like version control for JSON data — TerminusDB
@@ -26,6 +26,16 @@ TerminusDB is a document database that provides Git-like version control for JSO
 **What is JSON patch?** An operation that applies a diff to a JSON object, transforming it into the target state. Diffs and patches are reversible and composable.
 
 **What is git-for-data?** A version control model where every data change is recorded as an immutable commit with author, timestamp, and message. Branches isolate work. Diffs show exactly what changed. History is permanent and queryable.
+
+## A change tracking API that returns structured diffs
+
+In short: TerminusDB records every write as a commit, so you do not build change tracking yourself. No triggers, no audit tables. You ask the HTTP API what changed, and it answers with a structured JSON diff, field by field.
+
+- **`/api/diff`** compares two versions: two branches, two commits, or a branch and a commit. Add `document_id` to compare one document. It also compares two plain JSON objects, with no database (Step 1 and Step 12).
+- **`/api/history`** lists every commit that changed one document, with author, message and timestamp. Add `diff=true` to get the diff of each commit inline (Step 14).
+- **`/api/patch`** applies a diff to a JSON object, so you can replay a change somewhere else (Step 2).
+
+Each change in a diff is an operation object. A changed value is a `SwapValue` with `@before` and `@after`. Lists use operations such as `CopyList` and `SwapList`. Fields that did not change are not in the diff. See [Diff & Patch Operations](/docs/diff-and-patch-operations/) for the full list.
 
 This tutorial walks through all of these operations with working curl examples against a local TerminusDB instance. No schema is required — store any valid JSON and get versioning for free. Open the interactive walkthrough to run every step — simulated responses work without a database; run live to execute against your own TerminusDB.
 
