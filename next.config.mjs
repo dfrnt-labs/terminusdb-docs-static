@@ -167,6 +167,15 @@ const nextConfig = {
       { source: '/docs/unification-of-variables-in-datalog/', destination: '/docs/what-is-unification/', permanent: true },
       { source: '/docs/data-types/', destination: '/docs/xsd-data-types/', permanent: true },
       { source: '/docs/datalog-explanation/', destination: '/docs/what-is-datalog/', permanent: true },
+      // Temporary: pages removed from the nav. Remove each line when its page returns.
+      { source: '/docs/terminusdb-mcp/', destination: '/docs/ai-agent-setup/', permanent: true },
+      { source: '/docs/terminusdb-mcp-reference/', destination: '/docs/ai-agent-setup/', permanent: true },
+      { source: '/docs/use-terminusdb-mcp/', destination: '/docs/ai-agent-setup/', permanent: true },
+      { source: '/docs/document-type-inference/', destination: '/docs/document-types-comparison/', permanent: true },
+      { source: '/docs/acid-verification-alice-jepsen/', destination: '/docs/acid-transactions-explanation/', permanent: true },
+      { source: '/docs/bike-tutorial/', destination: '/docs/woql-tutorial/', permanent: true },
+      { source: '/docs/xdd-datetimeinterval-time-tour/', destination: '/docs/datetime-interval-semantics/', permanent: true },
+      { source: '/docs/migrate-from-mongodb/', destination: '/docs/terminusdb-vs-mongodb/', permanent: true },
       // Old community forum paths
       { source: '/c/:path*', destination: 'https://discord.gg/GZ5gaCmBHc', permanent: true },
       { source: '/t/:path*', destination: 'https://discord.gg/GZ5gaCmBHc', permanent: true },

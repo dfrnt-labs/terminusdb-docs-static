@@ -620,6 +620,46 @@
       "statusCode": 301
     },
     {
+      "route": "/docs/terminusdb-mcp",
+      "redirect": "/docs/ai-agent-setup/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/terminusdb-mcp-reference",
+      "redirect": "/docs/ai-agent-setup/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/use-terminusdb-mcp",
+      "redirect": "/docs/ai-agent-setup/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/document-type-inference",
+      "redirect": "/docs/document-types-comparison/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/acid-verification-alice-jepsen",
+      "redirect": "/docs/acid-transactions-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/bike-tutorial",
+      "redirect": "/docs/woql-tutorial/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/xdd-datetimeinterval-time-tour",
+      "redirect": "/docs/datetime-interval-semantics/",
+      "statusCode": 301
+    },
+    {
+      "route": "/docs/migrate-from-mongodb",
+      "redirect": "/docs/terminusdb-vs-mongodb/",
+      "statusCode": 301
+    },
+    {
       "route": "/c/*",
       "redirect": "https://discord.gg/GZ5gaCmBHc",
       "statusCode": 301
