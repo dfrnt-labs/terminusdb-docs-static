@@ -25,6 +25,8 @@ faq:
     answer: Usually yes. If they are versioned apart, it is hard to know which data was valid under which schema. When both are in the same commit, an old commit shows the data together with the schema that was valid at that time.
   - question: How do I deprecate a class or property without breaking clients?
     answer: Do it in steps. First add the replacement and mark the old term as deprecated in its documentation. Then make the old property optional, so new data does not need it. Remove it only when no clients read it any more.
+  - question: How do I keep an ontology from going stale after it is signed off?
+    answer: Treat the sign-off as version 1, not as the end. Give the ontology an owner and a simple way to propose changes, keep it in the same version history as the data, enforce it on each write, watch for signs of drift such as data put in free-text notes, and review it on a fixed schedule with the people who use the data.
   - question: Can I test a schema change before it reaches production?
     answer: Yes. In TerminusDB you can make the change on a branch, run the migration as a dry run first, check the result, and only then move the change to main.
 ---
@@ -53,7 +55,7 @@ Early in a project the ontology changes fast, and there is often little data. La
 
 The most useful question about a schema change is: **can it make data that is valid today invalid?**
 
-- A **non-breaking** change, also called a **weakening**, cannot make existing data invalid. All the data stays valid, so it does not need to change. An example it to make a mandatory property optional.
+- A **non-breaking** change, also called a **weakening**, cannot make existing data invalid. All the data stays valid, so it does not need to change. An example is to make a mandatory property optional.
 - A **breaking** change, also called a **strengthening**, can make existing data invalid. The data must change with it, or the change must be refused. An example is to make an optional property mandatory, or add a mandatory property. 
 
 | Change | Kind | What happens to existing data |
@@ -84,6 +86,21 @@ It is easier when the schema and the data are in the same version history:
 - **The migration is part of the history.** You can see when the change was made, by whom, and what it did to the data.
 
 For more on the general idea, see [Knowledge Graph Versioning](/docs/knowledge-graph-versioning/).
+
+## How to keep an ontology from going stale after sign-off
+
+An ontology often goes stale soon after it is signed off. The domain keeps changing, but the model does not. People then work around it, and the data and the model drift apart. In short: treat the sign-off as version 1, not as the end of the work.
+
+Things to look for:
+
+- **An owner and a change path.** One person or team owns the ontology. Everyone knows how to propose a change, and who reviews it. Without this, people stop asking and start to work around the model.
+- **The schema next to the data.** If the ontology is a document that nothing checks, it can be wrong for months before anyone sees it. When the schema is in the same version history as the data, and each write is checked against it, a gap shows up at once as a refused write.
+- **Signs of drift.** Look for values put in free-text notes or comment fields, new values that do not fit an enum, copied properties with slightly different names, and local spreadsheets next to the system. Each one is a change request that nobody made.
+- **Cheap, safe changes.** If each change is hard, people avoid it. Prefer non-breaking changes, as in the table above, and plan a [deprecation path](#deprecating-classes-and-properties) for old terms.
+- **Changes tested before release.** Try a change on a branch or a copy, check what it does to the data, and only then release it.
+- **A fixed review.** Review the ontology on a schedule, for example each quarter, with the people who use the data. Compare the model with how the data is used today.
+
+The rest of this page shows how to do this in TerminusDB.
 
 ## How TerminusDB versions an ontology
 
