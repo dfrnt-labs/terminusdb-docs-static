@@ -28,7 +28,7 @@ Pull and run TerminusDB in one command:
 ```bash
 docker run --pull always -d -p 127.0.0.1:6363:6363 \
   -v terminusdb_storage:/app/terminusdb/storage \
-  --name terminusdb terminusdb/terminusdb-server:v12
+  --name terminusdb terminusdb/terminusdb-server:v12.1.0-rc9
 ```
 
 Wait a few seconds for the server to start, then confirm it is running:
@@ -202,7 +202,7 @@ docker start terminusdb
 # If it doesn't exist, create it
 docker run -d --name terminusdb -p 127.0.0.1:6363:6363 \
   -v terminusdb_storage:/app/terminusdb/storage \
-  terminusdb/terminusdb-server
+  terminusdb/terminusdb-server:v12.1.0-rc9
 ```
 
 [Troubleshooting Connection Failures →](/docs/troubleshooting-connection)
