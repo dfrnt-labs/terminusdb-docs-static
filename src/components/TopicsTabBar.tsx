@@ -6,6 +6,8 @@ import Link from "next/link"
 import clsx from "clsx"
 import { useLocalStorage } from "@/lib/useLocalStorage"
 import { titleFromHref } from "@/components/RightSidebar/utils"
+import { trackEvent } from "@/lib/analytics"
+import { AB_VARIANTS_GLOBAL } from "@/lib/ab"
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -21,7 +23,7 @@ interface TabDef {
 // ── Tab definitions ─────────────────────────────────────────────────────────
 
 const TABS: TabDef[] = [
-  { id: "topics", label: "Topics", route: "/docs/topics/list" },
+  { id: "topics", label: "Topics", route: "/docs/topics/" },
   { id: "graph", label: "Graph", route: "/docs/topics/graph" },
   { id: "selection", label: "Selection" },
   { id: "bookmarks", label: "Bookmarks" },
@@ -32,6 +34,24 @@ const TABS: TabDef[] = [
 interface TopicsTabBarProps {
   /** Which route-based view is currently active (derived from pathname) */
   activeRoute: "topics" | "graph"
+  /** Optional label per tab, e.g. clearer names in an A/B variant. */
+  labels?: Partial<Record<MobileTabId, string>>
+}
+
+/** A/B test on /docs/topics/ (src/config/ab-tests.json). */
+const TOPICS_AB_TEST = "topics-orientation"
+
+const normPath = (p: string | null) =>
+  p && p !== "/" && p.endsWith("/") ? p.slice(0, -1) : (p ?? "")
+
+/** "topics-orientation:B" when this page load was assigned a variant, else "none". */
+function currentAbVariant(): string {
+  if (typeof window === "undefined") return "none"
+  const variants = (window as unknown as Record<string, unknown>)[
+    AB_VARIANTS_GLOBAL
+  ] as Record<string, string> | undefined
+  const v = variants?.[TOPICS_AB_TEST]
+  return v ? `${TOPICS_AB_TEST}:${v}` : "none"
 }
 
 /**
@@ -42,7 +62,7 @@ interface TopicsTabBarProps {
  * - Selection and Bookmarks are client-side tabs rendered inline
  * - ARIA tablist pattern with keyboard navigation
  */
-export function TopicsTabBar({ activeRoute }: TopicsTabBarProps) {
+export function TopicsTabBar({ activeRoute, labels }: TopicsTabBarProps) {
   // Client-side tab is only active when user explicitly clicks Selection/Bookmarks
   const [clientTab, setClientTab] = useState<"selection" | "bookmarks" | null>(null)
   const tablistRef = useRef<HTMLDivElement>(null)
@@ -58,10 +78,15 @@ export function TopicsTabBar({ activeRoute }: TopicsTabBarProps) {
 
   const handleTabClick = useCallback(
     (tab: TabDef) => {
+      trackEvent("topics_tab_click", {
+        tab: tab.id,
+        already_active: (clientTab ?? activeRoute) === tab.id,
+        ab_variant: currentAbVariant(),
+      })
       if (tab.route) {
         // Route-based tab — navigate and clear client tab
         setClientTab(null)
-        if (pathname !== tab.route) {
+        if (normPath(pathname) !== normPath(tab.route)) {
           router.push(tab.route)
         }
       } else {
@@ -73,7 +98,7 @@ export function TopicsTabBar({ activeRoute }: TopicsTabBarProps) {
         }
       }
     },
-    [clientTab, pathname, router],
+    [clientTab, activeRoute, pathname, router],
   )
 
   // ── Keyboard navigation ─────────────────────────────────────────────────
@@ -169,7 +194,7 @@ export function TopicsTabBar({ activeRoute }: TopicsTabBarProps) {
                   : "cursor-pointer font-normal text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-300",
               )}
             >
-              {tab.label}
+              {labels?.[tab.id] ?? tab.label}
               {badge && (
                 <span
                   className={clsx(
