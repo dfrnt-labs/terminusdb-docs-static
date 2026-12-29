@@ -6,8 +6,8 @@ title: TerminusDB vs Neo4j
 nextjs:
   metadata:
     title: TerminusDB vs Neo4j — Knowledge Graph Database Comparison
-    description: Looking for a Neo4j alternative? A neutral comparison of TerminusDB and Neo4j — data model, query language, version control, schema, and when to choose each.
-    keywords: terminusdb vs neo4j, graph database comparison, neo4j alternative, knowledge graph database, cypher vs woql, property graph vs rdf
+    description: Looking for an open-source Neo4j alternative with vector search and git-style branching? A neutral comparison of TerminusDB and Neo4j, and when to choose each.
+    keywords: terminusdb vs neo4j, graph database comparison, neo4j alternative, open source neo4j alternative, neo4j alternative with vector search, knowledge graph database, cypher vs woql, property graph vs rdf
     openGraph:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
@@ -16,7 +16,7 @@ media: []
 lastUpdated: "2026-05-01"
 ---
 
-A factual comparison of TerminusDB and Neo4j for developers who evaluate graph databases or look for a Neo4j alternative. Both are graph databases, but they serve different use cases with fundamentally different architectures. TerminusDB is a good Neo4j alternative when you need version control, an audit trail and a schema that the database enforces. Neo4j stays the better fit for real-time traversal and graph analytics at scale.
+A factual comparison of TerminusDB and Neo4j for developers who evaluate graph databases or look for an open-source Neo4j alternative. Both are graph databases, but they serve different use cases with fundamentally different architectures. TerminusDB is a good open-source Neo4j alternative (Apache 2.0) when you need git-style branching, an audit trail and a schema that the database enforces, with vector search built in from the 12.1 release candidates. Neo4j stays the better fit for real-time traversal and graph analytics at scale.
 
 ## Executive summary
 
@@ -36,6 +36,7 @@ The key architectural difference: Neo4j is a mutable database designed for high-
 | **Schema** | Enforced on every transaction (closed-world) | Optional constraints (open-world by default) |
 | **Query language** | WOQL (Datalog with unification) | Cypher (declarative pattern matching) |
 | **Version control** | Built-in: branch, merge, diff, time-travel | Not built-in (requires external tooling) |
+| **Vector search** | Built in with VectorLink (12.1 release candidate), searchable per commit and branch | Native vector indexes |
 | **Immutability** | Append-only delta layers, never mutates | Mutable in-place updates |
 | **ACID transactions** | Full ACID with snapshot isolation | Full ACID |
 | **Collaboration** | Clone, push, pull between instances | Clustering for HA, no data-level collaboration |
@@ -46,6 +47,12 @@ The key architectural difference: Neo4j is a mutable database designed for high-
 | **Graph traversal** | WOQL `path()` expressions | Cypher variable-length patterns |
 | **Audit trail** | Every commit has author, message, timestamp | Requires custom implementation |
 | **Schema migration** | Schema weakening (backward-compatible only) | Manual migration scripts |
+
+---
+
+## Vector search and branching
+
+If you need an open-source graph database that combines vector search with branching, TerminusDB does both in one engine. Branch, diff and merge work on the graph like they do on code; see [version control for a knowledge graph](/docs/knowledge-graph-database-version-control/). [Vector search](/vector-search/) comes with VectorLink in the TerminusDB 12.1 release candidates: you mark in the schema which classes to embed, a local model (Ollama by default) creates the embeddings, and you can search a specific commit or branch. Neo4j has native vector indexes, but no built-in branching.
 
 ---
 
