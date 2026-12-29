@@ -56,3 +56,15 @@ export function abStyle(config: AbConfig): string {
   }
   return rules.join('').replace(/</g, '\\3c ')
 }
+
+/**
+ * The variant this visitor sees for one test, as "test:variant" (the format of
+ * the ab_variant property). Falls back to "A": after a client-side navigation
+ * the inline script has not run for the new page, and the static CSS shows the
+ * control.
+ */
+export function currentAbVariant(test: string): string {
+  if (typeof window === 'undefined') return `${test}:A`
+  const chosen = (window as unknown as Record<string, Record<string, string> | undefined>)[AB_VARIANTS_GLOBAL]
+  return `${test}:${chosen?.[test] ?? 'A'}`
+}
