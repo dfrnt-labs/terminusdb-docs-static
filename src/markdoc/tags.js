@@ -24,6 +24,7 @@ import { Prerequisites } from '@/components/Prerequisites'
 import { GhMark, Tnum } from '@/components/InlineMarks'
 import { CtaLink } from '@/components/CtaLink'
 import { AbVariant } from '@/components/AbVariant'
+import { DocsHomeOrientation } from '@/components/DocsHomeOrientation'
 
 const tags = {
   gh: {
@@ -203,6 +204,11 @@ const tags = {
       test: { type: String, required: true },
       variant: { type: String, required: true },
     },
+  },
+  // Variant B of the docs home (see src/config/ab-tests.json, docs-home-orientation).
+  'docs-home-orientation': {
+    selfClosing: true,
+    render: DocsHomeOrientation,
   },
   'cta-buttons': {
     selfClosing: true,

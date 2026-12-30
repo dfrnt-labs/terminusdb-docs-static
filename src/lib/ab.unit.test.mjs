@@ -89,3 +89,17 @@ describe("abStyle", () => {
     assert.ok(!css.includes('"C"]{display:block}'))
   })
 })
+
+describe("currentAbVariant", () => {
+  it("returns the picked variant, and falls back to A without one", async () => {
+    const { currentAbVariant } = await import("./ab.ts")
+    assert.equal(currentAbVariant("t"), "t:A")
+    globalThis.window = { __abVariants: { t: "B" } }
+    try {
+      assert.equal(currentAbVariant("t"), "t:B")
+      assert.equal(currentAbVariant("other"), "other:A")
+    } finally {
+      delete globalThis.window
+    }
+  })
+})

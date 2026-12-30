@@ -17,12 +17,24 @@ import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { isDocsZonePath } from '@/lib/site-zone'
 import { navigation } from '@/lib/navigation'
+import { currentAbVariant } from '@/lib/ab'
+import { trackEvent } from '@/lib/analytics'
 import { SlotProvider } from '@/components/RunnableFence/SlotContext'
 
 export function Header() {
   const pathname = usePathname()
   const hideContactCta = /^\/contact(?:\/thanks)?\/?$/.test(pathname)
   const [scrolled, setScrolled] = useState(false)
+  // Header clicks on the docs home are sent per A/B variant (existing ab_cta_click
+  // event, block "header"), to see if variant B pulls clicks from the header into the page.
+  const trackDocsHomeHeaderClick = (target: string) => {
+    if (pathname.replace(/\/$/, '') !== '/docs') return
+    trackEvent('ab_cta_click', {
+      ab_variant: currentAbVariant('docs-home-orientation'),
+      target,
+      block: 'header',
+    })
+  }
   const [headingTitle, setHeadingTitle] = useState<string>()
   const navigationTitle = navigation
     .flatMap((section) => section.links)
@@ -80,6 +92,7 @@ export function Header() {
               <ScrollLink
                 key={href}
                 href={href}
+                onClick={() => trackDocsHomeHeaderClick(href)}
                 aria-current={isActive ? 'page' : undefined}
                 className={isActive
                   ? 'whitespace-nowrap border-b-2 border-sky-500 py-1 text-sm font-medium text-slate-950 dark:text-white'
@@ -102,6 +115,7 @@ export function Header() {
               event="contact_cta"
               eventProps={{ placement: 'header', intent: 'enterprise' }}
               aria-label="Talk to us"
+              onClick={() => trackDocsHomeHeaderClick('/contact/?from=header')}
               className="hidden h-10 items-center whitespace-nowrap rounded-lg bg-sky-300 px-4 text-sm font-semibold text-slate-900 transition hover:bg-sky-200 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300/50 active:bg-sky-500 sm:inline-flex"
             >
               Talk to us
@@ -114,6 +128,7 @@ export function Header() {
             href="https://github.com/terminusdb/terminusdb"
             className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
             aria-label="TerminusDB on GitHub"
+            onClick={() => trackDocsHomeHeaderClick('github')}
           >
             <Github aria-hidden="true" className="h-5 w-5" />
           </TrackedLink>

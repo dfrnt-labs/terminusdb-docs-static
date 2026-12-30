@@ -25,9 +25,12 @@ export function AbVariant({ test, variant, children, onClick, onAuxClick, ...res
     const target = e.target
     const anchor = target instanceof Element ? target.closest('a[href]') : null
     if (!anchor) return
+    // A section can name itself with data-block; the name is sent as the block prop.
+    const block = anchor.closest('[data-block]')?.getAttribute('data-block')
     trackEvent('ab_cta_click', {
       ab_variant: abVariant,
       target: anchor.getAttribute('href') ?? '',
+      ...(block ? { block } : {}),
     })
   }
 
