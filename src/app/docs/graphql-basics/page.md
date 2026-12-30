@@ -8,7 +8,7 @@ nextjs:
   metadata:
     title: Learn the GraphQL Basics for TerminusDB
     keywords: IRI, RDF, GraphQL, CMS
-    description: Learn to query TerminusDB using GraphQL with a Star Wars dataset cloned from the public templates server.
+    description: How to use GraphQL with TerminusDB. Find the endpoint, write a query, follow links and page the results, with a Star Wars example dataset.
     openGraph:
       images: https://assets.terminusdb.com/docs/graphqll-basics.png
     alternates:
@@ -29,9 +29,32 @@ This guide teaches you the basics of querying TerminusDB with GraphQL. You will 
 >   -d '{"remote_url": "https://data.terminusdb.org/public/star-wars", "label": "Star Wars", "comment": "Star Wars dataset"}'
 > ```
 
-You can run GraphQL queries against your local instance at `http://localhost:6363/api/graphql/admin/star-wars`.
+## How to use GraphQL in short
 
-Now you have two panels, one on the left for query, and one on the right for results.
+GraphQL is a query language for APIs. You send one request and you name the exact fields that you want back. These are the steps:
+
+1. **Find the endpoint.** A GraphQL API has one URL. In TerminusDB it is `/api/graphql/ORG/DATABASE`, for example `http://localhost:6363/api/graphql/admin/star-wars`. See [Connecting to GraphQL](/docs/connecting-to-graphql-reference/) for branches and authentication.
+2. **Write a query.** Name a type and the fields that you want: `query { People(limit: 5) { label } }`.
+3. **Follow links with nested fields.** Put a field selection inside a link field, for example `homeworld { label }`.
+4. **Narrow and page the results** with arguments such as `filter`, `limit` and `offset`.
+5. **Send the query as an HTTP POST** with a JSON body, or use a GraphQL IDE such as GraphiQL. An IDE gives you autocomplete and a schema browser.
+6. **Change data with mutations.** See [GraphQL mutations](/docs/graphql-mutations/).
+
+The same query as a `curl` call:
+
+```bash
+curl -u admin:root -X POST http://localhost:6363/api/graphql/admin/star-wars \
+  -H "Content-Type: application/json" \
+  -d '{"query": "query { People(limit: 2) { label } }"}'
+```
+
+The rest of this guide shows each step with the Star Wars dataset.
+
+## Open GraphiQL
+
+TerminusDB ships with GraphiQL, a GraphQL IDE in the browser. Open `http://localhost:6363/api/graphiql/admin/star-wars` and set the Authorization header in the Headers panel. For the default install, use `{"Authorization": "Basic YWRtaW46cm9vdA=="}`.
+
+Now you have two panels, one on the left for the query, and one on the right for the results.
 
 ## Entering a query
 
@@ -43,7 +66,7 @@ query{
 }
 ```
 
-If at the cursor point you type: `Ctrl-c` you'll get a list of options you can choose from. These options are legal GraphQL syntax according to your provided schema. Let's search for people from the Star Wars universe.
+If you press `Ctrl-Space` at the cursor point, you'll get a list of options you can choose from. These options are legal GraphQL syntax according to your provided schema. Let's search for people from the Star Wars universe.
 
 ```graphql
 query{
@@ -89,7 +112,7 @@ This should result in:
 }
 ```
 
-To get more fields in our query, we can just add words, using `Ctrl-c` if we are stuck for names of fields.
+To get more fields in our query, we can just add words, using `Ctrl-Space` if we are stuck for names of fields.
 
 ```graphql
 query{
