@@ -6,6 +6,7 @@ import { Hero } from '@/components/Hero'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { SiteSection, SectionHeading, BentoGrid, DeploymentOptions, SiteFaq } from '@/components/site/marketing'
 import { TrackedLink } from '@/components/TrackedLink'
+import { TERMINUSDB_DOCKER_RUN } from '@/lib/quickstart'
 import { siteMetadata } from '@/lib/site-metadata'
 
 export const metadata: Metadata = siteMetadata({
@@ -69,7 +70,7 @@ export default function HomePage() {
         ['Raw JSON API for a fast start','Use the document API directly to create, read, update and query JSON while learning the database workflow.'],
         ['Strong schema when you need it','Add types, cardinality, relationships and RDF-based knowledge-graph semantics when the model needs the full database strength.'],
       ].map(([title,body]) => <div key={title} className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800 dark:bg-slate-900/60"><h3 className="font-semibold text-slate-950 dark:text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p></div>)}</div>
-      <div className="mt-8 overflow-x-auto rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>docker run -it -p 6363:6363 terminusdb/terminusdb-server:latest</pre></div>
+      <div className="mt-8 overflow-x-auto rounded-2xl bg-slate-950 p-6 font-mono text-sm text-sky-100 shadow-xl"><pre>{TERMINUSDB_DOCKER_RUN}</pre></div>
       <div className="mt-5 flex flex-col gap-2 text-sm"><TrackedLink id="btn-home-quickstart-docs" href="/docs/get-started/" className="inline-block font-semibold text-sky-600 dark:text-sky-300">Open the quickstart →</TrackedLink><TrackedLink href="/docs/quickstart-example/" className="inline-block text-slate-600 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300">Open the longer example →</TrackedLink></div>
     </SiteSection>
     <SiteSection>

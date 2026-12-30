@@ -19,7 +19,8 @@ media: []
 
 ## TerminusDB Documentation
 
-TerminusDB is a knowledge graph database with built-in version control. It stores JSON documents as graph structures, tracks every change as an immutable commit, and supports branching, merging, and [time travel queries](/docs/graph-database-with-time-travel-queries/) over your data history.
+{% ab-variant test="docs-home-orientation" variant="A" %}
+TerminusDB is a knowledge graph database with built-in version control for [graphs](/docs/knowledge-graph-database/) and [vectors](/vector-search/). It stores JSON documents as graph structures, tracks every change as an immutable commit, and supports branching, merging, and [time travel queries](/docs/graph-database-with-time-travel-queries/) over your data history.
 
 TerminusDB is open source and free to use, maintained by the team at [Gettier](https://gettier.ai) in collaboration with the community.
 
@@ -27,7 +28,7 @@ TerminusDB is open source and free to use, maintained by the team at [Gettier](h
 
 - **New to TerminusDB?** — [Get Started tutorial](/docs/get-started/) walks you through installation and your first database.
 - **Evaluating TerminusDB?** — Read [What is TerminusDB?](/docs/terminusdb-explanation/) for capabilities and architecture, or see [how it compares to MongoDB](/docs/terminusdb-vs-mongodb/).
-- **Looking for a specific feature?** — [Browse by Topic](/docs/topics/list) to navigate the documentation by subject area.
+- **Looking for a specific feature?** — [Browse by Topic](/docs/topics/) to navigate the documentation by subject area.
 
 ### Installation
 
@@ -38,3 +39,8 @@ TerminusDB is open source and free to use, maintained by the team at [Gettier](h
 ### Collaborate with teams
 
 Use the [TerminusDB Cloud](/docs/cloud/) environment to collaborate on data products in shared instances, push and pull between local and remote databases, and manage change-request workflows — similar to how software teams collaborate on code with Git.
+{% /ab-variant %}
+
+{% ab-variant test="docs-home-orientation" variant="B" %}
+{% docs-home-orientation /%}
+{% /ab-variant %}

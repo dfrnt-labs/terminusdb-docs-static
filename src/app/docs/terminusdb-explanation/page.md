@@ -96,7 +96,7 @@ Both are graph databases. The key differences:
 
 Choose TerminusDB when you need versioned graph data, audit trails, schema rigour, or HTTP-native integration. Choose Neo4j when you need a mature property graph ecosystem, advanced graph algorithms (GDS library), or Cypher's expressive pattern matching.
 
-For the full comparison, see [TerminusDB vs Neo4j](/docs/terminusdb-vs-neo4j/).
+For the full comparison, see [TerminusDB as a Neo4j alternative](/docs/terminusdb-vs-neo4j/).
 
 ### vs Traditional RDF Triple Stores
 

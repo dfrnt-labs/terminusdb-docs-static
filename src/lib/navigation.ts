@@ -274,6 +274,10 @@ export const navigation: Navigation[] = [
             href: '/docs/diff-and-patch-operations',
           },
           {
+            title: 'Branch, Diff and Merge Tutorial',
+            href: '/docs/branch-diff-merge-tutorial',
+          },
+          {
             title: 'Recover Data',
             href: '/docs/recovery-tutorial',
           },
