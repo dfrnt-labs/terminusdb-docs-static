@@ -9,7 +9,7 @@
  * No rewrites, no simplifications — if these tests fail, the docs are wrong.
  *
  * Executable blocks:
- *   0. [fenced] Start TerminusDB v12 Docker container on port 6363
+ *   0. [fenced] Start TerminusDB v12.1.0-rc9 Docker container on port 6363
  *   1. [http-example] GET /api/info — verify TerminusDB is running
  *   2. [quickstart-clone] Clone star-wars database from data.terminusdb.org to localhost
  *   3. [http-example] Create branch 'what-if' from main on star-wars database
@@ -209,7 +209,7 @@ describe("get-started — page code blocks", function () {
     const res = await apiCall("PUT", "/api/document/admin/star-wars/local/branch/what-if?author=admin&message=What+if+Anakin+turned+to+the+Dark+Side", "{\"@type\":\"Person\",\"@id\":\"Person/Anakin%20Skywalker\",\"name\":\"Anakin Skywalker\",\"eye_color\":\"yellow\",\"mass\":120,\"quote\":\"I am your father.\",\"side\":\"Dark Side\",\"birth_year\":\"41.9BBY\",\"faction\":\"Jedi Order\",\"films\":[\"Film/Attack%20of%20the%20Clones\",\"Film/Revenge%20of%20the%20Sith\",\"Film/The%20Phantom%20Menace\"],\"gender\":\"male\",\"hair_color\":\"blond\",\"height\":188,\"homeworld\":\"Planet/Tatooine\",\"species\":[\"Species/Human\"]}")
 
     assert.ok(res.status >= 200 && res.status < 300, `Request failed: ${res.status} ${res.text}`)
-    assert.ok(res.text.includes("terminusdb:///data/Person/Anakin%20Skywalker"), `Response should contain "terminusdb:///data/Person/Anakin%20Skywalker", got: ${res.text.slice(0, 200)}`)
+    assert.ok(res.text.includes("\"Person/Anakin%20Skywalker\""), `Response should contain "Person/Anakin%20Skywalker", got: ${res.text.slice(0, 200)}`)
   })
 
   // -------------------------------------------------------------------------
