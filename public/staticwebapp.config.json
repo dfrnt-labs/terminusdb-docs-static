@@ -490,6 +490,101 @@
       "statusCode": 301
     },
     {
+      "route": "/blog/collaborative-research-database",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/critical-asset-management-system",
+      "redirect": "/blog/ui-sdk-workshop/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/terminusdb-10-1-5-release",
+      "redirect": "/docs/releases/10-1-changelog/#v10-1-5",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/terminusdb-a-headless-cms",
+      "redirect": "/blog/content-revolution/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/jointhe-data-centric-revolution",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/8-reasons-to-version-control-your-database",
+      "redirect": "/docs/graph-database-with-git-like-version-control/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/git-for-data",
+      "redirect": "/docs/git-for-data-reference/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/graph-database-fundamentals",
+      "redirect": "/docs/graphs-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/what-is-a-data-product",
+      "redirect": "/docs/datalog-queries-between-data-products/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/graph-fundamentals-part-1-rdf-db",
+      "redirect": "/docs/graphs-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/graph-fundamentals-part-3-graph-schema-languages",
+      "redirect": "/blog/knowledge-graph-schema-design/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/why-graph-will-win",
+      "redirect": "/docs/graphs-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/the-power-of-web-object-query-language",
+      "redirect": "/docs/woql-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/9-reasons-why-you-need-an-immutable-database",
+      "redirect": "/docs/immutability-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/multi-model-database",
+      "redirect": "/docs/terminusdb-explanation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/terminusdb-joins-the-ai-infrastructure-alliance-as-a-founding-member",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/cams-ui-preview",
+      "redirect": "/docs/document-ui-sdk/",
+      "statusCode": 301
+    },
+    {
+      "route": "/vectorlink/semantic-search",
+      "redirect": "/docs/use-vectorlink/",
+      "statusCode": 301
+    },
+    {
+      "route": "/hub/download",
+      "redirect": "/docs/cloud/",
+      "statusCode": 301
+    },
+    {
       "route": "/blog/json-diff-and-patch-the-future",
       "redirect": "/blog/2022-02-14-json-diff-and-patch/",
       "statusCode": 301

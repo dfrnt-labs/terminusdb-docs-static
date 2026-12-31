@@ -120,6 +120,10 @@ jobs:
             --exclude '^https?://(?:www\.)?stackoverflow\.com(?:[/?#]|$)'
             --exclude '^https?://(?:www\.)?researchgate\.net(?:[/?#]|$)'
             --exclude '^https?://codesandbox\.io(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?versionxl\.com(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?image-ppubs\.uspto\.gov(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?mitpress\.mit\.edu(?:[/?#]|$)'
+            --exclude '^https?://(?:www\.)?azuremarketplace\.microsoft\.com(?:[/?#]|$)'
             --exclude '^https?://data\.terminusdb\.org/public/'
             --max-concurrency 8
             --timeout 30

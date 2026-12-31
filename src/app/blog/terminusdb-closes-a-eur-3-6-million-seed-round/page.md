@@ -33,7 +33,7 @@ Kevin Feeney, CEO of TerminusDB said, *“funding from such high-quality investo
 
 ## About TerminusDB
 
-TerminusDB spun-out from Trinity College Dublin in 2018. The co-founders were both researchers in the University. TerminusDB is an immutable distributed [open-source graph database](/products/terminusdb/) and [document store](/docs/documents-explanation/). It is designed for collaboratively building data-intensive applications and knowledge graphs. TerminusHub is a subscription service that allows you to share data with your team. TerminusDB is a founding member of the [AI Infrastructure Alliance](/blog/terminusdb-joins-the-ai-infrastructure-alliance-as-a-founding-member/) ([Bloomberg story](https://www.bloomberg.com/press-releases/2021-02-24/the-ai-infrastructure-alliance-launches-with-25-members-to-create-the-canonical-stack-for-artificial-intelligence-projects)).
+TerminusDB spun-out from Trinity College Dublin in 2018. The co-founders were both researchers in the University. TerminusDB is an immutable distributed [open-source graph database](/products/terminusdb/) and [document store](/docs/documents-explanation/). It is designed for collaboratively building data-intensive applications and knowledge graphs. TerminusHub is a subscription service that allows you to share data with your team. TerminusDB is a founding member of the [AI Infrastructure Alliance](/blog/terminusdb-joins-the-ai-infrastructure-alliance-as-a-founding-member/) (Bloomberg story).
 
 ### About Volta Ventures
 
