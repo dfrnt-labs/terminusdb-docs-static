@@ -1,4 +1,7 @@
 {
+  "mimeTypes": {
+    ".cast": "application/x-asciicast"
+  },
   "trailingSlash": "auto",
   "globalHeaders": {
     "X-Frame-Options": "deny",
@@ -7,6 +10,7 @@
   "routes": [
     {"route":"/_next/static/*","headers":{"Cache-Control":"public, max-age=31536000, immutable"}},
     {"route":"/t/data/*"},
+    {"route":"/preview/*","headers":{"X-Robots-Tag":"noindex, nofollow"}},
     {"route":"/docs/use-the-clients","redirect":"/docs/install-terminusdb-js-client/","statusCode":301},
     {"route":"/docs/use-the-javascript-client","redirect":"/docs/connect-with-the-javascript-client/","statusCode":301},
     {"route":"/docs/use-the-python-client","redirect":"/docs/connect-with-python-client/","statusCode":301},

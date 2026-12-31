@@ -163,9 +163,16 @@ module.exports = {
    * next-sitemap's default (build time), which is the previous behaviour.
    */
   // Exclude /docs/topics/* from the sitemap to avoid content dilution.
+  // /preview/* holds unpublished review pages and is never listed.
   // These are navigational aggregation pages (tag indexes, topic graph),
   // not canonical content pages.
-  exclude: ['/docs/topics', '/docs/topics/*', '/contact/thanks'],
+  exclude: [
+    '/docs/topics',
+    '/docs/topics/*',
+    '/contact/thanks',
+    '/preview',
+    '/preview/*',
+  ],
 
   transform: async (config, rawLoc) => {
     const loc = repairIndexLoc(rawLoc)
@@ -174,7 +181,12 @@ module.exports = {
 
     // Defensive: also skip topics paths in case the exclude glob misses
     // trailing-slash variants.
-    if (slug === 'contact/thanks' || slug === '404') {
+    if (
+      slug === 'contact/thanks' ||
+      slug === '404' ||
+      slug === 'preview' ||
+      slug.startsWith('preview/')
+    ) {
       return null
     }
 
