@@ -11,7 +11,7 @@ nextjs:
     openGraph:
       type: article
       publishedTime: "2023-01-05T00:00:00Z"
-      images: https://terminusdb.com/wp-content/uploads/2023/01/succinct-data-structures-delta-encoding-whitepaper-feature-img.png
+      images: https://terminusdb.com/images/og-terminusdb.jpg
 media: []
 ---
 

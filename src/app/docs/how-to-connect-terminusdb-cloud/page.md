@@ -13,12 +13,7 @@ nextjs:
       images: https://terminusdb.com/images/og-terminusdb-docs.jpg
     alternates:
       canonical: https://terminusdb.com/docs/how-to-connect-terminusdb-cloud/
-media:
-  - alt: Client examples
-    caption: ""
-    media_type: Image
-    title: Client examples
-    value: https://cdn.terminusdb.com/img/terminus-cms/client_api_connection.jpeg
+media: []
 ---
 
 {% callout type="note" %}
