@@ -23,12 +23,34 @@ const redirectRoutes = redirects.map(({ source, destination, permanent }) => ({
 }));
 
 config.routes = [...otherRoutes, ...redirectRoutes];
-const json = JSON.stringify(config, null, 2) + "\n";
+// Azure Static Web Apps rejects a staticwebapp.config.json over 20 KB, and
+// the deploy then fails. Pretty-printing every route over 5 lines made the
+// file too big. So we write one route per line, and keep the other keys
+// pretty-printed. This keeps the file small and the diffs readable.
+const SWA_CONFIG_LIMIT = 20 * 1024;
+const formatConfig = (cfg) => {
+  const parts = Object.entries(cfg).map(([key, value]) => {
+    if (key === "routes") {
+      const lines = value.map((route) => "    " + JSON.stringify(route));
+      return `  "routes": [\n${lines.join(",\n")}\n  ]`;
+    }
+    return `  ${JSON.stringify(key)}: ` + JSON.stringify(value, null, 2).replace(/\n/g, "\n  ");
+  });
+  return "{\n" + parts.join(",\n") + "\n}\n";
+};
+const json = formatConfig(config);
+const size = Buffer.byteLength(json, "utf8");
+if (size > SWA_CONFIG_LIMIT) {
+  console.error(
+    `sync-swa-redirects: ${swaPath} is ${size} bytes. Azure Static Web Apps allows at most ${SWA_CONFIG_LIMIT} bytes, so the deploy would fail. Remove or merge redirects (use wildcards) before you continue.`
+  );
+  process.exit(1);
+}
 const previous = readFileSync(swaPath, "utf8");
 writeFileSync(swaPath, json);
 // postbuild placement means out/ already exists; keep the exported copy in
 // sync without requiring a re-export.
 if (existsSync("out")) writeFileSync("out/staticwebapp.config.json", json);
 console.log(
-  `sync-swa-redirects: ${redirectRoutes.length} redirects${previous === json ? " (unchanged)" : ""}`
+  `sync-swa-redirects: ${redirectRoutes.length} redirects, ${size} of ${SWA_CONFIG_LIMIT} bytes${previous === json ? " (unchanged)" : ""}`
 );

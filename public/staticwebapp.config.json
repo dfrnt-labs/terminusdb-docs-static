@@ -5,770 +5,159 @@
     "Access-Control-Allow-Origin": "*"
   },
   "routes": [
-    {
-      "route": "/_next/static/*",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
-      "route": "/t/data/*"
-    },
-    {
-      "route": "/docs/use-the-clients",
-      "redirect": "/docs/install-terminusdb-js-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/use-the-javascript-client",
-      "redirect": "/docs/connect-with-the-javascript-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/use-the-python-client",
-      "redirect": "/docs/connect-with-python-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/collaboration-with-javascript-client",
-      "redirect": "/docs/clone-a-project/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/collaboration-with-python-client",
-      "redirect": "/docs/clone-a-project/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-install-options",
-      "redirect": "/docs/install-terminusdb-as-a-docker-container/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-query-cookbook",
-      "redirect": "/docs/how-to-query-with-woql/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/woql",
-      "redirect": "/docs/woql-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/add-documents-with-python-client",
-      "redirect": "/docs/add-a-document/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/get-documents-with-python-client",
-      "redirect": "/docs/get-documents/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/edit-documents-with-python-client",
-      "redirect": "/docs/edit-a-document/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/delete-documents-with-python-client",
-      "redirect": "/docs/delete-a-document/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/create-database-with-python-client",
-      "redirect": "/docs/create-a-database/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/add-a-schema-with-the-python-client",
-      "redirect": "/docs/add-a-schema/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/woql-query-with-python-client",
-      "redirect": "/docs/run-woql-query/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/clone-a-database-with-python",
-      "redirect": "/docs/clone-a-project/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/reset-to-a-commit-with-python",
-      "redirect": "/docs/reset-a-project/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/squash-a-project-with-python",
-      "redirect": "/docs/squash-projects/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/branch-a-project",
-      "redirect": "/docs/branch-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/branch-a-project-with-the-python-client",
-      "redirect": "/docs/branch-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/install-the-python-client",
-      "redirect": "/docs/install-terminusdb-js-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/connect-to-a-database",
-      "redirect": "/docs/connect-with-the-javascript-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/connect-to-a-database-with-python-client",
-      "redirect": "/docs/connect-with-python-client/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/time-travel-to-previous-commits",
-      "redirect": "/docs/time-travel-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/time-travel-with-python",
-      "redirect": "/docs/time-travel-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/get-started-with-terminusdb",
-      "redirect": "/docs/get-started/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/how-to-connect-terminuscms",
-      "redirect": "/docs/how-to-connect-terminusdb-cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminuscms-dashboard-reference",
-      "redirect": "/docs/terminusdb-cms-dashboard-reference/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminuscms-data-types",
-      "redirect": "/docs/xsd-data-types/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/clone-a-demo-terminuscms-project",
-      "redirect": "/docs/clone-a-demo-project/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/create-a-project-with-terminuscms",
-      "redirect": "/docs/create-a-database/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/create-a-team-with-terminuscms",
-      "redirect": "/docs/access-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/get-your-api-key-from-terminuscms",
-      "redirect": "/docs/get-your-api-key/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/invite-users-using-terminuscms",
-      "redirect": "/docs/access-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/manage-projects-with-terminuscms",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/collaboration-with-terminuscms-dashboard",
-      "redirect": "/docs/use-the-collaboration-features/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-data-types",
-      "redirect": "/docs/xsd-data-types/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/create-a-project",
-      "redirect": "/docs/create-a-database/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/create-a-team",
-      "redirect": "/docs/access-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/invite-users",
-      "redirect": "/docs/access-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/manage-projects",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/collaboration-with-dashboard",
-      "redirect": "/docs/use-the-collaboration-features/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/curate-and-import-data",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/use-the-admin-ui-curate-and-import-data",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/ui-components",
-      "redirect": "/docs/document-ui-template/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/usetdbdocuments",
-      "redirect": "/docs/document-ui-template/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/usetdbgraphqlquery",
-      "redirect": "/docs/document-ui-template/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/viewdocumentcomponent",
-      "redirect": "/docs/document-ui-template/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/documentclassessummary",
-      "redirect": "/docs/document-ui-template/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/choice-document",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/choice-subdocuments",
-      "redirect": "/docs/legacy/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-cloud",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/what-is-dfrnt",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/how-to-connect-dfrnt-hub",
-      "redirect": "/docs/how-to-connect-terminusdb-cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/dfrnt-dashboard-reference",
-      "redirect": "/docs/terminusdb-cms-dashboard-reference/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/dfrnt-data-types",
-      "redirect": "/docs/xsd-data-types/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/topics/dfrnt-cloud",
-      "redirect": "/docs/topics/terminusdb-cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/product-tour",
-      "redirect": "/docs/at-a-glance/",
-      "statusCode": 301
-    },
-    {
-      "route": "/about",
-      "redirect": "/#community",
-      "statusCode": 301
-    },
-    {
-      "route": "/products",
-      "redirect": "/product/",
-      "statusCode": 301
-    },
-    {
-      "route": "/products/terminusdb",
-      "redirect": "/product/",
-      "statusCode": 301
-    },
-    {
-      "route": "/products/terminusx",
-      "redirect": "/product/",
-      "statusCode": 301
-    },
-    {
-      "route": "/products/schema-as-a-service",
-      "redirect": "/product/",
-      "statusCode": 301
-    },
-    {
-      "route": "/products/jsondiff",
-      "redirect": "/docs/json-diff-and-patch/",
-      "statusCode": 301
-    },
-    {
-      "route": "/why-terminus",
-      "redirect": "/product/",
-      "statusCode": 301
-    },
-    {
-      "route": "/aboutus",
-      "redirect": "/company/",
-      "statusCode": 301
-    },
-    {
-      "route": "/community",
-      "redirect": "/#community",
-      "statusCode": 301
-    },
-    {
-      "route": "/hub",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/cloud",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/faq",
-      "redirect": "/docs/start-here/",
-      "statusCode": 301
-    },
-    {
-      "route": "/llm.txt",
-      "redirect": "/docs/llms.txt",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/install-terminusdb",
-      "redirect": "/docs/self-hosted-installation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-enterprise",
-      "redirect": "/docs/enterprise/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/index/json-diff-and-patch",
-      "redirect": "/docs/json-diff-and-patch/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/index/terminusx-db/how-to-guides/generate-document-user-interfaces/get-started-with-the-documents-user-interface",
-      "redirect": "/docs/document-ui-sdk/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusx/time-travel",
-      "redirect": "/docs/time-travel-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/time-travel-how-to",
-      "redirect": "/docs/time-travel-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/commit-history",
-      "redirect": "/docs/time-travel-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/how-to-use-the-history-api",
-      "redirect": "/docs/version-controlled-json/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/branching-and-merging",
-      "redirect": "/docs/branch-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/how-to-merge-branches",
-      "redirect": "/docs/merge-howto/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb/security",
-      "redirect": "/docs/access-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/graphql-query",
-      "redirect": "/docs/graphql-query-reference/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/rest-api",
-      "redirect": "/docs/openapi/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/technical-documentation-terminuscms-og.png",
-      "redirect": "https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png",
-      "statusCode": 301
-    },
-    {
-      "route": "/the-semantic-data-practitioner/datalog-with-knowledge-graphs-as-data-products-in-terminusdb-3239c800bb98",
-      "redirect": "/docs/datalog-queries-between-data-products/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2026-02-03-terminusdb-12.1-release",
-      "redirect": "/docs/releases/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2026-01-20-live-commit-streams",
-      "redirect": "/docs/graphql-subscriptions/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/live-commit-streams",
-      "redirect": "/docs/graphql-subscriptions/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2023-05-19-writing-a-vector-database-in-rust",
-      "redirect": "/blog/vector-database-and-vector-embeddings/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/succinct-data-structures-for-modern-databases",
-      "redirect": "/blog/2023-01-05-succinct-data-structures-for-modern-databases/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/json-diff-and-patch-module",
-      "redirect": "/blog/2022-02-14-json-diff-and-patch/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/graph-fundamentals-part-2-labeled-property-graphs",
-      "redirect": "/docs/graphs-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/organisation-wide-knowledge-graph",
-      "redirect": "/docs/knowledge-graph-database/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2022-application-development-trends",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/collaborative-research-database",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/critical-asset-management-system",
-      "redirect": "/blog/ui-sdk-workshop/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-10-1-5-release",
-      "redirect": "/docs/releases/10-1-changelog/#v10-1-5",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-a-headless-cms",
-      "redirect": "/blog/content-revolution/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/jointhe-data-centric-revolution",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/8-reasons-to-version-control-your-database",
-      "redirect": "/docs/graph-database-with-git-like-version-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/git-for-data",
-      "redirect": "/docs/git-for-data-reference/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/graph-database-fundamentals",
-      "redirect": "/docs/graphs-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/what-is-a-data-product",
-      "redirect": "/docs/datalog-queries-between-data-products/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/graph-fundamentals-part-1-rdf-db",
-      "redirect": "/docs/graphs-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/graph-fundamentals-part-3-graph-schema-languages",
-      "redirect": "/blog/knowledge-graph-schema-design/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/why-graph-will-win",
-      "redirect": "/docs/graphs-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/the-power-of-web-object-query-language",
-      "redirect": "/docs/woql-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/9-reasons-why-you-need-an-immutable-database",
-      "redirect": "/docs/immutability-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/multi-model-database",
-      "redirect": "/docs/terminusdb-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-joins-the-ai-infrastructure-alliance-as-a-founding-member",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/cams-ui-preview",
-      "redirect": "/docs/document-ui-sdk/",
-      "statusCode": 301
-    },
-    {
-      "route": "/vectorlink/semantic-search",
-      "redirect": "/docs/use-vectorlink/",
-      "statusCode": 301
-    },
-    {
-      "route": "/hub/download",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/json-diff-and-patch-the-future",
-      "redirect": "/blog/2022-02-14-json-diff-and-patch/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/many-worlds-a-philosophy-of-data-collaboration",
-      "redirect": "/blog/2022-02-14-many-worlds/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/what-if-mongodb-and-neo4j-had-a-baby",
-      "redirect": "/blog/2022-02-14-mongo-neo4j-terminusx/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/uri-generation",
-      "redirect": "/blog/2022-02-28-whats-in-a-name/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/mergeable-records-a-data-modeling-approach",
-      "redirect": "/blog/2022-03-04-mergeable-records/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-v10-1-0",
-      "redirect": "/blog/2022-06-14-terminusdb-10.1.0-the-mule/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/the-mule-release",
-      "redirect": "/blog/2022-06-14-terminusdb-10.1.0-the-mule/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/blank-nodes-in-rdf",
-      "redirect": "/blog/2022-06-24-blank-nodes-in-rdf/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-internals",
-      "redirect": "/blog/2022-11-07-terminusdb-internals/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-internals-2",
-      "redirect": "/blog/2022-11-14-terminusdb-internals-2/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/terminusdb-internals-3",
-      "redirect": "/blog/2022-11-21-terminusdb-internals-3/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/schema-migration",
-      "redirect": "/blog/2023-04-24-schema-migration/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/archive",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/all-posts",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/category/*",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/tag/*",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/terminuscms",
-      "redirect": "/docs/cloud/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2020/09/20/hackathon-work-with-terminusdb-and-terminushub-to-built-a-versioned-controlled-knowledge-graph-of-all-of-human-history",
-      "redirect": "/blog/human-history-knowledge-graph/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2020/05/29/continuous-everything-as-code",
-      "redirect": "/blog/continuous-everything-as-code/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2021/03/15/terminusdb-closes-a-eur-3-6-million-seed-round",
-      "redirect": "/blog/terminusdb-closes-a-eur-3-6-million-seed-round/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2020/03/20/deploy-heroku",
-      "redirect": "/blog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/blog/2019/06/11/prolog-meta-interpretation-for-syntax-checking",
-      "redirect": "/blog/prolog-meta-interpretation-for-syntax-checking/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/knowledge-graph-version-control",
-      "redirect": "/docs/knowledge-graph-database-version-control/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/unification-of-variables-in-datalog",
-      "redirect": "/docs/what-is-unification/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/data-types",
-      "redirect": "/docs/xsd-data-types/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/datalog-explanation",
-      "redirect": "/docs/what-is-datalog/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-mcp",
-      "redirect": "/docs/ai-agent-setup/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/terminusdb-mcp-reference",
-      "redirect": "/docs/ai-agent-setup/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/use-terminusdb-mcp",
-      "redirect": "/docs/ai-agent-setup/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/document-type-inference",
-      "redirect": "/docs/document-types-comparison/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/acid-verification-alice-jepsen",
-      "redirect": "/docs/acid-transactions-explanation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/bike-tutorial",
-      "redirect": "/docs/woql-tutorial/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/xdd-datetimeinterval-time-tour",
-      "redirect": "/docs/datetime-interval-semantics/",
-      "statusCode": 301
-    },
-    {
-      "route": "/docs/migrate-from-mongodb",
-      "redirect": "/docs/terminusdb-vs-mongodb/",
-      "statusCode": 301
-    },
-    {
-      "route": "/c/*",
-      "redirect": "https://discord.gg/GZ5gaCmBHc",
-      "statusCode": 301
-    },
-    {
-      "route": "/t/*",
-      "redirect": "https://discord.gg/GZ5gaCmBHc",
-      "statusCode": 301
-    },
-    {
-      "route": "/u/*",
-      "redirect": "https://discord.gg/GZ5gaCmBHc",
-      "statusCode": 301
-    }
+    {"route":"/_next/static/*","headers":{"Cache-Control":"public, max-age=31536000, immutable"}},
+    {"route":"/t/data/*"},
+    {"route":"/docs/use-the-clients","redirect":"/docs/install-terminusdb-js-client/","statusCode":301},
+    {"route":"/docs/use-the-javascript-client","redirect":"/docs/connect-with-the-javascript-client/","statusCode":301},
+    {"route":"/docs/use-the-python-client","redirect":"/docs/connect-with-python-client/","statusCode":301},
+    {"route":"/docs/collaboration-with-javascript-client","redirect":"/docs/clone-a-project/","statusCode":301},
+    {"route":"/docs/collaboration-with-python-client","redirect":"/docs/clone-a-project/","statusCode":301},
+    {"route":"/docs/terminusdb-install-options","redirect":"/docs/install-terminusdb-as-a-docker-container/","statusCode":301},
+    {"route":"/docs/terminusdb-query-cookbook","redirect":"/docs/how-to-query-with-woql/","statusCode":301},
+    {"route":"/docs/woql","redirect":"/docs/woql-explanation/","statusCode":301},
+    {"route":"/docs/add-documents-with-python-client","redirect":"/docs/add-a-document/","statusCode":301},
+    {"route":"/docs/get-documents-with-python-client","redirect":"/docs/get-documents/","statusCode":301},
+    {"route":"/docs/edit-documents-with-python-client","redirect":"/docs/edit-a-document/","statusCode":301},
+    {"route":"/docs/delete-documents-with-python-client","redirect":"/docs/delete-a-document/","statusCode":301},
+    {"route":"/docs/create-database-with-python-client","redirect":"/docs/create-a-database/","statusCode":301},
+    {"route":"/docs/add-a-schema-with-the-python-client","redirect":"/docs/add-a-schema/","statusCode":301},
+    {"route":"/docs/woql-query-with-python-client","redirect":"/docs/run-woql-query/","statusCode":301},
+    {"route":"/docs/clone-a-database-with-python","redirect":"/docs/clone-a-project/","statusCode":301},
+    {"route":"/docs/reset-to-a-commit-with-python","redirect":"/docs/reset-a-project/","statusCode":301},
+    {"route":"/docs/squash-a-project-with-python","redirect":"/docs/squash-projects/","statusCode":301},
+    {"route":"/docs/branch-a-project","redirect":"/docs/branch-howto/","statusCode":301},
+    {"route":"/docs/branch-a-project-with-the-python-client","redirect":"/docs/branch-howto/","statusCode":301},
+    {"route":"/docs/install-the-python-client","redirect":"/docs/install-terminusdb-js-client/","statusCode":301},
+    {"route":"/docs/connect-to-a-database","redirect":"/docs/connect-with-the-javascript-client/","statusCode":301},
+    {"route":"/docs/connect-to-a-database-with-python-client","redirect":"/docs/connect-with-python-client/","statusCode":301},
+    {"route":"/docs/time-travel-to-previous-commits","redirect":"/docs/time-travel-howto/","statusCode":301},
+    {"route":"/docs/time-travel-with-python","redirect":"/docs/time-travel-howto/","statusCode":301},
+    {"route":"/docs/get-started-with-terminusdb","redirect":"/docs/get-started/","statusCode":301},
+    {"route":"/docs/how-to-connect-terminuscms","redirect":"/docs/how-to-connect-terminusdb-cloud/","statusCode":301},
+    {"route":"/docs/terminuscms-dashboard-reference","redirect":"/docs/terminusdb-cms-dashboard-reference/","statusCode":301},
+    {"route":"/docs/terminuscms-data-types","redirect":"/docs/xsd-data-types/","statusCode":301},
+    {"route":"/docs/clone-a-demo-terminuscms-project","redirect":"/docs/clone-a-demo-project/","statusCode":301},
+    {"route":"/docs/create-a-project-with-terminuscms","redirect":"/docs/create-a-database/","statusCode":301},
+    {"route":"/docs/create-a-team-with-terminuscms","redirect":"/docs/access-control/","statusCode":301},
+    {"route":"/docs/get-your-api-key-from-terminuscms","redirect":"/docs/get-your-api-key/","statusCode":301},
+    {"route":"/docs/invite-users-using-terminuscms","redirect":"/docs/access-control/","statusCode":301},
+    {"route":"/docs/manage-projects-with-terminuscms","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/collaboration-with-terminuscms-dashboard","redirect":"/docs/use-the-collaboration-features/","statusCode":301},
+    {"route":"/docs/terminusdb-data-types","redirect":"/docs/xsd-data-types/","statusCode":301},
+    {"route":"/docs/create-a-project","redirect":"/docs/create-a-database/","statusCode":301},
+    {"route":"/docs/create-a-team","redirect":"/docs/access-control/","statusCode":301},
+    {"route":"/docs/invite-users","redirect":"/docs/access-control/","statusCode":301},
+    {"route":"/docs/manage-projects","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/collaboration-with-dashboard","redirect":"/docs/use-the-collaboration-features/","statusCode":301},
+    {"route":"/docs/curate-and-import-data","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/use-the-admin-ui-curate-and-import-data","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/ui-components","redirect":"/docs/document-ui-template/","statusCode":301},
+    {"route":"/docs/usetdbdocuments","redirect":"/docs/document-ui-template/","statusCode":301},
+    {"route":"/docs/usetdbgraphqlquery","redirect":"/docs/document-ui-template/","statusCode":301},
+    {"route":"/docs/viewdocumentcomponent","redirect":"/docs/document-ui-template/","statusCode":301},
+    {"route":"/docs/documentclassessummary","redirect":"/docs/document-ui-template/","statusCode":301},
+    {"route":"/docs/choice-document","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/choice-subdocuments","redirect":"/docs/legacy/","statusCode":301},
+    {"route":"/docs/terminusdb-cloud","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/docs/what-is-dfrnt","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/docs/how-to-connect-dfrnt-hub","redirect":"/docs/how-to-connect-terminusdb-cloud/","statusCode":301},
+    {"route":"/docs/dfrnt-dashboard-reference","redirect":"/docs/terminusdb-cms-dashboard-reference/","statusCode":301},
+    {"route":"/docs/dfrnt-data-types","redirect":"/docs/xsd-data-types/","statusCode":301},
+    {"route":"/docs/topics/dfrnt-cloud","redirect":"/docs/topics/terminusdb-cloud/","statusCode":301},
+    {"route":"/docs/product-tour","redirect":"/docs/at-a-glance/","statusCode":301},
+    {"route":"/about","redirect":"/#community","statusCode":301},
+    {"route":"/products","redirect":"/product/","statusCode":301},
+    {"route":"/products/terminusdb","redirect":"/product/","statusCode":301},
+    {"route":"/products/terminusx","redirect":"/product/","statusCode":301},
+    {"route":"/products/schema-as-a-service","redirect":"/product/","statusCode":301},
+    {"route":"/products/jsondiff","redirect":"/docs/json-diff-and-patch/","statusCode":301},
+    {"route":"/why-terminus","redirect":"/product/","statusCode":301},
+    {"route":"/aboutus","redirect":"/company/","statusCode":301},
+    {"route":"/community","redirect":"/#community","statusCode":301},
+    {"route":"/hub","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/cloud","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/faq","redirect":"/docs/start-here/","statusCode":301},
+    {"route":"/llm.txt","redirect":"/docs/llms.txt","statusCode":301},
+    {"route":"/docs/install-terminusdb","redirect":"/docs/self-hosted-installation/","statusCode":301},
+    {"route":"/docs/terminusdb-enterprise","redirect":"/docs/enterprise/","statusCode":301},
+    {"route":"/docs/index/json-diff-and-patch","redirect":"/docs/json-diff-and-patch/","statusCode":301},
+    {"route":"/docs/index/terminusx-db/how-to-guides/generate-document-user-interfaces/get-started-with-the-documents-user-interface","redirect":"/docs/document-ui-sdk/","statusCode":301},
+    {"route":"/docs/terminusx/time-travel","redirect":"/docs/time-travel-howto/","statusCode":301},
+    {"route":"/docs/time-travel-how-to","redirect":"/docs/time-travel-howto/","statusCode":301},
+    {"route":"/docs/commit-history","redirect":"/docs/time-travel-howto/","statusCode":301},
+    {"route":"/docs/how-to-use-the-history-api","redirect":"/docs/version-controlled-json/","statusCode":301},
+    {"route":"/docs/branching-and-merging","redirect":"/docs/branch-howto/","statusCode":301},
+    {"route":"/docs/how-to-merge-branches","redirect":"/docs/merge-howto/","statusCode":301},
+    {"route":"/docs/terminusdb/security","redirect":"/docs/access-control/","statusCode":301},
+    {"route":"/docs/graphql-query","redirect":"/docs/graphql-query-reference/","statusCode":301},
+    {"route":"/docs/rest-api","redirect":"/docs/openapi/","statusCode":301},
+    {"route":"/docs/technical-documentation-terminuscms-og.png","redirect":"https://assets.terminusdb.com/docs/technical-documentation-terminuscms-og.png","statusCode":301},
+    {"route":"/the-semantic-data-practitioner/datalog-with-knowledge-graphs-as-data-products-in-terminusdb-3239c800bb98","redirect":"/docs/datalog-queries-between-data-products/","statusCode":301},
+    {"route":"/blog/2026-02-03-terminusdb-12.1-release","redirect":"/docs/releases/","statusCode":301},
+    {"route":"/blog/2026-01-20-live-commit-streams","redirect":"/docs/graphql-subscriptions/","statusCode":301},
+    {"route":"/blog/live-commit-streams","redirect":"/docs/graphql-subscriptions/","statusCode":301},
+    {"route":"/blog/2023-05-19-writing-a-vector-database-in-rust","redirect":"/blog/vector-database-and-vector-embeddings/","statusCode":301},
+    {"route":"/blog/succinct-data-structures-for-modern-databases","redirect":"/blog/2023-01-05-succinct-data-structures-for-modern-databases/","statusCode":301},
+    {"route":"/blog/json-diff-and-patch-module","redirect":"/blog/2022-02-14-json-diff-and-patch/","statusCode":301},
+    {"route":"/blog/graph-fundamentals-part-2-labeled-property-graphs","redirect":"/docs/graphs-explanation/","statusCode":301},
+    {"route":"/blog/organisation-wide-knowledge-graph","redirect":"/docs/knowledge-graph-database/","statusCode":301},
+    {"route":"/blog/2022-application-development-trends","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/collaborative-research-database","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/critical-asset-management-system","redirect":"/blog/ui-sdk-workshop/","statusCode":301},
+    {"route":"/blog/terminusdb-10-1-5-release","redirect":"/docs/releases/10-1-changelog/#v10-1-5","statusCode":301},
+    {"route":"/blog/terminusdb-a-headless-cms","redirect":"/blog/content-revolution/","statusCode":301},
+    {"route":"/blog/jointhe-data-centric-revolution","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/8-reasons-to-version-control-your-database","redirect":"/docs/graph-database-with-git-like-version-control/","statusCode":301},
+    {"route":"/blog/git-for-data","redirect":"/docs/git-for-data-reference/","statusCode":301},
+    {"route":"/blog/graph-database-fundamentals","redirect":"/docs/graphs-explanation/","statusCode":301},
+    {"route":"/blog/what-is-a-data-product","redirect":"/docs/datalog-queries-between-data-products/","statusCode":301},
+    {"route":"/blog/graph-fundamentals-part-1-rdf-db","redirect":"/docs/graphs-explanation/","statusCode":301},
+    {"route":"/blog/graph-fundamentals-part-3-graph-schema-languages","redirect":"/blog/knowledge-graph-schema-design/","statusCode":301},
+    {"route":"/blog/why-graph-will-win","redirect":"/docs/graphs-explanation/","statusCode":301},
+    {"route":"/blog/the-power-of-web-object-query-language","redirect":"/docs/woql-explanation/","statusCode":301},
+    {"route":"/blog/9-reasons-why-you-need-an-immutable-database","redirect":"/docs/immutability-explanation/","statusCode":301},
+    {"route":"/blog/multi-model-database","redirect":"/docs/terminusdb-explanation/","statusCode":301},
+    {"route":"/blog/terminusdb-joins-the-ai-infrastructure-alliance-as-a-founding-member","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/cams-ui-preview","redirect":"/docs/document-ui-sdk/","statusCode":301},
+    {"route":"/vectorlink/semantic-search","redirect":"/docs/use-vectorlink/","statusCode":301},
+    {"route":"/hub/download","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/blog/json-diff-and-patch-the-future","redirect":"/blog/2022-02-14-json-diff-and-patch/","statusCode":301},
+    {"route":"/blog/many-worlds-a-philosophy-of-data-collaboration","redirect":"/blog/2022-02-14-many-worlds/","statusCode":301},
+    {"route":"/blog/what-if-mongodb-and-neo4j-had-a-baby","redirect":"/blog/2022-02-14-mongo-neo4j-terminusx/","statusCode":301},
+    {"route":"/blog/uri-generation","redirect":"/blog/2022-02-28-whats-in-a-name/","statusCode":301},
+    {"route":"/blog/mergeable-records-a-data-modeling-approach","redirect":"/blog/2022-03-04-mergeable-records/","statusCode":301},
+    {"route":"/blog/terminusdb-v10-1-0","redirect":"/blog/2022-06-14-terminusdb-10.1.0-the-mule/","statusCode":301},
+    {"route":"/blog/the-mule-release","redirect":"/blog/2022-06-14-terminusdb-10.1.0-the-mule/","statusCode":301},
+    {"route":"/blog/blank-nodes-in-rdf","redirect":"/blog/2022-06-24-blank-nodes-in-rdf/","statusCode":301},
+    {"route":"/blog/terminusdb-internals","redirect":"/blog/2022-11-07-terminusdb-internals/","statusCode":301},
+    {"route":"/blog/terminusdb-internals-2","redirect":"/blog/2022-11-14-terminusdb-internals-2/","statusCode":301},
+    {"route":"/blog/terminusdb-internals-3","redirect":"/blog/2022-11-21-terminusdb-internals-3/","statusCode":301},
+    {"route":"/blog/schema-migration","redirect":"/blog/2023-04-24-schema-migration/","statusCode":301},
+    {"route":"/blog/archive","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/all-posts","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/category/*","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/tag/*","redirect":"/blog/","statusCode":301},
+    {"route":"/terminuscms","redirect":"/docs/cloud/","statusCode":301},
+    {"route":"/blog/2020/09/20/hackathon-work-with-terminusdb-and-terminushub-to-built-a-versioned-controlled-knowledge-graph-of-all-of-human-history","redirect":"/blog/human-history-knowledge-graph/","statusCode":301},
+    {"route":"/blog/2020/05/29/continuous-everything-as-code","redirect":"/blog/continuous-everything-as-code/","statusCode":301},
+    {"route":"/blog/2021/03/15/terminusdb-closes-a-eur-3-6-million-seed-round","redirect":"/blog/terminusdb-closes-a-eur-3-6-million-seed-round/","statusCode":301},
+    {"route":"/blog/2020/03/20/deploy-heroku","redirect":"/blog/","statusCode":301},
+    {"route":"/blog/2019/06/11/prolog-meta-interpretation-for-syntax-checking","redirect":"/blog/prolog-meta-interpretation-for-syntax-checking/","statusCode":301},
+    {"route":"/docs/knowledge-graph-version-control","redirect":"/docs/knowledge-graph-database-version-control/","statusCode":301},
+    {"route":"/docs/unification-of-variables-in-datalog","redirect":"/docs/what-is-unification/","statusCode":301},
+    {"route":"/docs/data-types","redirect":"/docs/xsd-data-types/","statusCode":301},
+    {"route":"/docs/datalog-explanation","redirect":"/docs/what-is-datalog/","statusCode":301},
+    {"route":"/docs/terminusdb-mcp","redirect":"/docs/ai-agent-setup/","statusCode":301},
+    {"route":"/docs/terminusdb-mcp-reference","redirect":"/docs/ai-agent-setup/","statusCode":301},
+    {"route":"/docs/use-terminusdb-mcp","redirect":"/docs/ai-agent-setup/","statusCode":301},
+    {"route":"/docs/document-type-inference","redirect":"/docs/document-types-comparison/","statusCode":301},
+    {"route":"/docs/acid-verification-alice-jepsen","redirect":"/docs/acid-transactions-explanation/","statusCode":301},
+    {"route":"/docs/bike-tutorial","redirect":"/docs/woql-tutorial/","statusCode":301},
+    {"route":"/docs/xdd-datetimeinterval-time-tour","redirect":"/docs/datetime-interval-semantics/","statusCode":301},
+    {"route":"/docs/migrate-from-mongodb","redirect":"/docs/terminusdb-vs-mongodb/","statusCode":301},
+    {"route":"/c/*","redirect":"https://discord.gg/GZ5gaCmBHc","statusCode":301},
+    {"route":"/t/*","redirect":"https://discord.gg/GZ5gaCmBHc","statusCode":301},
+    {"route":"/u/*","redirect":"https://discord.gg/GZ5gaCmBHc","statusCode":301}
   ],
   "responseOverrides": {
     "404": {
