@@ -38,7 +38,12 @@ function run(pathname, randomValue, cfg = config) {
     },
   }
   vm.runInNewContext(abScript(cfg), sandbox)
-  return { attrs, styles, variants: sandbox.window.__abVariants }
+  return { attrs, styles, variants: sandbox.window.__abVariants, sandbox }
+}
+
+const twoPages = {
+  "docs-home": { page: "/docs/", weights: { A: 0.5, B: 0.5 } },
+  topics: { page: "/docs/topics/", weights: { A: 0.5, B: 0.5 } },
 }
 
 describe("abScript", () => {
@@ -101,5 +106,47 @@ describe("currentAbVariant", () => {
     } finally {
       delete globalThis.window
     }
+  })
+})
+
+describe("__abAssign (client-side navigation)", () => {
+  it("assigns the new page's test after an in-site navigation", () => {
+    const r = run("/docs/", 0.9, twoPages)
+    assert.equal(JSON.stringify(r.variants), '{"docs-home":"B"}')
+    r.sandbox.window.location.pathname = "/docs/topics/"
+    const chosen = r.sandbox.window.__abAssign()
+    assert.equal(r.attrs["data-ab-topics"], "B")
+    assert.equal(JSON.stringify(chosen), '{"topics":"B"}')
+    // The pageview for /docs/topics/ must not carry the previous page's test.
+    assert.equal(JSON.stringify(r.sandbox.window.__abVariants), '{"topics":"B"}')
+    assert.equal(r.styles.length, 2)
+    assert.match(r.styles[1], /\[data-ab-test="topics"\]/)
+  })
+
+  it("is idempotent on the same path", () => {
+    const r = run("/docs/topics/", 0.1, twoPages)
+    r.sandbox.window.__abAssign()
+    r.sandbox.window.__abAssign()
+    assert.equal(r.styles.length, 1)
+    assert.equal(JSON.stringify(r.variants), '{"topics":"A"}')
+  })
+
+  it("keeps the same variant when the visitor comes back to a page", () => {
+    const r = run("/docs/topics/", 0.9, twoPages)
+    r.sandbox.Math.random = () => 0.1
+    r.sandbox.window.location.pathname = "/docs/"
+    r.sandbox.window.__abAssign()
+    r.sandbox.window.location.pathname = "/docs/topics"
+    r.sandbox.window.__abAssign()
+    assert.equal(r.sandbox.window.__abVariants.topics, "B")
+    assert.equal(r.attrs["data-ab-docs-home"], "A")
+    assert.equal(r.styles.length, 2)
+  })
+
+  it("clears variants on a page without a test", () => {
+    const r = run("/docs/", 0.1, twoPages)
+    r.sandbox.window.location.pathname = "/docs/get-started/"
+    r.sandbox.window.__abAssign()
+    assert.equal(JSON.stringify(r.sandbox.window.__abVariants), "{}")
   })
 })
