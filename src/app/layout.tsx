@@ -5,6 +5,7 @@ import clsx from 'clsx'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { AbRouteSync } from '@/components/AbRouteSync'
 import { PlausibleAnalytics } from '@/components/PlausibleAnalytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import abTests from '@/config/ab-tests.json'
@@ -120,6 +121,7 @@ export default function RootLayout({
         <Providers>
           <Layout>{children}</Layout>
         </Providers>
+        <AbRouteSync />
         <PlausibleAnalytics />
         <ConsentBanner />
       </body>
