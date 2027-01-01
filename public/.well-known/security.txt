@@ -1,0 +1,6 @@
+# Report security issues privately through GitHub. Please do not open a public issue.
+Contact: https://github.com/terminusdb/terminusdb/security/advisories/new
+Policy: https://github.com/terminusdb/terminusdb/security/policy
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://terminusdb.com/.well-known/security.txt
